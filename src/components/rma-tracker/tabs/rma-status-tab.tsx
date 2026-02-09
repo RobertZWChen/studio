@@ -3,7 +3,7 @@
 import { useState } from "react";
 import type { RmaData, Product } from "@/lib/rma-data";
 import { cn } from "@/lib/utils";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, ChevronUp, ChevronDown } from "lucide-react";
 import { RmaInfoGroup } from "@/components/rma-tracker/rma-info-group";
 import { CustomerInfoGroup } from "@/components/rma-tracker/customer-info-group";
 import { SerialNumberList } from "@/components/rma-tracker/serial-number-list";
@@ -17,6 +17,7 @@ import { RepairDetailTable } from "../repair-detail-table";
 import { FinalTest } from "../final-test";
 import { CaseClosed } from "../case-closed";
 import { EtaBlock } from "../eta-block";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 
 interface RmaStatusTabProps {
     data: RmaData;
@@ -27,7 +28,7 @@ interface RmaStatusTabProps {
 export function RmaStatusTab({ data, onOpenModal, textModalContent }: RmaStatusTabProps) {
     const [selectedProduct, setSelectedProduct] = useState<Product>(data.products[0]);
     const [isSerialPanelCollapsed, setIsSerialPanelCollapsed] = useState(false);
-    const [isInfoPanelCollapsed, setIsInfoPanelCollapsed] = useState(false);
+    const [isInfoSectionOpen, setIsInfoSectionOpen] = useState(true);
     
     const handleSelectProduct = (product: Product) => {
         setSelectedProduct(product);
@@ -61,17 +62,25 @@ export function RmaStatusTab({ data, onOpenModal, textModalContent }: RmaStatusT
             </aside>
             <CollapseHandle isCollapsed={isSerialPanelCollapsed} onClick={() => setIsSerialPanelCollapsed(!isSerialPanelCollapsed)} />
             
-            <div className={cn("transition-all duration-300 overflow-hidden bg-card", isInfoPanelCollapsed ? "w-0" : "w-[720px]")}>
-                {!isInfoPanelCollapsed && (
-                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 p-4 h-full overflow-y-auto">
-                        <RmaInfoGroup rmaInfo={data.rmaInfo} onOpenModal={onOpenModal} />
-                        <CustomerInfoGroup customerInfo={data.customerInfo} />
-                    </div>
-                )}
-            </div>
-            <CollapseHandle isCollapsed={isInfoPanelCollapsed} onClick={() => setIsInfoPanelCollapsed(!isInfoPanelCollapsed)} />
-
             <main className="flex-1 overflow-y-auto p-4">
+                <Collapsible open={isInfoSectionOpen} onOpenChange={setIsInfoSectionOpen} className="border-heavy rounded-lg bg-card shadow mb-4">
+                    <div className="flex items-center justify-between bg-muted rounded-t-md border-b-2 border-black p-2 font-bold">
+                        <h3 className="text-lg pl-2">RMA & Customer Info</h3>
+                        <CollapsibleTrigger asChild>
+                            <button className="p-1">
+                                {isInfoSectionOpen ? <ChevronUp className="h-5 w-5" /> : <ChevronDown className="h-5 w-5" />}
+                                <span className="sr-only">Toggle Info</span>
+                            </button>
+                        </CollapsibleTrigger>
+                    </div>
+                    <CollapsibleContent>
+                        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 p-4">
+                            <RmaInfoGroup rmaInfo={data.rmaInfo} onOpenModal={onOpenModal} />
+                            <CustomerInfoGroup customerInfo={data.customerInfo} />
+                        </div>
+                    </CollapsibleContent>
+                </Collapsible>
+                
                 <EtaBlock product={selectedProduct} />
 
                 <div className="flex flex-col gap-4 mt-4">
