@@ -49,7 +49,7 @@ export function RmaInfoGroup({ rmaInfo, onOpenModal }: RmaInfoGroupProps) {
           <div className="space-y-1"><Label>Client (Lean)</Label><Input disabled value={rmaInfo.clientLean} /></div>
           <div className="space-y-1">
             <Label>Other Details</Label>
-            <Button variant="outline" className="w-full border-2 border-accent text-foreground hover:bg-accent/10" onClick={() => onOpenModal("Details", <OtherDetailsModal rmaInfo={rmaInfo} />, "sm:max-w-4xl")}>Details</Button>
+            <Button variant="outline" className="w-full border-2 border-accent text-foreground hover:bg-accent/10" onClick={() => onOpenModal("Details", <OtherDetailsModal rmaInfo={rmaInfo} />, "sm:max-w-[960px]")}>Details</Button>
           </div>
         </div>
 

@@ -57,7 +57,7 @@ function DatePickerField({ label, dateVal }: { label:string, dateVal?: Date }) {
               <PopoverTrigger asChild>
                 <Button variant="outline" className={cn("w-full justify-start text-left font-normal bg-card", !date && "text-muted-foreground")}>
                   <CalendarIcon className="mr-2 h-4 w-4" />
-                  {date ? format(date, "yyyy-MM-dd HH:mm:ss") : <span>Pick a date</span>}
+                  {date ? format(date, "yyyy-MM-dd") : <span>Pick a date</span>}
                 </Button>
               </PopoverTrigger>
               <PopoverContent className="w-auto p-0">
@@ -78,12 +78,15 @@ export function OtherDetailsModal({ rmaInfo }: OtherDetailsModalProps) {
           <div className="grid grid-cols-2 gap-x-4 gap-y-3">
             <div className="space-y-1"><Label>Customer P/N</Label><Input defaultValue={rmaInfo.customerPN} /></div>
             <div className="space-y-1"><Label>Apply Qty</Label><Input disabled value={rmaInfo.applyQty} /></div>
+            
             <DatePickerField label="Closed Date" dateVal={rmaInfo.closedDate} />
             <div className="space-y-1"><Label>Transfer RMA number</Label><Input defaultValue={rmaInfo.transferRmaNumber} /></div>
+            
             <div className="space-y-1"><Label>Dest Port</Label><Input defaultValue={rmaInfo.destPort} /></div>
             <div className="space-y-1"><Label>Transaction ID</Label><Input defaultValue={rmaInfo.transactionID} /></div>
+            
             <div className="space-y-1"><Label>SH Transaction ID</Label><Input defaultValue={rmaInfo.shTransactionID} /></div>
-            <div className="flex items-end pb-2">
+            <div className="flex items-end pb-1">
               <div className="flex items-center space-x-2">
                   <Checkbox id="cid" defaultChecked={rmaInfo.cid} />
                   <Label htmlFor="cid" className="font-bold">CID</Label>
@@ -126,8 +129,10 @@ export function OtherDetailsModal({ rmaInfo }: OtherDetailsModalProps) {
                       </SelectContent>
                   </Select>
               </div>
-              <div className="space-y-1 col-span-2"><Label>FedEx URL</Label><Textarea defaultValue={rmaInfo.fedexUrl} rows={2} /></div>
-              <div className="space-y-1 col-span-2"><Label>FedEx Message</Label><Textarea defaultValue={rmaInfo.fedexMessage} rows={2} /></div>
+          </div>
+          <div className="grid grid-cols-1 gap-y-3 mt-3">
+            <div className="space-y-1"><Label>FedEx URL</Label><Textarea defaultValue={rmaInfo.fedexUrl} rows={2} /></div>
+            <div className="space-y-1"><Label>FedEx Message</Label><Textarea defaultValue={rmaInfo.fedexMessage} rows={2} /></div>
           </div>
         </GroupBox>
 
