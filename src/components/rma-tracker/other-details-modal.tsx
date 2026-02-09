@@ -116,7 +116,7 @@ export function OtherDetailsModal({ rmaInfo }: OtherDetailsModalProps) {
                     </SelectContent>
                 </Select>
             </div>
-            <div className="space-y-1"><Label>FedEx No</Label><Input defaultValue={rmaInfo.fedexNo} /></div>
+            <div className="space-y-1"><Label>FedEx No</Label><Input value={rmaInfo.fedexNo} disabled /></div>
             <div className="space-y-1">
                 <Label>Reason Code</Label>
                 <Select defaultValue={rmaInfo.reasonCode}>
@@ -129,8 +129,8 @@ export function OtherDetailsModal({ rmaInfo }: OtherDetailsModalProps) {
             </div>
         </div>
         <div className="grid grid-cols-1 gap-y-3 mt-3">
-          <div className="space-y-1"><Label>FedEx URL</Label><Textarea defaultValue={rmaInfo.fedexUrl} rows={2} /></div>
-          <div className="space-y-1"><Label>FedEx Message</Label><Textarea defaultValue={rmaInfo.fedexMessage} rows={2} /></div>
+          <div className="space-y-1"><Label>FedEx URL</Label><Textarea value={rmaInfo.fedexUrl} rows={2} disabled /></div>
+          <div className="space-y-1"><Label>FedEx Message</Label><Textarea value={rmaInfo.fedexMessage} rows={2} disabled /></div>
         </div>
       </GroupBox>
 
