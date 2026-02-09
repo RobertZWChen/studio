@@ -27,7 +27,7 @@ const SimpleTable = ({ title, headers, data }: {title: string, headers: string[]
 
 export function TransactionTab() {
   return (
-    <div className="space-y-4">
+    <div className="p-4 space-y-4">
       <SimpleTable 
         title="Header Status" 
         headers={["Date", "Status", "User", "Notes"]}
