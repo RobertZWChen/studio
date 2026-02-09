@@ -59,41 +59,54 @@ export interface ShippingInfo {
 
 export interface KboItem {
   id: string;
-  kboNo: string;
+  group: string;
+  seqNo: number;
+  cancelReason: string;
   status: string;
-  orderId: string;
   reqType: string;
   charge: string;
   kboCharge: string;
   orderType: string;
   newPn: string;
-  newPnDesc: string;
   newSn: string;
   orgPn: string;
-  orgPnDesc: string;
   orgSn: string;
+  brandNewOrgPn: string;
+  kboNo: string;
+  etdEtaEnd: string;
   claimGroup: string;
-  claimCode: string;
+  biosKey: string;
+  csn: string;
+  kpType: string;
+  reusable: string;
+  cidOowMbRepair: string;
+  orderFrom: string;
 }
 
 export interface RepairDetailItem {
   id: string;
-  repairDetailSeq: number;
-  kboSeq: string;
+  seqNo: number;
+  claimGroup: string;
   claimCode: string;
   problemGroup: string;
   problemCode: string;
+  subReasonCode: string;
   actionGroup: string;
   actionCode: string;
-  actionSubReasonCode: string;
   orgSn: string;
-  orgPartSn: string;
-  orgPartDesc: string;
+  orgPn: string;
   newSn: string;
-  newPartSn: string;
-  newPartDesc: string;
+  newPn: string;
+  lotDateCode: string;
+  memo: string;
+  status: string;
+  engineer: string;
+  createDate: string;
+  modifyDate: string;
+  stkWenNo: string;
   technician: string;
   equipmentNo: string;
+  adpErrorCode: string;
 }
 
 
@@ -170,10 +183,10 @@ export interface Product {
 
 const generateKboData = (index: number): KboItem[] => {
   const data: Omit<KboItem, 'id'>[] = [
-    { kboNo: 'CHEMUSA-2212-T90208434', status: 'CLOSED', orderId: '', reqType: 'WEB_REPLACE', charge: 'Y', kboCharge: 'ODD', orderType: 'Manually', newPn: '18010-16023300', newPnDesc: 'LCD 16.0" WQXGA WV EDP...', newSn: '', orgPn: '18010-16040200', orgPnDesc: 'LCD 16.0" WQXGA WV EDP...', orgSn: '18010-1606023300AB4036TM', claimGroup: '[NBPG00] External mechanism pa...', claimCode: '[NBPF01] Cosmetic parts or Keys...'},
-    { kboNo: 'CHEMUSA-2212-T90208433', status: 'CLOSED', orderId: '', reqType: 'WEB_REPLACE', charge: 'Y', kboCharge: 'ODD', orderType: 'SYS', newPn: '13NR0D90L02011', newPnDesc: 'G634JY LCD ADHESIVE PAN...', newSn: '', orgPn: '13NR0D90L02011', orgPnDesc: 'G634JY LCD ADHESIVE PAN...', orgSn: 'SCNRKD0036950A', claimGroup: '[RLTP01] Related Parts Code', claimCode: ''},
-    { kboNo: 'CHEMUSA-2212-T90208432', status: 'CLOSED', orderId: '', reqType: 'WEB_REPLACE', charge: 'Y', kboCharge: 'ODD', orderType: 'SYS', newPn: '13NR0C90L04011', newPnDesc: 'G634JY LCD ADHESIVE PAN...', newSn: '', orgPn: '13NR0C90L04011', orgPnDesc: 'G634JY LCD ADHESIVE PAN...', orgSn: 'SCNRKD0036950A', claimGroup: '[RLTP01] Related Parts Code', claimCode: ''},
-    { kboNo: 'CHEMUSA-2212-T90208431', status: 'CLOSED', orderId: '', reqType: 'WEB_REPLACE', charge: 'Y', kboCharge: 'ODD', orderType: 'SYS', newPn: '13NR0CDL06011', newPnDesc: 'G634JZR LCD BEZEL ADHES...', newSn: '', orgPn: '13NR0CDL06011', orgPnDesc: 'G634JZR LCD BEZEL ADHES...', orgSn: 'SCNRKD0036950A', claimGroup: '[RLTP01] Related Parts Code', claimCode: ''},
+    { group: '', seqNo: 2, cancelReason: '', status: 'CLOSED', reqType: 'WEB_REPLACE', charge: 'Y', kboCharge: 'ODD', orderType: 'Manually', newPn: '18010-16023300 / LCD 16.0" WQXGA WV EDP...', newSn: '', orgPn: '18010-16040200 / LCD 16.0" WQXGA WV EDP...', orgSn: '18010-1606023300AB4036TM', brandNewOrgPn: '', kboNo: 'CHEMUSA-2212-T90208434 /', etdEtaEnd: '', claimGroup: '[NBPG00] External mechanism pa... / [NBPF01] Cosmetic parts or Keys...', biosKey: '', csn: '', kpType: '', reusable: '', cidOowMbRepair: '', orderFrom: '' },
+    { group: '', seqNo: 3, cancelReason: '', status: 'CLOSED', reqType: 'WEB_REPLACE', charge: 'Y', kboCharge: 'ODD', orderType: 'SYS', newPn: '13NR0D90L02011 / G634JY LCD ADHESIVE PAN...', newSn: '', orgPn: '13NR0D90L02011 / G634JY LCD ADHESIVE PAN...', orgSn: 'SCNRKD0036950A', brandNewOrgPn: '', kboNo: 'CHEMUSA-2212-T90208433 /', etdEtaEnd: '', claimGroup: '[RLTP01] Related Parts Code /', biosKey: '', csn: '', kpType: '', reusable: '', cidOowMbRepair: '', orderFrom: '' },
+    { group: '', seqNo: 4, cancelReason: '', status: 'CLOSED', reqType: 'WEB_REPLACE', charge: 'Y', kboCharge: 'ODD', orderType: 'SYS', newPn: '13NR0C90L04011 / G634JY LCD ADHESIVE PAN...', newSn: '', orgPn: '13NR0C90L04011 / G634JY LCD ADHESIVE PAN...', orgSn: 'SCNRKD0036950A', brandNewOrgPn: '', kboNo: 'CHEMUSA-2212-T90208432 /', etdEtaEnd: '', claimGroup: '[RLTP01] Related Parts Code /', biosKey: '', csn: '', kpType: '', reusable: '', cidOowMbRepair: '', orderFrom: '' },
+    { group: '', seqNo: 5, cancelReason: '', status: 'CLOSED', reqType: 'WEB_REPLACE', charge: 'Y', kboCharge: 'ODD', orderType: 'SYS', newPn: '13NR0CDL06011 / G634JZR LCD BEZEL ADHES...', newSn: '', orgPn: '13NR0CDL06011 / G634JZR LCD BEZEL ADHES...', orgSn: 'SCNRKD0036950A', brandNewOrgPn: '', kboNo: 'CHEMUSA-2212-T90208431 /', etdEtaEnd: '', claimGroup: '[RLTP01] Related Parts Code /', biosKey: '', csn: '', kpType: '', reusable: '', cidOowMbRepair: '', orderFrom: '' },
   ];
 
   return data.map((item, i) => ({
@@ -312,23 +325,16 @@ PRODUCT ISSUE: Device dropped - Screen bent with chips.`,
         },
         kboData: generateKboData(i),
         repairDetailData: [
-          { id: '2-1', repairDetailSeq: 2, kboSeq: '', claimCode: '[NBFG01] Cosmetic parts or Keycap has [Scratch, Crack, Dent, Bump, Dirt...]', problemGroup: '[NG2004] Mechanical Error', problemCode: '[NDM041] Panel Broken/leakage in the inner layer', actionGroup: '[R] Repair OK', actionCode: '[R10] Add or replace new parts can solve the problem', actionSubReasonCode: '[R10-2] Replace new parts to solve the problem', orgSn: '18010-16023300ABUD67M', orgPartSn: '18010-16040200', orgPartDesc: 'LCD 16.0" WQXGA WV EDP 240HZ', newSn: '', newPartSn: '18010-16023300', newPartDesc: 'LCD 16.0" WQXGA WV EDP 240HZ', technician: '', equipmentNo: '' },
-          { id: '3-1', repairDetailSeq: 3, kboSeq: '', claimCode: '[RLTP01] Related Parts Code', problemGroup: '[PUB000] Related Parts', problemCode: '[PUB000] Related Parts', actionGroup: '[R] Repair OK', actionCode: '[R10] Add or replace new parts can solve the problem', actionSubReasonCode: '[R10-2] Replace new parts to solve the problem', orgSn: 'SCNRKD00036950A', orgPartSn: '13NR0D90L02011', orgPartDesc: 'G634JY LCD ADHESIVE PANEL H2.6 L', newSn: '', newPartSn: '13NR0D90L02011', newPartDesc: 'G634JY LCD ADHESIVE PANEL H2.6 L', technician: '', equipmentNo: '' },
-          { id: '4-1', repairDetailSeq: 4, kboSeq: '', claimCode: '[RLTP01] Related Parts Code', problemGroup: '[PUB000] Related Parts', problemCode: '[PUB000] Related Parts', actionGroup: '[R] Repair OK', actionCode: '[R10] Add or replace new parts can solve the problem', actionSubReasonCode: '[R10-2] Replace new parts to solve the problem', orgSn: 'SCNRKD00036950A', orgPartSn: '13NR0C90L04011', orgPartDesc: 'G634JY LCD ADHESIVE PANEL H2.6 R', newSn: '', newPartSn: '13NR0C90L04011', newPartDesc: 'G634JY LCD ADHESIVE PANEL H2.6 R', technician: '', equipmentNo: '' },
-          { id: '5-1', repairDetailSeq: 5, kboSeq: '', claimCode: '[RLTP01] Related Parts Code', problemGroup: '[PUB000] Related Parts', problemCode: '[PUB000] Related Parts', actionGroup: '[R] Repair OK', actionCode: '[R10] Add or replace new parts can solve the problem', actionSubReasonCode: '[R10-2] Replace new parts to solve the problem', orgSn: 'SCNRKD00036950A', orgPartSn: '13NR0CDL06011', orgPartDesc: 'G634JZR LCD BEZEL ADHESIVE DOWN', newSn: '', newPartSn: '13NR0CDL06011', newPartDesc: 'G634JZR LCD BEZEL ADHESIVE DOWN', technician: '', equipmentNo: '' },
-          { id: '6-1', repairDetailSeq: 6, kboSeq: '', claimCode: '[RLTP01] Related Parts Code', problemGroup: '[PUB000] Related Parts', problemCode: '[PUB000] Related Parts', actionGroup: '[R] Repair OK', actionCode: '[R10] Add or replace new parts can solve the problem', actionSubReasonCode: '[R10-2] Replace new parts to solve the problem', orgSn: 'SCNRKD00036950A', orgPartSn: '13NR0CDL07011', orgPartDesc: 'G634JZR LCD BEZEL ADHESIVE UP', newSn: '', newPartSn: '13NR0CDL07011', newPartDesc: 'G634JZR LCD BEZEL ADHESIVE UP', technician: '', equipmentNo: '' },
-          { id: '7-1', repairDetailSeq: 7, kboSeq: '', claimCode: '[RLTP01] Related Parts Code', problemGroup: '[PUB000] Related Parts', problemCode: '[PUB000] Related Parts', actionGroup: '[R] Repair OK', actionCode: '[R10] Add or replace new parts can solve the problem', actionSubReasonCode: '[R10-2] Replace new parts to solve the problem', orgSn: 'SCNRKD00036950A', orgPartSn: '13NR0CDL08011', orgPartDesc: 'G634JZR LCD BEZEL ADHESIVE SIDE', newSn: '', newPartSn: '13NR0CDL08011', newPartDesc: 'G634JZR LCD BEZEL ADHESIVE SIDE', technician: '', equipmentNo: '' },
-          { id: '8-1', repairDetailSeq: 8, kboSeq: '', claimCode: '[RLTP01] Related Parts Code', problemGroup: '[PUB000] Related Parts', problemCode: '[PUB000] Related Parts', actionGroup: '[R] Repair OK', actionCode: '[R10] Add or replace new parts can solve the problem', actionSubReasonCode: '[R10-2] Replace new parts to solve the problem', orgSn: 'SCNRKD00036950A', orgPartSn: '13NR0CDL08011', orgPartDesc: 'G634JZR LCD BEZEL ADHESIVE SIDE', newSn: '', newPartSn: '13NR0CDL08011', newPartDesc: 'G634JZR LCD BEZEL ADHESIVE SIDE', technician: '', equipmentNo: '' },
-          { id: '9-1', repairDetailSeq: 9, kboSeq: '', claimCode: '[RLTP01] Related Parts Code', problemGroup: '[PUB000] Related Parts', problemCode: '[PUB000] Related Parts', actionGroup: '[R] Repair OK', actionCode: '[R10] Add or replace new parts can solve the problem', actionSubReasonCode: '[R10-2] Replace new parts to solve the problem', orgSn: 'SCNRKD00036950A', orgPartSn: '13NR0COL14011', orgPartDesc: 'G634JZR PANEL CONDUCTIVE TAPE', newSn: '', newPartSn: '13NR0COL14011', newPartDesc: 'G634JZR PANEL CONDUCTIVE TAPE', technician: '', equipmentNo: '' },
-          { id: '10-1', repairDetailSeq: 10, kboSeq: '', claimCode: '[NBFG01] Cosmetic parts or Keycap has [Scratch, Crack, Dent, Bump, Dirt...]', problemGroup: '[NG2004] Mechanical Error', problemCode: '[NDM016] Cosmetic damage on the mechanical parts (deformation/scrat...)', actionGroup: '[R] Repair OK', actionCode: '[R10] Add or replace new parts can solve the problem', actionSubReasonCode: '[R10-2] Replace new parts to solve the problem', orgSn: '13NR0ISAM0211100A1RCS01ABC', orgPartSn: '90NR0II5-R7AM10', orgPartDesc: 'G614JVR-3C LCD COVER ASSY(H2.6)', newSn: '', newPartSn: '90NR0II5-R7AM10', newPartDesc: 'G614JVR-3C LCD COVER ASSY(H2.6)', technician: '', equipmentNo: '' },
-          { id: '11-1', repairDetailSeq: 11, kboSeq: '', claimCode: '[RLTP01] Related Parts Code', problemGroup: '[PUB000] Related Parts', problemCode: '[PUB000] Related Parts', actionGroup: '[R] Repair OK', actionCode: '[R10] Add or replace new parts can solve the problem', actionSubReasonCode: '[R10-2] Replace new parts to solve the problem', orgSn: 'SCNRKD00036950A', orgPartSn: '13NR0D90L47011', orgPartDesc: 'G634JY LCD CAMERA GASKET', newSn: '', newPartSn: '13NR0D90L47011', newPartDesc: 'G634JY LCD CAMERA GASKET', technician: '', equipmentNo: '' },
-          { id: '12-1', repairDetailSeq: 12, kboSeq: '', claimCode: '[NBFG01] Cosmetic parts or Keycap has [Scratch, Crack, Dent, Bump, Dirt...]', problemGroup: '[NG2004] Mechanical Error', problemCode: '[NDM016] Cosmetic damage on the mechanical parts (deformation/scrat...)', actionGroup: '[R] Repair OK', actionCode: '[R10] Add or replace new parts can solve the problem', actionSubReasonCode: '[R10-2] Replace new parts to solve the problem', orgSn: '13NR0D82AP01110DCREY020VG', orgPartSn: '90NR0D82-R7B011', orgPartDesc: 'G614JY-2G LCD BEZEL ASSY', newSn: '', newPartSn: '90NR0D82-R7B011', newPartDesc: 'G614JY-2G LCD BEZEL ASSY', technician: '', equipmentNo: '' },
-          { id: '13-1', repairDetailSeq: 13, kboSeq: '', claimCode: '[NBFG01] Cosmetic parts or Keycap has [Scratch, Crack, Dent, Bump, Dirt...]', problemGroup: '[NG2004] Mechanical Error', problemCode: '[NDM016] Cosmetic damage on the mechanical parts (deformation/scrat...)', actionGroup: '[R] Repair OK', actionCode: '[R10] Add or replace new parts can solve the problem', actionSubReasonCode: '[R10-2] Replace new parts to solve the problem', orgSn: 'N/A', orgPartSn: '90NR0II5-R31US1', orgPartDesc: 'G614JVR-3C K/B_(US)_MODULE', newSn: '', newPartSn: '90NR0II5-R31US1', newPartDesc: 'G614JVR-3C K/B_(US)_MODULE', technician: '', equipmentNo: '' },
-          { id: '14-1', repairDetailSeq: 14, kboSeq: '', claimCode: '[RLTP01] Related Parts Code', problemGroup: '[PUB000] Related Parts', problemCode: '[PUB000] Related Parts', actionGroup: '[R] Repair OK', actionCode: '[R10] Add or replace new parts can solve the problem', actionSubReasonCode: '[R10-2] Replace new parts to solve the problem', orgSn: 'SCNRKD00036950A', orgPartSn: '13NR0I50L37011', orgPartDesc: 'G614JIV TP MODULE GND CONDUCTIVE TAPE', newSn: '', newPartSn: '13NR0I50L37011', newPartDesc: 'G614JIV TP MODULE GND CONDUCTIVE TAPE', technician: '', equipmentNo: '' },
-          { id: '15-1', repairDetailSeq: 15, kboSeq: '', claimCode: '[RLTP01] Related Parts Code', problemGroup: '[PUB000] Related Parts', problemCode: '[PUB000] Related Parts', actionGroup: '[R] Repair OK', actionCode: '[R10] Add or replace new parts can solve the problem', actionSubReasonCode: '[R10-2] Replace new parts to solve the problem', orgSn: 'SCNRKD00036950A', orgPartSn: '13NR0SS0L20011', orgPartDesc: 'G533QS KB GASKET', newSn: '', newPartSn: '13NR0SS0L20011', newPartDesc: 'G533QS KB GASKET', technician: '', equipmentNo: '' },
-          { id: '16-1', repairDetailSeq: 16, kboSeq: '', claimCode: '[RLTP01] Related Parts Code', problemGroup: '[PUB000] Related Parts', problemCode: '[PUB000] Related Parts', actionGroup: '[R] Repair OK', actionCode: '[R10] Add or replace new parts can solve the problem', actionSubReasonCode: '[R10-2] Replace new parts to solve the problem', orgSn: 'SCNRKD00036950A', orgPartSn: '13NR0SS0L20011', orgPartDesc: 'G533QS KB GASKET', newSn: '', newPartSn: '13NR0SS0L20011', newPartDesc: 'G533QS KB GASKET', technician: '', equipmentNo: '' },
-          { id: '17-1', repairDetailSeq: 17, kboSeq: '', claimCode: '[RLTP01] Related Parts Code', problemGroup: '[PUB000] Related Parts', problemCode: '[PUB000] Related Parts', actionGroup: '[R] Repair OK', actionCode: '[R10] Add or replace new parts can solve the problem', actionSubReasonCode: '[R10-2] Replace new parts to solve the problem', orgSn: 'SCNRKD00036950A', orgPartSn: '13NR0S10L06011', orgPartDesc: 'G513QC MB GASKET', newSn: '', newPartSn: '13NR0S10L06011', newPartDesc: 'G513QC MB GASKET', technician: '', equipmentNo: '' },
-          { id: '18-1', repairDetailSeq: 18, kboSeq: '', claimCode: '[RLTP01] Related Parts Code', problemGroup: '[PUB000] Related Parts', problemCode: '[PUB000] Related Parts', actionGroup: '[R] Repair OK', actionCode: '[R10] Add or replace new parts can solve the problem', actionSubReasonCode: '[R10-2] Replace new parts to solve the problem', orgSn: 'SCNRKD00036950A', orgPartSn: '13NR0D90L39011', orgPartDesc: 'G634JY INDICATOR GND CONDUCTIVE TAPE', newSn: '', newPartSn: '13NR0D90L39011', newPartDesc: 'G634JY INDICATOR GND CONDUCTIVE TAPE', technician: '', equipmentNo: '' },
+          { id: `${i + 1}-1`, seqNo: 2, claimGroup: '[NBPG00] External mechanism parts and appearance problem', claimCode: '[NBPF01] Cosmetic parts or Keycap has [Scratch, Crack, Dent, Bump, Dirt...]', problemGroup: '[NG2004] Mechanical Error', problemCode: '[NDM041] Panel Broken/leakage in the inner layer', subReasonCode: '[R10-2] Replace new parts to solve the problem', actionGroup: '[R] Repair OK', actionCode: '[R10] Add or replace new parts can solve the problem', orgSn: '18010-16023300ABUD67M', orgPn: '18010-16040200', newSn: '', newPn: '18010-16023300', lotDateCode: 'LCD 16.0" WQXGA WV EDP 240HZ', memo: 'MEMO', status: 'REPAIR', engineer: 'Mary Major', createDate: '2025-09-12 07:05:17', modifyDate: '2025-09-12 07:29:02', stkWenNo: '', technician: '', equipmentNo: '', adpErrorCode: '' },
+          { id: `${i + 1}-2`, seqNo: 3, claimGroup: '[RLTP01] Related Parts Code', claimCode: '[RLTP01] Related Parts Code', problemGroup: '[PUB000] Related Parts', problemCode: '[PUB000] Related Parts', subReasonCode: '[R10-2] Replace new parts to solve the problem', actionGroup: '[R] Repair OK', actionCode: '[R10] Add or replace new parts can solve the problem', orgSn: 'SCNRKD00036950A', orgPn: '13NR0D90L02011', newSn: '', newPn: '13NR0D90L02011', lotDateCode: 'G634JY LCD ADHESIVE PANEL H2.6 L', memo: 'MEMO', status: 'REPAIR', engineer: 'Mary Major', createDate: '2025-09-12 07:05:20', modifyDate: '2025-09-12 07:29:02', stkWenNo: '', technician: '', equipmentNo: '', adpErrorCode: '' },
+          { id: `${i + 1}-3`, seqNo: 4, claimGroup: '[RLTP01] Related Parts Code', claimCode: '[RLTP01] Related Parts Code', problemGroup: '[PUB000] Related Parts', problemCode: '[PUB000] Related Parts', subReasonCode: '[R10-2] Replace new parts to solve the problem', actionGroup: '[R] Repair OK', actionCode: '[R10] Add or replace new parts can solve the problem', orgSn: 'SCNRKD00036950A', orgPn: '13NR0C90L04011', newSn: '', newPn: '13NR0C90L04011', lotDateCode: 'G634JY LCD ADHESIVE PANEL H2.6 R', memo: 'MEMO', status: 'REPAIR', engineer: 'Mary Major', createDate: '2025-09-12 07:05:27', modifyDate: '2025-09-12 07:29:02', stkWenNo: '', technician: '', equipmentNo: '', adpErrorCode: '' },
+          { id: `${i + 1}-4`, seqNo: 5, claimGroup: '[RLTP01] Related Parts Code', claimCode: '[RLTP01] Related Parts Code', problemGroup: '[PUB000] Related Parts', problemCode: '[PUB000] Related Parts', subReasonCode: '[R10-2] Replace new parts to solve the problem', actionGroup: '[R] Repair OK', actionCode: '[R10] Add or replace new parts can solve the problem', orgSn: 'SCNRKD00036950A', orgPn: '13NR0CDL06011', newSn: '', newPn: '13NR0CDL06011', lotDateCode: 'G634JZR LCD BEZEL ADHESIVE DOWN', memo: 'MEMO', status: 'REPAIR', engineer: 'Mary Major', createDate: '2025-09-12 07:05:32', modifyDate: '2025-09-12 07:29:02', stkWenNo: '', technician: '', equipmentNo: '', adpErrorCode: '' },
+          { id: `${i + 1}-5`, seqNo: 6, claimGroup: '[RLTP01] Related Parts Code', claimCode: '[RLTP01] Related Parts Code', problemGroup: '[PUB000] Related Parts', problemCode: '[PUB000] Related Parts', subReasonCode: '[R10-2] Replace new parts to solve the problem', actionGroup: '[R] Repair OK', actionCode: '[R10] Add or replace new parts can solve the problem', orgSn: 'SCNRKD00036950A', orgPn: '13NR0CDL07011', newSn: '', newPn: '13NR0CDL07011', lotDateCode: 'G634JZR LCD BEZEL ADHESIVE UP', memo: 'MEMO', status: 'REPAIR', engineer: 'Mary Major', createDate: '2025-09-12 07:05:37', modifyDate: '2025-09-12 07:29:02', stkWenNo: '', technician: '', equipmentNo: '', adpErrorCode: '' },
+          { id: `${i + 1}-6`, seqNo: 7, claimGroup: '[RLTP01] Related Parts Code', claimCode: '[RLTP01] Related Parts Code', problemGroup: '[PUB000] Related Parts', problemCode: '[PUB000] Related Parts', subReasonCode: '[R10-2] Replace new parts to solve the problem', actionGroup: '[R] Repair OK', actionCode: '[R10] Add or replace new parts can solve the problem', orgSn: 'SCNRKD00036950A', orgPn: '13NR0CDL08011', newSn: '', newPn: '13NR0CDL08011', lotDateCode: 'G634JZR LCD BEZEL ADHESIVE SIDE', memo: 'MEMO', status: 'REPAIR', engineer: 'Mary Major', createDate: '2025-09-12 07:05:41', modifyDate: '2025-09-12 07:29:02', stkWenNo: '', technician: '', equipmentNo: '', adpErrorCode: '' },
+          { id: `${i + 1}-7`, seqNo: 8, claimGroup: '[RLTP01] Related Parts Code', claimCode: '[RLTP01] Related Parts Code', problemGroup: '[PUB000] Related Parts', problemCode: '[PUB000] Related Parts', subReasonCode: '[R10-2] Replace new parts to solve the problem', actionGroup: '[R] Repair OK', actionCode: '[R10] Add or replace new parts can solve the problem', orgSn: 'SCNRKD00036950A', orgPn: '13NR0CDL08011', newSn: '', newPn: '13NR0CDL08011', lotDateCode: 'G634JZR LCD BEZEL ADHESIVE SIDE', memo: 'MEMO', status: 'REPAIR', engineer: 'Mary Major', createDate: '2025-09-12 07:05:44', modifyDate: '2025-09-12 07:29:02', stkWenNo: '', technician: '', equipmentNo: '', adpErrorCode: '' },
+          { id: `${i + 1}-8`, seqNo: 9, claimGroup: '[RLTP01] Related Parts Code', claimCode: '[RLTP01] Related Parts Code', problemGroup: '[PUB000] Related Parts', problemCode: '[PUB000] Related Parts', subReasonCode: '[R10-2] Replace new parts to solve the problem', actionGroup: '[R] Repair OK', actionCode: '[R10] Add or replace new parts can solve the problem', orgSn: 'SCNRKD00036950A', orgPn: '13NR0COL14011', newSn: '', newPn: '13NR0COL14011', lotDateCode: 'G634JZR PANEL CONDUCTIVE TAPE', memo: 'MEMO', status: 'REPAIR', engineer: 'Mary Major', createDate: '2025-09-12 07:05:47', modifyDate: '2025-09-12 07:29:02', stkWenNo: '', technician: '', equipmentNo: '', adpErrorCode: '' },
+          { id: `${i + 1}-9`, seqNo: 10, claimGroup: '[NBPG00] External mechanism parts and appearance problem', claimCode: '[NBPF01] Cosmetic parts or Keycap has [Scratch, Crack, Dent, Bump, Dirt...]', problemGroup: '[NG2004] Mechanical Error', problemCode: '[NDM016] Cosmetic damage on the mechanical parts (deformation/scrat...)', subReasonCode: '[R10-2] Replace new parts to solve the problem', actionGroup: '[R] Repair OK', actionCode: '[R10] Add or replace new parts can solve the problem', orgSn: '13NR0ISAM0211100A1RCS01ABC', orgPn: '90NR0II5-R7AM10', newSn: '', newPn: '90NR0II5-R7AM10', lotDateCode: 'G614JVR-3C LCD COVER ASSY(H2.6)', memo: 'MEMO', status: 'REPAIR', engineer: 'Mary Major', createDate: '2025-09-12 07:05:50', modifyDate: '2025-09-12 07:29:02', stkWenNo: '', technician: '', equipmentNo: '', adpErrorCode: '' },
+          { id: `${i + 1}-10`, seqNo: 11, claimGroup: '[RLTP01] Related Parts Code', claimCode: '[RLTP01] Related Parts Code', problemGroup: '[PUB000] Related Parts', problemCode: '[PUB000] Related Parts', subReasonCode: '[R10-2] Replace new parts to solve the problem', actionGroup: '[R] Repair OK', actionCode: '[R10] Add or replace new parts can solve the problem', orgSn: 'SCNRKD00036950A', orgPn: '13NR0D90L47011', newSn: '', newPn: '13NR0D90L47011', lotDateCode: 'G634JY LCD CAMERA GASKET', memo: 'MEMO', status: 'REPAIR', engineer: 'Mary Major', createDate: '2025-09-12 07:05:53', modifyDate: '2025-09-12 07:29:02', stkWenNo: '', technician: '', equipmentNo: '', adpErrorCode: '' },
         ],
         finalTest: [
           { task: 'WTP', taskResult: 'PASS', taskResultDescription: 'WTP task is DONE.', uploadDate: '2025-09-12 07:07:29', systemCheck: 'Finished', bypassReason: '', action: '' },
