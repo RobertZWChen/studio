@@ -3,7 +3,6 @@
 
 import type { RepairQuotation } from '@/lib/rma-data';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { ScrollArea } from '@/components/ui/scroll-area';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Separator } from '@/components/ui/separator';
 
@@ -52,40 +51,38 @@ export function QuotationInvoiceModal({ quotation }: QuotationInvoiceModalProps)
       
       <Separator className="bg-black my-4" />
 
-      <ScrollArea className="w-full h-[40vh] border">
-        <Table>
-          <TableHeader>
-            <TableRow>
-              <TableHead><Checkbox disabled /></TableHead>
-              <TableHead>Serial No.</TableHead>
-              <TableHead>Part No.</TableHead>
-              <TableHead>Part Description</TableHead>
-              <TableHead>Warranty Type</TableHead>
-              <TableHead>Qty</TableHead>
-              <TableHead>Unit Price($)</TableHead>
-              <TableHead>Subtotal($)</TableHead>
-              <TableHead>Discount($)</TableHead>
-              <TableHead>Total($)</TableHead>
+      <Table>
+        <TableHeader>
+          <TableRow>
+            <TableHead><Checkbox disabled /></TableHead>
+            <TableHead>Serial No.</TableHead>
+            <TableHead>Part No.</TableHead>
+            <TableHead>Part Description</TableHead>
+            <TableHead>Warranty Type</TableHead>
+            <TableHead>Qty</TableHead>
+            <TableHead>Unit Price($)</TableHead>
+            <TableHead>Subtotal($)</TableHead>
+            <TableHead>Discount($)</TableHead>
+            <TableHead>Total($)</TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          {quotation.items.map((item) => (
+            <TableRow key={item.id}>
+              <TableCell><Checkbox disabled /></TableCell>
+              <TableCell>{item.serialNo}</TableCell>
+              <TableCell>{item.partNo}</TableCell>
+              <TableCell>{item.partDescription}</TableCell>
+              <TableCell>{item.warrantyType}</TableCell>
+              <TableCell>{item.qty}</TableCell>
+              <TableCell className="text-right">{item.unitPrice.toFixed(2)}</TableCell>
+              <TableCell className="text-right">{item.subtotal.toFixed(2)}</TableCell>
+              <TableCell className="text-right">{item.discount.toFixed(2)}</TableCell>
+              <TableCell className="text-right">{item.total.toFixed(2)}</TableCell>
             </TableRow>
-          </TableHeader>
-          <TableBody>
-            {quotation.items.map((item) => (
-              <TableRow key={item.id}>
-                <TableCell><Checkbox disabled /></TableCell>
-                <TableCell>{item.serialNo}</TableCell>
-                <TableCell>{item.partNo}</TableCell>
-                <TableCell>{item.partDescription}</TableCell>
-                <TableCell>{item.warrantyType}</TableCell>
-                <TableCell>{item.qty}</TableCell>
-                <TableCell className="text-right">{item.unitPrice.toFixed(2)}</TableCell>
-                <TableCell className="text-right">{item.subtotal.toFixed(2)}</TableCell>
-                <TableCell className="text-right">{item.discount.toFixed(2)}</TableCell>
-                <TableCell className="text-right">{item.total.toFixed(2)}</TableCell>
-              </TableRow>
-            ))}
-          </TableBody>
-        </Table>
-      </ScrollArea>
+          ))}
+        </TableBody>
+      </Table>
       
       <div className="flex justify-end mt-4">
         <div className="text-right space-y-1">
