@@ -70,7 +70,7 @@ export default function RmaTrackerPage() {
       <main className="p-4 lg:p-6">
         <div className="flex flex-col gap-4">
           <HeaderTabs activeTab={activeTab} onTabChange={setActiveTab} />
-          <div className="mt-4">{renderTabContent()}</div>
+          <div className="mt-[-2px]">{renderTabContent()}</div>
         </div>
       </main>
       <DetailsModal

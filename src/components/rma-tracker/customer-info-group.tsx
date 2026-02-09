@@ -5,7 +5,6 @@ import { GroupBox } from "@/components/rma-tracker/group-box";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-import { RequiredLabel } from "@/components/rma-tracker/required-label";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 
@@ -21,11 +20,7 @@ export function CustomerInfoGroup({ customerInfo, onOpenModal }: CustomerInfoGro
         <div className="grid grid-cols-2 gap-4">
           <div className="space-y-1">
             <Label>Contact</Label>
-             <Button
-                variant="outline"
-                onClick={() => onOpenModal("Contact Details", `Contact ID: ${customerInfo.contact}\nName: ${customerInfo.contactName}`)}
-                className="w-full justify-start text-left font-normal border-2 border-accent text-foreground hover:bg-accent/10"
-                >
+            <Button variant="link" className="p-0 h-auto justify-start text-blue-600">
                 {customerInfo.contact}
             </Button>
           </div>
@@ -69,7 +64,13 @@ export function CustomerInfoGroup({ customerInfo, onOpenModal }: CustomerInfoGro
         </div>
         <div className="space-y-1">
             <Label>Customer Memo</Label>
-            <Textarea value={customerInfo.customerMemo} disabled readOnly className="h-20" />
+            <Textarea 
+                value={customerInfo.customerMemo} 
+                disabled 
+                readOnly 
+                className="h-20" 
+                onClick={() => onOpenModal("Customer Memo", customerInfo.customerMemo)}
+            />
         </div>
       </div>
     </GroupBox>

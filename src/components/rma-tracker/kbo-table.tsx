@@ -18,6 +18,7 @@ export function KboTable({ product }: KboTableProps) {
             <TableRow>
               <TableHead>Group</TableHead>
               <TableHead>Seq No</TableHead>
+              <TableHead>Cancel Reason</TableHead>
               <TableHead>Status</TableHead>
               <TableHead>Req Type</TableHead>
               <TableHead>Charge</TableHead>
@@ -35,6 +36,7 @@ export function KboTable({ product }: KboTableProps) {
               <TableRow key={kbo.id}>
                 <TableCell>{kbo.group}</TableCell>
                 <TableCell>{kbo.seqNo}</TableCell>
+                <TableCell>{kbo.cancelReason}</TableCell>
                 <TableCell>{kbo.status}</TableCell>
                 <TableCell>{kbo.reqType}</TableCell>
                 <TableCell>{kbo.charge}</TableCell>

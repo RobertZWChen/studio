@@ -17,7 +17,10 @@ export function ClaimCodeList({ product }: ClaimCodeListProps) {
           <TableHeader className="sticky top-0 bg-card z-10">
             <TableRow>
               <TableHead>Claim Code</TableHead>
-              <TableHead>Confirmation</TableHead>
+              <TableHead>Frequency</TableHead>
+              <TableHead>Connectivity</TableHead>
+              <TableHead>Scenario</TableHead>
+              <TableHead>Confirmation (recognize claim)</TableHead>
               <TableHead>PreOrder Problem</TableHead>
             </TableRow>
           </TableHeader>
@@ -25,6 +28,9 @@ export function ClaimCodeList({ product }: ClaimCodeListProps) {
             {product.claimCodeList.map((claim) => (
               <TableRow key={claim.id}>
                 <TableCell className="max-w-xs truncate">{claim.claimCode}</TableCell>
+                <TableCell>{claim.frequency}</TableCell>
+                <TableCell>{claim.connectivity}</TableCell>
+                <TableCell>{claim.scenario}</TableCell>
                 <TableCell>{claim.confirmation}</TableCell>
                 <TableCell className="max-w-xs truncate">{claim.preOrderProblem}</TableCell>
               </TableRow>

@@ -1,19 +1,15 @@
 "use client";
 
-import { useState } from "react";
 import type { RmaInfo } from "@/lib/rma-data";
-import { format } from "date-fns";
 import { GroupBox } from "@/components/rma-tracker/group-box";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { Calendar } from "@/components/ui/calendar";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Calendar as CalendarIcon } from "lucide-react";
-import { cn } from "@/lib/utils";
-import { RequiredLabel } from "./required-label";
 import { OtherDetailsModal } from "./other-details-modal";
+import { RequiredLabel } from "./required-label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "../ui/select";
+import { format } from "date-fns";
+
 
 interface RmaInfoGroupProps {
   rmaInfo: RmaInfo;
@@ -21,7 +17,6 @@ interface RmaInfoGroupProps {
 }
 
 export function RmaInfoGroup({ rmaInfo, onOpenModal }: RmaInfoGroupProps) {
-  const [date, setDate] = useState<Date | undefined>(rmaInfo.issueDate2);
 
   return (
     <GroupBox title="RMA Info">
@@ -39,20 +34,20 @@ export function RmaInfoGroup({ rmaInfo, onOpenModal }: RmaInfoGroupProps) {
           <div className="space-y-1"><Label>Client (Lean)</Label><Input disabled value={rmaInfo.clientLean} /></div>
           <div className="space-y-1">
             <Label>Other Details</Label>
-            <Button variant="outline" className="w-full border-2 border-accent text-foreground hover:bg-accent/10" onClick={() => onOpenModal("Details", <OtherDetailsModal rmaInfo={rmaInfo} />, "sm:max-w-[960px]")}>Details</Button>
+            <Button variant="link" className="p-0 h-auto text-blue-600" onClick={() => onOpenModal("Details", <OtherDetailsModal rmaInfo={rmaInfo} />, "sm:max-w-[960px]")}>Details</Button>
           </div>
         </div>
 
         {/* Right Column */}
         <div className="space-y-4">
-          <div className="space-y-1"><Label>Header Status</Label><Input defaultValue={rmaInfo.headerStatus} /></div>
+          <div className="space-y-1"><Label>Header Status</Label><Input disabled value={rmaInfo.headerStatus} /></div>
           <div className="space-y-1"><Label>Apply No.</Label><Input disabled value={rmaInfo.applyNo} /></div>
           <div className="space-y-1"><Label>Issuer</Label><Input disabled value={rmaInfo.issuer} /></div>
-          <div className="space-y-1"><Label>Repair Type (Lean)</Label><Input defaultValue={rmaInfo.repairTypeLean} /></div>
-          <div className="space-y-1"><Label>Cust Type</Label><Input defaultValue={rmaInfo.custType} /></div>
+          <div className="space-y-1"><Label>Repair Type (Lean)</Label><Input disabled value={rmaInfo.repairTypeLean} /></div>
+          <div className="space-y-1"><Label>Cust Type</Label><Input disabled value={rmaInfo.custType} /></div>
           <div className="space-y-1">
             <RequiredLabel>Customer DOA</RequiredLabel>
-            <Select defaultValue={rmaInfo.customerDOA}>
+            <Select disabled defaultValue={rmaInfo.customerDOA}>
                 <SelectTrigger>
                     <SelectValue placeholder="Select Y/N" />
                 </SelectTrigger>

@@ -12,7 +12,6 @@ export interface RmaInfo {
   repairTypeLean: string;
   custType: string;
   customerDOA: "Y" | "N";
-  // New fields for 'Details' modal
   customerPN?: string;
   closedDate?: Date;
   destPort?: string;
@@ -47,14 +46,13 @@ export interface CustomerInfo {
 
 export interface ShippingInfo {
   shippingTypeDesc: string;
-  mailInOut: string;
   address: string;
   city: string;
   state: string;
   country: string;
   zip: string;
-  pickupDateTime: string;
-  deliveredDateTime: string;
+  pickupDateTime?: string;
+  deliveredDateTime?: string;
   forwarder: string;
   trackingNo: string;
 }
@@ -63,6 +61,7 @@ export interface KboItem {
   id: string;
   group: string;
   seqNo: string;
+  cancelReason: string;
   status: string;
   reqType: string;
   charge: string;
@@ -87,28 +86,30 @@ export interface RepairDetailItem {
 export interface ClaimCodeItem {
   id: string;
   claimCode: string;
+  frequency: string;
+  connectivity: string;
+  scenario: string;
   confirmation: string;
   preOrderProblem: string;
 }
 
-export interface RepairQuotationItem {
-  item: string;
-  amount: number;
-  currency: string;
+export interface RepairQuotation {
+  quotationInvoice: string;
+  quotationInvoiceDate: string;
+  itemTotal: number;
+  eWasteFee: number;
+  salesTax: number;
+  balanceDue: number;
 }
 
 export interface FinalTestItem {
   task: string;
-  result: 'PASS' | 'FAIL' | 'N/A';
+  taskResult: 'PASS' | 'FAIL' | 'N/A';
+  taskResultDescription: string;
   uploadDate: string;
   systemCheck: string;
-}
-
-export interface CaseClosed {
-  reason: string;
-  notes: string;
-  closedBy: string;
-  date: string;
+  bypassReason: string;
+  action: string;
 }
 
 export interface Product {
@@ -131,9 +132,8 @@ export interface Product {
   kboData: KboItem[];
   repairDetailData: RepairDetailItem[];
   claimCodeList: ClaimCodeItem[];
-  repairQuotation: RepairQuotationItem[];
+  quotation: RepairQuotation;
   finalTest: FinalTestItem[];
-  caseClosed: CaseClosed;
 }
 
 export interface RmaData {
@@ -150,12 +150,12 @@ export const rmaData: RmaData = {
     issueDate2: new Date("2025-08-21"),
     reasonLean: "None",
     clientLean: "Brayan Chavez",
-    otherDetails: "Click to see details",
-    headerStatus: "OPEN",
-    applyNo: "APP-12345",
-    issuer: "John Doe",
-    repairTypeLean: "Standard Repair",
-    custType: "Enterprise",
+    otherDetails: "Details",
+    headerStatus: "CLOSED",
+    applyNo: "7856360",
+    issuer: "Raheim R.",
+    repairTypeLean: "(New)Repair",
+    custType: "ASUS-End-user",
     customerDOA: "N",
     customerPN: "CPN-456",
     closedDate: new Date("2025-09-11"),
@@ -172,10 +172,10 @@ export const rmaData: RmaData = {
     signatureOption: "INDIRECT",
     reasonCode: "PUR",
     createDept: "STARTEK_JM",
-    callCase: "N2508024898-0001",
-    lastModifyDate: new Date("2025-08-21T16:34:40Z"),
-    createDate: new Date("2025-08-21T16:34:40Z"),
+    callCase: "N2508024988-0001",
+    createDate: new Date("2025-08-22"),
     lastModifyDept: "STARTEK_JM",
+    lastModifyDate: new Date("2025-08-22"),
   },
   customerInfo: {
     contact: "Brayan Chavez",
@@ -189,87 +189,71 @@ export const rmaData: RmaData = {
 USBVT81285: Deleted RMA: Email Issue`,
   },
   products: [
-    ...Array.from({ length: 200 }, (_, i) => {
-      const statuses: ("CLOSED" | "FINALTEST" | "IN_REPAIR" | "PENDING")[] = ["CLOSED", "FINALTEST", "IN_REPAIR", "PENDING"];
-      const status = statuses[i % statuses.length];
-      const sn = `SN${(20240000 + i + 1).toString()}`;
+    ...Array.from({ length: 20 }, (_, i) => {
+      const statuses: ("CLOSED" | "FINALTEST" | "IN_REPAIR" | "PENDING")[] = ["CLOSED", "FINALTEST"];
+      const sn = i % 2 === 0 ? `N6NXCV018${100000 + i * 11}D` : `N6NXCV018${100000 + i * 11}G`;
       return {
         id: i + 1,
         sn: sn,
-        status: status,
-        productType: "Server Motherboard",
-        productSN: sn,
-        model: `MB-X${1000 + i}`,
-        partNo: `PN-00${100 + i}`,
-        warranty: i % 5 === 0 ? "Expired" : "Active",
+        status: statuses[i % statuses.length],
+        productType: "GAMING NOTEBOOK (System)",
+        productSN: "SCNRKD00036950A",
+        model: "G614JIR-XS96",
+        partNo: "90NR0IG5-M000S0",
+        warranty: "IW (2026-05-21)",
         eta: new Date("2026-01-01"),
         modifyUser: "Robert Chen",
-        modifyDate: "2025-09-11",
-        memo: i % 10 === 0 ? "Customer Follow-up Required" : "",
-        problemDescription: `WARRANTY STATUS:IW
-PRODUCT ISSUE: Device dropped-Screen bent with chips.`,
+        modifyDate: "Robert Chen",
+        memo: "",
+        problemDescription: `WARRANTY STATUS: IW
+PRODUCT ISSUE: Device dropped - Screen bent with chips.`,
         repairSolution: `1. Tech name: Tech 2
-2. Tech Diagnosis Steps: 
-CID: case bent, replace LCD, LCD cover, LCD bezel.
-CID: KB case has a dent on the left corner, replace keyboard.
-cosmetic issue, bottom case scratched, no replace.
-3. Aging Test (Y/NA): Y
-4. Jig board (Y/NA): N 
-5. EC Reset (Y/N/NA): Y
-6. RE-OS (Y/NA): Y
-7. RMA SHIM (Y/N/NA): N
-8. CX complaint resolved (Y/N): Y-Replaced all CID parts.
-9. Partial Repair (Y/N): N`,
+2. Tech Diagnosis Steps:
+   CID: case bent, replace LCD, LCD cover, LCD bezel.
+   CID: KB case has a dent on the left corner, replace keyboard.
+   cosmetic issue, bottom case scratched, no replace.`,
         shipInInfo: {
-          shippingTypeDesc: 'Standard Ground',
-          mailInOut: 'Mail In',
-          address: '123 Customer St, Suite 100',
-          city: 'Anytown',
-          state: 'CA',
-          country: 'USA',
-          zip: '98765',
-          pickupDateTime: '2024-07-10 10:00:00',
-          deliveredDateTime: '2024-07-15 14:30:00',
-          forwarder: 'UPS',
-          trackingNo: `1Z${(9999999999999999 + i).toString().slice(-16)}`
+          shippingTypeDesc: 'Mail in/Out',
+          forwarder: 'FEDEX_US',
+          trackingNo: '791905862250',
+          city: 'SANTA FE',
+          state: 'NM',
+          country: 'US',
+          zip: '87507',
+          address: '45 Los Pinos Rd #13\nSANTA FE NM 87507, USA',
         },
         shipOutInfo: {
-          shippingTypeDesc: 'FedEx Priority',
-          mailInOut: 'Mail Out',
-          address: '123 Customer St, Suite 100',
-          city: 'Anytown',
-          state: 'CA',
-          country: 'USA',
-          zip: '98765',
-          pickupDateTime: '2025-09-13 17:00:00',
-          deliveredDateTime: 'N/A',
-          forwarder: 'FedEx',
-          trackingNo: '884310251916'
+          shippingTypeDesc: 'Mail Out',
+          forwarder: 'FEDEX_US',
+          trackingNo: '884310251916',
+          pickupDateTime: '2025-09-13 05:01:00',
+          deliveredDateTime: '2025-09-16 06:26:00',
+          address: '45 Los Pinos Rd #13\nSANTA FE NM 87507, USA',
+          city: 'SANTA FE',
+          state: 'NM',
+          country: 'US',
+          zip: '87507',
         },
         claimCodeList: [
-          { id: '1', claimCode: '[NBFG01] Cosmetic parts or Keycap has (Scratch, Crack, Dent, Bump, Dirty, Paint peeling off / Loose / missing screws)', confirmation: 'Confirmed', preOrderProblem: '[NOM016] Cosmetic damage on the mechanical parts' },
-          { id: '2', claimCode: '[ABFG02] Cannot Power On', confirmation: 'Pending', preOrderProblem: '[POW001] No Power' },
+          { id: '1', claimCode: '[NBFG01] Cosmetic parts or Keycap has (Scratch, Crack, Dent, Bump, Dirty, Paint peeling off / Loose / missing screws)', frequency: 'Always', connectivity: 'N/A', scenario: 'During unboxing', confirmation: 'Confirmed', preOrderProblem: '[NOM016] Cosmetic damage on the mechanical parts' },
         ],
-        repairQuotation: [
-          { item: 'Screen Replacement', amount: 250, currency: 'USD' },
-          { item: 'Labor', amount: 80, currency: 'USD' },
-        ],
+        quotation: {
+          quotationInvoice: 'REP-USBVT81287',
+          quotationInvoiceDate: '2025-11-05 09:21:27',
+          itemTotal: 604.16,
+          eWasteFee: 0.00,
+          salesTax: 49.48,
+          balanceDue: 653.64,
+        },
         kboData: [
-          { id: '1', group: '1', seqNo: '1', status: 'CLOSED', reqType: 'WEB_REPLACE', charge: 'Y', kboCharge: 'CID', orderType: 'Manually', newPn: '18010-16023300', newPnDesc: 'LCD 16.0 WXGA', newSn: 'SN-NEW-001', orgPn: '18010-16040200', orgPnDesc: 'Old LCD screen' },
+          { id: '1', group: '1', seqNo: '1', cancelReason: '', status: 'CLOSED', reqType: 'WEB_REPLACE', charge: 'Y', kboCharge: 'CID', orderType: 'Manually', newPn: '18010-16023300', newPnDesc: 'LCD 16.0 WXGA', newSn: 'SN-NEW-001', orgPn: '18010-16040200', orgPnDesc: 'Old LCD screen' },
         ],
         repairDetailData: [
           { id: '1', seqNo: '001', claimGroup: "CG01", claimCode: 'CC01-Damaged', problemGroup: 'PG01', problemCode: 'PC01-Screen' },
-          { id: '2', seqNo: '002', claimGroup: "CG02", claimCode: 'CC02-Power', problemGroup: 'PG02', problemCode: 'PC02-Board' },
         ],
         finalTest: [
-          { task: 'WTP', result: 'PASS', uploadDate: '2025-09-12 07:07:29', systemCheck: 'Finished' },
+          { task: 'WTP', taskResult: 'PASS', taskResultDescription: 'WTP task is DONE.', uploadDate: '2025-09-12 07:07:29', systemCheck: 'Finished', bypassReason: '', action: '' },
         ],
-        caseClosed: {
-          reason: 'Repair Completed',
-          notes: 'Customer notified. Awaiting shipment.',
-          closedBy: 'Agent-Smith',
-          date: '2025-09-12'
-        }
       };
     }),
   ],
