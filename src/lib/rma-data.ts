@@ -59,6 +59,58 @@ export interface ShippingInfo {
   trackingNo: string;
 }
 
+export interface KboItem {
+  id: string;
+  group: string;
+  seqNo: string;
+  status: string;
+  reqType: string;
+  charge: string;
+  kboCharge: string;
+  orderType: string;
+  newPn: string;
+  newPnDesc: string;
+  newSn: string;
+  orgPn: string;
+  orgPnDesc: string;
+}
+
+export interface RepairDetailItem {
+  id: string;
+  item: string;
+  status: string;
+  repairCode: string;
+  repairDesc: string;
+  componentPn: string;
+  componentDesc: string;
+  qty: number;
+}
+
+export interface ClaimCode {
+  code: string;
+  description: string;
+}
+
+export interface RepairQuotation {
+  item: string;
+  amount: number;
+  currency: string;
+}
+
+export interface FinalTest {
+  testName: string;
+  result: 'PASS' | 'FAIL' | 'N/A';
+  tester: string;
+  date: string;
+}
+
+export interface CaseClosed {
+  reason: string;
+  notes: string;
+  closedBy: string;
+  date: string;
+}
+
 export interface Product {
   id: number;
   sn: string;
@@ -76,6 +128,12 @@ export interface Product {
   repairSolution: string;
   shipInInfo: ShippingInfo;
   shipOutInfo: ShippingInfo;
+  kboData: KboItem[];
+  repairDetailData: RepairDetailItem[];
+  claimCodeList: ClaimCode[];
+  repairQuotation: RepairQuotation[];
+  finalTest: FinalTest[];
+  caseClosed: CaseClosed;
 }
 
 export interface RmaData {
@@ -193,6 +251,33 @@ This text describes what was done to fix the item for ${sn}.`,
           deliveredDateTime: 'N/A',
           forwarder: 'FedEx',
           trackingNo: `98765432101${i}`
+        },
+        claimCodeList: [
+          { code: 'C-01', description: 'Cracked Screen' },
+          { code: 'D-05', description: 'Water Damage' },
+        ],
+        repairQuotation: [
+          { item: 'Screen Replacement', amount: 250, currency: 'USD' },
+          { item: 'Labor', amount: 80, currency: 'USD' },
+        ],
+        kboData: [
+          { id: '1', group: 'A', seqNo: '001', status: 'OPEN', reqType: 'REPAIR', charge: 'Y', kboCharge: 'Y', orderType: 'STANDARD', newPn: 'PN-NEW-01', newPnDesc: 'New Part Alpha', newSn: 'SN-NEW-001', orgPn: 'PN-OLD-01', orgPnDesc: 'Old Part Alpha' },
+          { id: '2', group: 'A', seqNo: '002', status: 'CLOSED', reqType: 'REPLACE', charge: 'N', kboCharge: 'N', orderType: 'WARRANTY', newPn: 'PN-NEW-02', newPnDesc: 'New Part Beta', newSn: 'SN-NEW-002', orgPn: 'PN-OLD-02', orgPnDesc: 'Old Part Beta' },
+        ],
+        repairDetailData: [
+          { id: '1', item: '001', status: 'REPAIRED', repairCode: 'R01', repairDesc: 'Replaced mainboard', componentPn: 'MB-123', componentDesc: 'Mainboard v1.2', qty: 1 },
+          { id: '2', item: '002', status: 'TESTED', repairCode: 'T05', repairDesc: 'Ran diagnostics', componentPn: 'N/A', componentDesc: 'N/A', qty: 0 },
+        ],
+        finalTest: [
+          { testName: 'Power On', result: 'PASS', tester: 'Tech-02', date: '2024-07-21' },
+          { testName: 'Display Check', result: 'PASS', tester: 'Tech-02', date: '2024-07-21' },
+          { testName: 'Network Test', result: 'PASS', tester: 'Tech-02', date: '2024-07-21' },
+        ],
+        caseClosed: {
+          reason: 'Repair Completed',
+          notes: 'Customer notified. Awaiting shipment.',
+          closedBy: 'Agent-Smith',
+          date: '2024-07-22'
         }
       };
     }),

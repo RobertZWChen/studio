@@ -2,11 +2,16 @@
 
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
-export function HeaderTabs() {
+interface HeaderTabsProps {
+  activeTab: string;
+  onTabChange: (value: string) => void;
+}
+
+export function HeaderTabs({ activeTab, onTabChange }: HeaderTabsProps) {
   const tabs = ["RMA Status", "Transaction", "Repair Doc.", "Support Site", "Business Log"];
 
   return (
-    <Tabs defaultValue="RMA Status">
+    <Tabs value={activeTab} onValueChange={onTabChange}>
       <TabsList className="bg-transparent p-0 gap-1 h-auto">
         {tabs.map((tab) => (
           <TabsTrigger
