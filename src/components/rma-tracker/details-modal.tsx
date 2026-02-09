@@ -23,8 +23,8 @@ interface DetailsModalProps {
 export function DetailsModal({ isOpen, setIsOpen, title, children, className }: DetailsModalProps) {
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
-      <DialogContent className={cn("sm:max-w-[600px] border-heavy rounded-lg bg-card p-0", className)}>
-        <DialogHeader className="p-4">
+      <DialogContent className={cn("sm:max-w-[960px] border-heavy rounded-lg bg-card p-0 flex flex-col max-h-[85vh]", className)}>
+        <DialogHeader className="p-4 shrink-0">
           <DialogTitle className="text-xl">{title}</DialogTitle>
            <DialogClose asChild>
              <Button variant="ghost" size="icon" className="absolute right-4 top-4 h-8 w-8">
@@ -33,8 +33,8 @@ export function DetailsModal({ isOpen, setIsOpen, title, children, className }: 
             </Button>
           </DialogClose>
         </DialogHeader>
-        <Separator className="bg-black"/>
-        <div className="p-4">
+        <Separator className="bg-black shrink-0"/>
+        <div className="p-4 overflow-y-auto">
           {children}
         </div>
       </DialogContent>

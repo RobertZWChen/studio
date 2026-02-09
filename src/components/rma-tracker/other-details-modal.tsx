@@ -15,7 +15,6 @@ import { Textarea } from "@/components/ui/textarea";
 import { AlertDialog, AlertDialogAction, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog";
 import { cn } from "@/lib/utils";
 import React from "react";
-import { ScrollArea } from "../ui/scroll-area";
 
 interface OtherDetailsModalProps {
   rmaInfo: RmaInfo;
@@ -71,82 +70,80 @@ function DatePickerField({ label, dateVal }: { label:string, dateVal?: Date }) {
 
 export function OtherDetailsModal({ rmaInfo }: OtherDetailsModalProps) {
   return (
-    <ScrollArea className="max-h-[70vh] pr-4">
-      <div className="space-y-4 p-1">
-        {/* RMA Info Section */}
-        <GroupBox title="RMA Info" contentClassName="p-3">
-          <div className="grid grid-cols-2 gap-x-4 gap-y-3">
-            <div className="space-y-1"><Label>Customer P/N</Label><Input defaultValue={rmaInfo.customerPN} /></div>
-            <div className="space-y-1"><Label>Apply Qty</Label><Input disabled value={rmaInfo.applyQty} /></div>
-            
-            <DatePickerField label="Closed Date" dateVal={rmaInfo.closedDate} />
-            <div className="space-y-1"><Label>Transfer RMA number</Label><Input defaultValue={rmaInfo.transferRmaNumber} /></div>
-            
-            <div className="space-y-1"><Label>Dest Port</Label><Input defaultValue={rmaInfo.destPort} /></div>
-            <div className="space-y-1"><Label>Transaction ID</Label><Input defaultValue={rmaInfo.transactionID} /></div>
-            
-            <div className="space-y-1"><Label>SH Transaction ID</Label><Input defaultValue={rmaInfo.shTransactionID} /></div>
-            <div className="flex items-end pb-1">
-              <div className="flex items-center space-x-2">
-                  <Checkbox id="cid" defaultChecked={rmaInfo.cid} />
-                  <Label htmlFor="cid" className="font-bold">CID</Label>
-              </div>
+    <div className="space-y-4 p-1">
+      {/* RMA Info Section */}
+      <GroupBox title="RMA Info" contentClassName="p-3">
+        <div className="grid grid-cols-2 gap-x-4 gap-y-3">
+          <div className="space-y-1"><Label>Customer P/N</Label><Input defaultValue={rmaInfo.customerPN} /></div>
+          <div className="space-y-1"><Label>Apply Qty</Label><Input disabled value={rmaInfo.applyQty} /></div>
+          
+          <DatePickerField label="Closed Date" dateVal={rmaInfo.closedDate} />
+          <div className="space-y-1"><Label>Transfer RMA number</Label><Input defaultValue={rmaInfo.transferRmaNumber} /></div>
+          
+          <div className="space-y-1"><Label>Dest Port</Label><Input defaultValue={rmaInfo.destPort} /></div>
+          <div className="space-y-1"><Label>Transaction ID</Label><Input defaultValue={rmaInfo.transactionID} /></div>
+          
+          <div className="space-y-1"><Label>SH Transaction ID</Label><Input defaultValue={rmaInfo.shTransactionID} /></div>
+          <div className="flex items-end pb-1">
+            <div className="flex items-center space-x-2">
+                <Checkbox id="cid" defaultChecked={rmaInfo.cid} />
+                <Label htmlFor="cid" className="font-bold">CID</Label>
             </div>
           </div>
-        </GroupBox>
+        </div>
+      </GroupBox>
 
-        {/* Fedex Label Section */}
-        <GroupBox title="Fedex Label" contentClassName="p-3">
-          <div className="grid grid-cols-2 gap-x-4 gap-y-3">
-              <div className="space-y-1">
-                  <Label>Service Type</Label>
-                  <Select defaultValue={rmaInfo.serviceType}>
-                      <SelectTrigger><SelectValue/></SelectTrigger>
-                      <SelectContent>
-                          <SelectItem value="FEDEX_GROUND">FedEx Ground</SelectItem>
-                          <SelectItem value="PRIORITY_OVERNIGHT">Priority Overnight</SelectItem>
-                      </SelectContent>
-                  </Select>
-              </div>
-              <div className="space-y-1">
-                  <Label>Signature Option</Label>
-                  <Select defaultValue={rmaInfo.signatureOption}>
-                      <SelectTrigger><SelectValue/></SelectTrigger>
-                      <SelectContent>
-                          <SelectItem value="INDIRECT">Indirect Signature Required</SelectItem>
-                          <SelectItem value="DIRECT">Direct Signature Required</SelectItem>
-                      </SelectContent>
-                  </Select>
-              </div>
-              <div className="space-y-1"><Label>FedEx No</Label><Input defaultValue={rmaInfo.fedexNo} /></div>
-              <div className="space-y-1">
-                  <Label>Reason Code</Label>
-                  <Select defaultValue={rmaInfo.reasonCode}>
-                      <SelectTrigger><SelectValue/></SelectTrigger>
-                      <SelectContent>
-                          <SelectItem value="PUR">PUR</SelectItem>
-                          <SelectItem value="OTH">Other</SelectItem>
-                      </SelectContent>
-                  </Select>
-              </div>
-          </div>
-          <div className="grid grid-cols-1 gap-y-3 mt-3">
-            <div className="space-y-1"><Label>FedEx URL</Label><Textarea defaultValue={rmaInfo.fedexUrl} rows={2} /></div>
-            <div className="space-y-1"><Label>FedEx Message</Label><Textarea defaultValue={rmaInfo.fedexMessage} rows={2} /></div>
-          </div>
-        </GroupBox>
+      {/* Fedex Label Section */}
+      <GroupBox title="Fedex Label" contentClassName="p-3">
+        <div className="grid grid-cols-2 gap-x-4 gap-y-3">
+            <div className="space-y-1">
+                <Label>Service Type</Label>
+                <Select defaultValue={rmaInfo.serviceType}>
+                    <SelectTrigger><SelectValue/></SelectTrigger>
+                    <SelectContent>
+                        <SelectItem value="FEDEX_GROUND">FedEx Ground</SelectItem>
+                        <SelectItem value="PRIORITY_OVERNIGHT">Priority Overnight</SelectItem>
+                    </SelectContent>
+                </Select>
+            </div>
+            <div className="space-y-1">
+                <Label>Signature Option</Label>
+                <Select defaultValue={rmaInfo.signatureOption}>
+                    <SelectTrigger><SelectValue/></SelectTrigger>
+                    <SelectContent>
+                        <SelectItem value="INDIRECT">Indirect Signature Required</SelectItem>
+                        <SelectItem value="DIRECT">Direct Signature Required</SelectItem>
+                    </SelectContent>
+                </Select>
+            </div>
+            <div className="space-y-1"><Label>FedEx No</Label><Input defaultValue={rmaInfo.fedexNo} /></div>
+            <div className="space-y-1">
+                <Label>Reason Code</Label>
+                <Select defaultValue={rmaInfo.reasonCode}>
+                    <SelectTrigger><SelectValue/></SelectTrigger>
+                    <SelectContent>
+                        <SelectItem value="PUR">PUR</SelectItem>
+                        <SelectItem value="OTH">Other</SelectItem>
+                    </SelectContent>
+                </Select>
+            </div>
+        </div>
+        <div className="grid grid-cols-1 gap-y-3 mt-3">
+          <div className="space-y-1"><Label>FedEx URL</Label><Textarea defaultValue={rmaInfo.fedexUrl} rows={2} /></div>
+          <div className="space-y-1"><Label>FedEx Message</Label><Textarea defaultValue={rmaInfo.fedexMessage} rows={2} /></div>
+        </div>
+      </GroupBox>
 
-        {/* Management Section */}
-        <GroupBox title="Management" contentClassName="p-3">
-          <div className="grid grid-cols-2 gap-x-4 gap-y-3">
-              <InfoLinkButton label="Create Dept" value={rmaInfo.createDept} />
-              <DatePickerField label="Create Date" dateVal={rmaInfo.createDate} />
-              <InfoLinkButton label="Call Case" value={rmaInfo.callCase} />
-              <InfoLinkButton label="Last Modify Dept" value={rmaInfo.lastModifyDept} />
-              <DatePickerField label="Last Modify Date" dateVal={rmaInfo.lastModifyDate} />
-          </div>
-        </GroupBox>
-      </div>
-    </ScrollArea>
+      {/* Management Section */}
+      <GroupBox title="Management" contentClassName="p-3">
+        <div className="grid grid-cols-2 gap-x-4 gap-y-3">
+            <InfoLinkButton label="Create Dept" value={rmaInfo.createDept} />
+            <DatePickerField label="Create Date" dateVal={rmaInfo.createDate} />
+            <InfoLinkButton label="Call Case" value={rmaInfo.callCase} />
+            <InfoLinkButton label="Last Modify Dept" value={rmaInfo.lastModifyDept} />
+            <DatePickerField label="Last Modify Date" dateVal={rmaInfo.lastModifyDate} />
+        </div>
+      </GroupBox>
+    </div>
   );
 }
