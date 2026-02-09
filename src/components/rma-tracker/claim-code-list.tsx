@@ -2,6 +2,7 @@
 
 import type { Product } from "@/lib/rma-data";
 import { GroupBox } from "@/components/rma-tracker/group-box";
+import { ScrollArea } from "@/components/ui/scroll-area";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 
 interface ClaimCodeListProps {
@@ -11,7 +12,7 @@ interface ClaimCodeListProps {
 export function ClaimCodeList({ product }: ClaimCodeListProps) {
   return (
     <GroupBox title="Claim Code List" contentClassName="p-0">
-      <div className="h-72 overflow-auto border-t">
+      <ScrollArea className="h-72 w-full border-t">
         <Table className="min-w-[1200px] whitespace-nowrap">
           <TableHeader className="sticky top-0 z-10 bg-muted">
             <TableRow className="hover:bg-muted">
@@ -44,7 +45,7 @@ export function ClaimCodeList({ product }: ClaimCodeListProps) {
             ))}
           </TableBody>
         </Table>
-      </div>
+      </ScrollArea>
     </GroupBox>
   );
 }
