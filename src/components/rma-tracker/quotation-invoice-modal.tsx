@@ -12,20 +12,20 @@ interface QuotationInvoiceModalProps {
 
 export function QuotationInvoiceModal({ quotation }: QuotationInvoiceModalProps) {
   return (
-    <div className="p-6 bg-white text-black font-sans text-sm">
-      <div className="flex justify-between items-start mb-4">
+    <div className="p-4 bg-white text-black font-sans text-sm">
+      <div className="flex justify-between items-start mb-2">
         <div>
           <h2 className="text-lg font-bold">Quotation Invoice: {quotation.quotationInvoice}</h2>
-          <p className="mt-2">ASUS Computer International 48720 Kato Road Fremont</p>
+          <p className="mt-1 text-xs">ASUS Computer International 48720 Kato Road Fremont</p>
         </div>
-        <div className="text-right">
+        <div className="text-right text-xs">
             <svg
                 width="100"
                 height="22"
                 viewBox="0 0 100 22"
                 fill="none"
                 xmlns="http://www.w3.org/2000/svg"
-                className="ml-auto mb-2"
+                className="ml-auto mb-1"
                 >
                 <path
                     d="M37.9493 0.283129L27.4697 18.0693L16.9902 0.283129H0L22.2299 21.414H32.7095L54.9395 0.283129H37.9493Z"
@@ -49,47 +49,47 @@ export function QuotationInvoiceModal({ quotation }: QuotationInvoiceModalProps)
         </div>
       </div>
       
-      <Separator className="bg-black my-4" />
+      <Separator className="bg-black my-2" />
 
       <Table>
         <TableHeader>
           <TableRow>
-            <TableHead><Checkbox disabled /></TableHead>
-            <TableHead>Serial No.</TableHead>
-            <TableHead>Part No.</TableHead>
-            <TableHead>Part Description</TableHead>
-            <TableHead>Warranty Type</TableHead>
-            <TableHead>Qty</TableHead>
-            <TableHead>Unit Price($)</TableHead>
-            <TableHead>Subtotal($)</TableHead>
-            <TableHead>Discount($)</TableHead>
-            <TableHead>Total($)</TableHead>
+            <TableHead className="p-1 h-auto"><Checkbox disabled /></TableHead>
+            <TableHead className="p-1 h-auto">Serial No.</TableHead>
+            <TableHead className="p-1 h-auto">Part No.</TableHead>
+            <TableHead className="p-1 h-auto">Part Description</TableHead>
+            <TableHead className="p-1 h-auto">Warranty Type</TableHead>
+            <TableHead className="p-1 h-auto">Qty</TableHead>
+            <TableHead className="p-1 h-auto text-right">Unit Price($)</TableHead>
+            <TableHead className="p-1 h-auto text-right">Subtotal($)</TableHead>
+            <TableHead className="p-1 h-auto text-right">Discount($)</TableHead>
+            <TableHead className="p-1 h-auto text-right">Total($)</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
           {quotation.items.map((item) => (
             <TableRow key={item.id}>
-              <TableCell><Checkbox disabled /></TableCell>
-              <TableCell>{item.serialNo}</TableCell>
-              <TableCell>{item.partNo}</TableCell>
-              <TableCell>{item.partDescription}</TableCell>
-              <TableCell>{item.warrantyType}</TableCell>
-              <TableCell>{item.qty}</TableCell>
-              <TableCell className="text-right">{item.unitPrice.toFixed(2)}</TableCell>
-              <TableCell className="text-right">{item.subtotal.toFixed(2)}</TableCell>
-              <TableCell className="text-right">{item.discount.toFixed(2)}</TableCell>
-              <TableCell className="text-right">{item.total.toFixed(2)}</TableCell>
+              <TableCell className="p-1"><Checkbox disabled /></TableCell>
+              <TableCell className="p-1">{item.serialNo}</TableCell>
+              <TableCell className="p-1">{item.partNo}</TableCell>
+              <TableCell className="p-1">{item.partDescription}</TableCell>
+              <TableCell className="p-1">{item.warrantyType}</TableCell>
+              <TableCell className="p-1">{item.qty}</TableCell>
+              <TableCell className="p-1 text-right">{item.unitPrice.toFixed(2)}</TableCell>
+              <TableCell className="p-1 text-right">{item.subtotal.toFixed(2)}</TableCell>
+              <TableCell className="p-1 text-right">{item.discount.toFixed(2)}</TableCell>
+              <TableCell className="p-1 text-right">{item.total.toFixed(2)}</TableCell>
             </TableRow>
           ))}
         </TableBody>
       </Table>
       
-      <div className="flex justify-end mt-4">
-        <div className="text-right space-y-1">
+      <div className="flex justify-end mt-2">
+        <div className="text-right space-y-0.5 text-xs">
           <p>Item Total(Pre-Tax): {quotation.itemTotal.toFixed(2)}</p>
           <p>e-Waste Fee: {quotation.eWasteFee.toFixed(2)}</p>
           <p>Sales Tax: {quotation.salesTax.toFixed(2)}</p>
-          <p className="font-bold">Balance Due(USD): {quotation.balanceDue.toFixed(2)}</p>
+          <p className="font-bold text-sm">Balance Due(USD): {quotation.balanceDue.toFixed(2)}</p>
         </div>
       </div>
     </div>
