@@ -26,16 +26,24 @@ const SimpleTable = ({ title, headers, data }: {title: string, headers: string[]
 );
 
 const headerStatusData = [
-    { id: 1, rmaNo: 'USBVT81287', status: 'PENDING', tranMemo: 'repair-rest', entryDate: '2025-08-21', entryUser: 'Raheim R.' },
-    { id: 2, rmaNo: 'USBVT81287', status: 'APPLY', tranMemo: 'repair-rest', entryDate: '2025-08-21', entryUser: 'Raheim R.' },
-    { id: 3, rmaNo: 'USBVT81287', status: 'ACCEPT', tranMemo: 'repair-rest', entryDate: '2025-08-21', entryUser: 'Raheim R.' },
-    { id: 4, rmaNo: 'USBVT81287', status: 'RECEIVE', tranMemo: '', entryDate: '2025-08-28', entryUser: 'JimmyYan' },
-    { id: 5, rmaNo: 'USBVT81287', status: 'KEYIN', tranMemo: '', entryDate: '2025-08-28', entryUser: 'JimmyYan' },
-    { id: 6, rmaNo: 'USBVT81287', status: 'REPAIR', tranMemo: 'repair-web submitToRepair', entryDate: '2025-08-28', entryUser: 'JimmyYan' },
-    { id: 7, rmaNo: 'USBVT81287', status: 'SHIP', tranMemo: '', entryDate: '2025-09-11', entryUser: 'Huy Ngo' },
-    { id: 8, rmaNo: 'USBVT81287', status: 'CLOSED', tranMemo: '', entryDate: '2025-09-11', entryUser: 'Huy Ngo' },
+    { id: 1, status: 'PENDING', tranMemo: 'repair-rest', entryDate: '2025-08-21', entryUser: 'Raheim R.' },
+    { id: 2, status: 'APPLY', tranMemo: 'repair-rest', entryDate: '2025-08-21', entryUser: 'Raheim R.' },
+    { id: 3, status: 'ACCEPT', tranMemo: 'repair-rest', entryDate: '2025-08-21', entryUser: 'Raheim R.' },
+    { id: 4, status: 'RECEIVE', tranMemo: '', entryDate: '2025-08-28', entryUser: 'JimmyYan' },
+    { id: 5, status: 'KEYIN', tranMemo: '', entryDate: '2025-08-28', entryUser: 'JimmyYan' },
+    { id: 6, status: 'REPAIR', tranMemo: 'repair-web submitToRepair', entryDate: '2025-08-28', entryUser: 'JimmyYan' },
+    { id: 7, status: 'SHIP', tranMemo: '', entryDate: '2025-09-11', entryUser: 'Huy Ngo' },
+    { id: 8, status: 'CLOSED', tranMemo: '', entryDate: '2025-09-11', entryUser: 'Huy Ngo' },
 ];
 
+const itemStatusData = [
+    { id: 1, rmaNo: 'USBVT81287', productSn: 'SCNRKD00036950A', status: 'KEYIN', repairResult: '90NROIG5-M000SO', entryDate: '2025-08-28', entryUser: 'JimmyYan' },
+    { id: 2, rmaNo: 'USBVT81287', productSn: 'SCNRKD00036950A', status: 'PRETEST', repairResult: '', entryDate: '2025-08-28', entryUser: 'JimmyYan' },
+    { id: 3, rmaNo: 'USBVT81287', productSn: 'SCNRKD00036950A', status: 'REPAIR', repairResult: 'Pretest To Repair', entryDate: '2025-09-02', entryUser: 'Laney Chiu' },
+    { id: 4, rmaNo: 'USBVT81287', productSn: 'SCNRKD00036950A', status: 'WAIT', repairResult: '[WB16][WB16] Wait for quotation...', entryDate: '2025-09-02', entryUser: 'Laney Chiu' },
+    { id: 5, rmaNo: 'USBVT81287', productSn: 'SCNRKD00036950A', status: 'REPAIR', repairResult: 'RESUME', entryDate: '2025-09-03', entryUser: 'Brenda Chao' },
+    { id: 6, rmaNo: 'USBVT81287', productSn: 'SCNRKD00036950A', status: 'WAIT', repairResult: '[WF8][WF8] Wait for Customer Co...', entryDate: '2025-09-03', entryUser: 'Brenda Chao' },
+];
 
 export function TransactionTab() {
   return (
@@ -46,8 +54,7 @@ export function TransactionTab() {
                 <TableHeader>
                     <TableRow>
                         <TableHead className="w-[50px] text-center"><Checkbox /></TableHead>
-                        <TableHead className="w-[50px] text-center"></TableHead>
-                        <TableHead>RMA No.</TableHead>
+                        <TableHead className="w-[50px] text-center">#</TableHead>
                         <TableHead>Status</TableHead>
                         <TableHead>Tran Memo</TableHead>
                         <TableHead>Entry Date</TableHead>
@@ -59,7 +66,6 @@ export function TransactionTab() {
                     <TableRow key={row.id}>
                         <TableCell className="text-center"><Checkbox /></TableCell>
                         <TableCell className="text-center">{row.id}</TableCell>
-                        <TableCell>{row.rmaNo}</TableCell>
                         <TableCell>{row.status}</TableCell>
                         <TableCell>{row.tranMemo}</TableCell>
                         <TableCell>{row.entryDate}</TableCell>
@@ -71,14 +77,39 @@ export function TransactionTab() {
             </ScrollArea>
         </GroupBox>
 
-      <SimpleTable 
-        title="Item Status" 
-        headers={["SN", "Date", "Status", "User", "Details"]}
-        data={[
-            ["SN20240001", "2024-07-16", "IN_REPAIR", "Tech-01", "Mainboard diagnostics"],
-            ["SN20240002", "2024-07-17", "PENDING", "Tech-01", "Waiting for part"],
-        ]}
-      />
+      <GroupBox title="Item Status" contentClassName="p-0">
+          <ScrollArea className="h-60 border-t">
+              <Table>
+              <TableHeader>
+                  <TableRow>
+                      <TableHead className="w-[50px] text-center"><Checkbox /></TableHead>
+                      <TableHead className="w-[50px] text-center">#</TableHead>
+                      <TableHead>RMA No.</TableHead>
+                      <TableHead>Product SN</TableHead>
+                      <TableHead>Status</TableHead>
+                      <TableHead>Repair Result</TableHead>
+                      <TableHead>Entry Date</TableHead>
+                      <TableHead>Entry User</TableHead>
+                  </TableRow>
+              </TableHeader>
+              <TableBody>
+                  {itemStatusData.map(row => (
+                  <TableRow key={row.id}>
+                      <TableCell className="text-center"><Checkbox /></TableCell>
+                      <TableCell className="text-center">{row.id}</TableCell>
+                      <TableCell>{row.rmaNo}</TableCell>
+                      <TableCell>{row.productSn}</TableCell>
+                      <TableCell>{row.status}</TableCell>
+                      <TableCell>{row.repairResult}</TableCell>
+                      <TableCell>{row.entryDate}</TableCell>
+                      <TableCell>{row.entryUser}</TableCell>
+                  </TableRow>
+                  ))}
+              </TableBody>
+              </Table>
+          </ScrollArea>
+      </GroupBox>
+      
       <SimpleTable 
         title="Quotation Trans" 
         headers={["Date", "Action", "Amount", "User"]}
