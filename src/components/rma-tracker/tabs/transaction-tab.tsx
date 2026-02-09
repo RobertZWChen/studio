@@ -40,9 +40,13 @@ const itemStatusData = [
     { id: 1, rmaNo: 'USBVT81287', productSn: 'SCNRKD00036950A', status: 'KEYIN', repairResult: '90NROIG5-M000SO', entryDate: '2025-08-28', entryUser: 'JimmyYan' },
     { id: 2, rmaNo: 'USBVT81287', productSn: 'SCNRKD00036950A', status: 'PRETEST', repairResult: '', entryDate: '2025-08-28', entryUser: 'JimmyYan' },
     { id: 3, rmaNo: 'USBVT81287', productSn: 'SCNRKD00036950A', status: 'REPAIR', repairResult: 'Pretest To Repair', entryDate: '2025-09-02', entryUser: 'Laney Chiu' },
-    { id: 4, rmaNo: 'USBVT81287', productSn: 'SCNRKD00036950A', status: 'WAIT', repairResult: '[WB16][WB16] Wait for quotation...', entryDate: '2025-09-02', entryUser: 'Laney Chiu' },
+    { id: 4, rmaNo: 'USBVT81287', productSn: 'SCNRKD00036950A', status: 'WAIT', repairResult: '[WB16][WB16] Wait for quotation review', entryDate: '2025-09-02', entryUser: 'Laney Chiu' },
     { id: 5, rmaNo: 'USBVT81287', productSn: 'SCNRKD00036950A', status: 'REPAIR', repairResult: 'RESUME', entryDate: '2025-09-03', entryUser: 'Brenda Chao' },
-    { id: 6, rmaNo: 'USBVT81287', productSn: 'SCNRKD00036950A', status: 'WAIT', repairResult: '[WF8][WF8] Wait for Customer Co...', entryDate: '2025-09-03', entryUser: 'Brenda Chao' },
+    { id: 6, rmaNo: 'USBVT81287', productSn: 'SCNRKD00036950A', status: 'WAIT', repairResult: '[WF8][WF8] Wait for Customer Confirmation-Quote', entryDate: '2025-09-03', entryUser: 'Brenda Chao' },
+    { id: 7, rmaNo: 'USBVT81287', productSn: 'SCNRKD00036950A', status: 'REPAIR', repairResult: 'RESUME', entryDate: '2025-09-04', entryUser: 'CHARGE_PAYPAL' },
+    { id: 8, rmaNo: 'USBVT81287', productSn: 'SCNRKD00036950A', status: 'FINALTEST', repairResult: 'PASS', entryDate: '2025-09-11', entryUser: 'Huy Ngo' },
+    { id: 9, rmaNo: 'USBVT81287', productSn: 'SCNRKD00036950A', status: 'SHIP', repairResult: '', entryDate: '2025-09-11', entryUser: 'Huy Ngo' },
+    { id: 10, rmaNo: 'USBVT81287', productSn: 'SCNRKD00036950A', status: 'CLOSED', repairResult: '', entryDate: '2025-09-11', entryUser: 'Huy Ngo' },
 ];
 
 export function TransactionTab() {
