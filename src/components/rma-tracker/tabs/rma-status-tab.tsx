@@ -64,7 +64,7 @@ export function RmaStatusTab({ data, onOpenModal, textModalContent }: RmaStatusT
             
             <main className="flex-1 overflow-y-auto p-4">
                 <Collapsible open={isInfoSectionOpen} onOpenChange={setIsInfoSectionOpen} className="border-heavy rounded-lg bg-card shadow mb-4">
-                    <CollapsibleTrigger className="flex w-full items-center justify-between bg-muted rounded-t-md border-b-2 border-black p-2 font-bold cursor-pointer">
+                    <CollapsibleTrigger className="flex w-full items-center justify-between bg-muted rounded-t-md border-b-2 border-black p-2 font-bold cursor-pointer" onClick={() => setIsInfoSectionOpen((prev) => !prev)}>
                         <h3 className="text-lg pl-2">RMA Info</h3>
                         {isInfoSectionOpen ? <ChevronUp className="h-5 w-5" /> : <ChevronDown className="h-5 w-5" />}
                     </CollapsibleTrigger>
@@ -82,7 +82,7 @@ export function RmaStatusTab({ data, onOpenModal, textModalContent }: RmaStatusT
                     <RepairInfoSection product={selectedProduct} onOpenModal={(title, content) => onOpenModal(title, textModalContent(content))} />
                     <ClaimCodeList product={selectedProduct} />
                     <ShipInInfo shippingInfo={selectedProduct.shipInInfo} />
-                    <RepairQuotation product={selectedProduct} />
+                    <RepairQuotation product={selectedProduct} onOpenModal={onOpenModal} />
                     <KboTable product={selectedProduct} />
                     <RepairDetailTable product={selectedProduct} />
                     <FinalTest product={selectedProduct} />

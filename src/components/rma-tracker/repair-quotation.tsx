@@ -2,27 +2,33 @@
 
 import type { Product } from "@/lib/rma-data";
 import { GroupBox } from "@/components/rma-tracker/group-box";
-import { Button } from "../ui/button";
-import Link from "next/link";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "../ui/table";
 import { ScrollArea } from "../ui/scroll-area";
+import { QuotationInvoiceModal } from "./quotation-invoice-modal";
+import React from "react";
 
 interface RepairQuotationProps {
   product: Product;
+  onOpenModal: (title: string, content: React.ReactNode, className?: string) => void;
 }
 
-export function RepairQuotation({ product }: RepairQuotationProps) {
+export function RepairQuotation({ product, onOpenModal }: RepairQuotationProps) {
   const { quotation } = product;
 
+  const handleOpenQuotation = () => {
+    onOpenModal(
+      `Quotation Invoice: ${quotation.quotationInvoice}`,
+      <QuotationInvoiceModal quotation={quotation} />,
+      "sm:max-w-5xl"
+    );
+  };
+
   return (
-    <GroupBox title="Repair Quotation" contentClassName="p-0">
-       <div className="flex justify-end p-4 border-b-2 border-black">
-        <Button asChild>
-          <Link href="/repair-report-placeholder" target="_blank" rel="noopener noreferrer">
-            Open
-          </Link>
-        </Button>
-      </div>
+    <GroupBox 
+      title="Repair Quotation" 
+      contentClassName="p-0"
+      onTitleClick={handleOpenQuotation}
+    >
       <ScrollArea className="w-full">
         <Table className="min-w-[800px] whitespace-nowrap">
           <TableHeader>

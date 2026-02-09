@@ -98,6 +98,19 @@ export interface ClaimCodeItem {
   preOrderProblem: string;
 }
 
+export interface QuotationItem {
+  id: string;
+  serialNo: string;
+  partNo: string;
+  partDescription: string;
+  warrantyType: string;
+  qty: number;
+  unitPrice: number;
+  subtotal: number;
+  discount: number;
+  total: number;
+}
+
 export interface RepairQuotation {
   quotationInvoice: string;
   quotationInvoiceDate: string;
@@ -105,6 +118,7 @@ export interface RepairQuotation {
   eWasteFee: number;
   salesTax: number;
   balanceDue: number;
+  items: QuotationItem[];
 }
 
 export interface FinalTestItem {
@@ -251,11 +265,19 @@ PRODUCT ISSUE: Device dropped - Screen bent with chips.`,
         ],
         quotation: {
           quotationInvoice: 'REP-USBVT81287',
-          quotationInvoiceDate: '2025-11-05 09:21:27',
+          quotationInvoiceDate: '2026-02-01 22:23:30',
           itemTotal: 604.16,
           eWasteFee: 0.00,
           salesTax: 49.48,
           balanceDue: 653.64,
+          items: [
+            { id: '1', serialNo: 'SCNRKD00036950A', partNo: '18010-16023300', partDescription: "LCD 16.0' WQXGA WV", warrantyType: 'IW/CID', qty: 1, unitPrice: 322.12, subtotal: 322.12, discount: 0.00, total: 322.12 },
+            { id: '2', serialNo: 'SCNRKD00036950A', partNo: '90NR0II5-R7AM10', partDescription: 'G614JVR-3C LCD COV', warrantyType: 'IW/CID', qty: 1, unitPrice: 48.65, subtotal: 48.65, discount: 0.00, total: 48.65 },
+            { id: '3', serialNo: 'SCNRKD00036950A', partNo: '90NR0D82-R7B011', partDescription: 'G614JY-2G LCD BEZEL', warrantyType: 'IW/CID', qty: 1, unitPrice: 8.17, subtotal: 8.17, discount: 0.00, total: 8.17 },
+            { id: '4', serialNo: 'SCNRKD00036950A', partNo: '90NR0II5-R31US1', partDescription: 'G614JVR-3C K/B_(US)', warrantyType: 'IW/CID', qty: 1, unitPrice: 145.22, subtotal: 145.22, discount: 0.00, total: 145.22 },
+            { id: '5', serialNo: 'SCNRKD00036950A', partNo: 'ACX01-000300NR', partDescription: 'CSC LABOR FEE', warrantyType: 'IW/CID', qty: 1, unitPrice: 60.00, subtotal: 60.00, discount: 0.00, total: 60.00 },
+            { id: '6', serialNo: 'SCNRKD00036950A', partNo: 'ACX01-000200NR', partDescription: 'CSC SHIPPING FEE', warrantyType: 'IW/CID', qty: 1, unitPrice: 20.00, subtotal: 20.00, discount: 0.00, total: 20.00 },
+          ]
         },
         kboData: [
           { id: '1', group: '1', seqNo: '1', cancelReason: '', status: 'CLOSED', reqType: 'WEB_REPLACE', charge: 'Y', kboCharge: 'CID', orderType: 'Manually', newPn: '18010-16023300', newPnDesc: 'LCD 16.0 WXGA', newSn: 'SN-NEW-001', orgPn: '18010-16040200', orgPnDesc: 'Old LCD screen', orgSn: 'SN-OLD-001' },
