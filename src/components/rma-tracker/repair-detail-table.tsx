@@ -2,8 +2,9 @@
 
 import type { Product } from "@/lib/rma-data";
 import { GroupBox } from "@/components/rma-tracker/group-box";
-import { ScrollArea } from "@/components/ui/scroll-area";
+import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { cn } from "@/lib/utils";
 
 interface RepairDetailTableProps {
   product: Product;
@@ -13,9 +14,9 @@ export function RepairDetailTable({ product }: RepairDetailTableProps) {
   return (
     <GroupBox title="Repair Detail" contentClassName="p-0">
       <ScrollArea className="h-72 w-full border-t">
-        <Table className="whitespace-nowrap">
-          <TableHeader className="sticky top-0 bg-card z-10">
-            <TableRow>
+        <table className={cn("w-full caption-bottom text-sm min-w-[800px] whitespace-nowrap")}>
+          <TableHeader className="sticky top-0 z-10 bg-muted">
+            <TableRow className="hover:bg-muted">
               <TableHead>Seq No</TableHead>
               <TableHead>Claim Group</TableHead>
               <TableHead>Claim Code</TableHead>
@@ -34,7 +35,8 @@ export function RepairDetailTable({ product }: RepairDetailTableProps) {
               </TableRow>
             ))}
           </TableBody>
-        </Table>
+        </table>
+        <ScrollBar orientation="horizontal" />
       </ScrollArea>
     </GroupBox>
   );

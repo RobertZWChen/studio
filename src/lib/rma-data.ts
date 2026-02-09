@@ -59,20 +59,44 @@ export interface ShippingInfo {
 
 export interface KboItem {
   id: string;
-  group: string;
-  seqNo: string;
-  cancelReason: string;
-  status: string;
-  reqType: string;
-  charge: string;
+  repairDetailSeq: string;
+  kboSeq: string;
+  requestType: string;
+  kboStatus: string;
+  kboAction: string;
   kboCharge: string;
   orderType: string;
-  newPn: string;
-  newPnDesc: string;
-  newSn: string;
-  orgPn: string;
-  orgPnDesc: string;
-  orgSn: string;
+  partDescr: string;
+  orgPartN: string;
+  brandOrgN: string;
+  orgPNDesc: string;
+  newPartN: string;
+  brandNewN: string;
+  newPNDesc: string;
+  applyUser: string;
+  warrantedUser: string;
+  bookedUser: string;
+  readyUser: string;
+  dropUser: string;
+  submitUser: string;
+  applyDate: string;
+  warrantedDate: string;
+  bookDate: string;
+  readyDate: string;
+  dropDate: string;
+  submitDate: string;
+  kboNo: string;
+  cslNo: string;
+  orderT: string;
+  partNCode: string;
+  cancelReason: string;
+  allocationReason: string;
+  allocationCompany: string;
+  allocatedWarehouse: string;
+  allocatedLocation: string;
+  allocatedLot: string;
+  allocationRealLocation: string;
+  ecr: string;
 }
 
 export interface RepairDetailItem {
@@ -155,11 +179,47 @@ export interface Product {
   finalTest: FinalTestItem[];
 }
 
-export interface RmaData {
-  rmaInfo: RmaInfo;
-  customerInfo: CustomerInfo;
-  products: Product[];
-}
+const generateKboData = (index: number): KboItem[] => Array.from({ length: 10 }, (_, i) => ({
+    id: `${index}-${i}`,
+    repairDetailSeq: `${i + 2}`,
+    kboSeq: `${i + 1}`,
+    requestType: i % 2 === 0 ? 'WEB_REPLACE' : 'RMA_REPLACE',
+    kboStatus: 'CLOSED',
+    kboAction: 'REPLACED',
+    kboCharge: i % 3 === 0 ? 'CID' : 'IW',
+    orderType: i % 2 === 0 ? 'Manually' : 'SN',
+    partDescr: ['LCD PANEL', 'ADHESIVE', 'TWEEZER', 'LED COVER', 'GASKET'][i % 5],
+    orgPartN: `180K-002800${i}M`,
+    brandOrgN: '',
+    orgPNDesc: `DESC FOR 180K-002800${i}M`,
+    newPartN: `120K-002800${i}M`,
+    brandNewN: '',
+    newPNDesc: `NEW DESC FOR 120K-002800${i}M`,
+    applyUser: 'LancyChu',
+    warrantedUser: 'SYSTEM ADMIN',
+    bookedUser: 'sys.faci',
+    readyUser: 'sys.faci',
+    dropUser: '',
+    submitUser: '',
+    applyDate: `2025-08-${10 + i} 09:37:40`,
+    warrantedDate: `2025-10-${10 + i} 00:52:08`,
+    bookDate: `2025-05-${10 + i} 17:28:47`,
+    readyDate: `2025-05-${10 + i} 17:29:41`,
+    dropDate: '',
+    submitDate: '',
+    kboNo: `CHMUSA-221-7502540${i}`,
+    cslNo: `SCN${1000 + i}`,
+    orderT: '',
+    partNCode: '',
+    cancelReason: '',
+    allocationReason: '',
+    allocationCompany: 'C',
+    allocatedWarehouse: i % 2 === 0 ? 'A0' : 'B1',
+    allocatedLocation: 'CORRIDO',
+    allocatedLot: `S/N:J9NXXXX${i}`,
+    allocationRealLocation: '',
+    ecr: '',
+  }));
 
 export const rmaData: RmaData = {
   rmaInfo: {
@@ -289,12 +349,15 @@ PRODUCT ISSUE: Device dropped - Screen bent with chips.`,
             { id: '6', serialNo: 'SCNRKD00036950A', partNo: 'ACX01-000200NR', partDescription: 'CSC SHIPPING FEE', warrantyType: 'IW/CID', qty: 1, unitPrice: 20.00, subtotal: 20.00, discount: 0.00, total: 20.00 },
           ]
         },
-        kboData: [
-          { id: '1', group: '1', seqNo: '1', cancelReason: '', status: 'CLOSED', reqType: 'WEB_REPLACE', charge: 'Y', kboCharge: 'CID', orderType: 'Manually', newPn: '18010-16023300', newPnDesc: 'LCD 16.0 WXGA', newSn: 'SN-NEW-001', orgPn: '18010-16040200', orgPnDesc: 'Old LCD screen', orgSn: 'SN-OLD-001' },
-        ],
-        repairDetailData: [
-          { id: '1', seqNo: '001', claimGroup: "CG01", claimCode: 'CC01-Damaged', problemGroup: 'PG01', problemCode: 'PC01-Screen' },
-        ],
+        kboData: generateKboData(i),
+        repairDetailData: Array.from({ length: 11 }, (__, j) => ({
+          id: `${i}-${j}`,
+          seqNo: `00${j+1}`,
+          claimGroup: `CG0${(j % 3) + 1}`,
+          claimCode: `CC${(j % 5) + 1}-Damaged`,
+          problemGroup: `PG0${(j % 2) + 1}`,
+          problemCode: `PC${(j % 4) + 1}-Screen`
+        })),
         finalTest: [
           { task: 'WTP', taskResult: 'PASS', taskResultDescription: 'WTP task is DONE.', uploadDate: '2025-09-12 07:07:29', systemCheck: 'Finished', bypassReason: '', action: '' },
         ],
