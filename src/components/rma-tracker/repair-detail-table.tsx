@@ -5,7 +5,6 @@ import { GroupBox } from "@/components/rma-tracker/group-box";
 import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { cn } from "@/lib/utils";
-import { Button } from "@/components/ui/button";
 
 interface RepairDetailTableProps {
   product: Product;
@@ -15,62 +14,34 @@ export function RepairDetailTable({ product }: RepairDetailTableProps) {
   return (
     <GroupBox title="Repair Detail List" contentClassName="p-0">
       <ScrollArea className="h-72 w-full border-t">
-        <table className={cn("w-full caption-bottom text-sm min-w-[4000px] whitespace-nowrap")}>
+        <table className={cn("w-full caption-bottom text-sm min-w-[1400px] whitespace-nowrap")}>
           <TableHeader className="sticky top-0 z-10 bg-muted">
             <TableRow className="hover:bg-muted">
-              <TableHead>Seq No</TableHead>
-              <TableHead>Claim Group</TableHead>
-              <TableHead>Claim Code</TableHead>
-              <TableHead>Problem Group</TableHead>
-              <TableHead>Problem Code</TableHead>
-              <TableHead>Sub Reason Code</TableHead>
-              <TableHead>Action Group</TableHead>
-              <TableHead>Action Code</TableHead>
-              <TableHead>Org SN</TableHead>
-              <TableHead>Org PN</TableHead>
-              <TableHead>New SN</TableHead>
-              <TableHead>New PN</TableHead>
-              <TableHead>Lot/Date code from warehouse</TableHead>
+              <TableHead>Initial SN(taken from warehouse)</TableHead>
+              <TableHead>Loc</TableHead>
               <TableHead>Memo</TableHead>
-              <TableHead>Status</TableHead>
+              <TableHead>Action</TableHead>
+              <TableHead>Source</TableHead>
               <TableHead>Engineer</TableHead>
               <TableHead>Create Date</TableHead>
               <TableHead>Modify Date</TableHead>
-              <TableHead>STK/WEN No</TableHead>
+              <TableHead>ECN/RCN No</TableHead>
               <TableHead>Technician</TableHead>
-              <TableHead>Equipment No</TableHead>
-              <TableHead>ADP Error Code</TableHead>
-              <TableHead>Action</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
             {product.repairDetailData.map((detail) => (
               <TableRow key={detail.id}>
-                <TableCell>{detail.seqNo}</TableCell>
-                <TableCell>{detail.claimGroup}</TableCell>
-                <TableCell>{detail.claimCode}</TableCell>
-                <TableCell>{detail.problemGroup}</TableCell>
-                <TableCell>{detail.problemCode}</TableCell>
-                <TableCell>{detail.subReasonCode}</TableCell>
-                <TableCell>{detail.actionGroup}</TableCell>
-                <TableCell>{detail.actionCode}</TableCell>
-                <TableCell>{detail.orgSn}</TableCell>
-                <TableCell>{detail.orgPn}</TableCell>
-                <TableCell>{detail.newSn}</TableCell>
-                <TableCell>{detail.newPn}</TableCell>
-                <TableCell>{detail.lotDateCode}</TableCell>
+                <TableCell>{detail.initialSN}</TableCell>
+                <TableCell>{detail.loc}</TableCell>
                 <TableCell>{detail.memo}</TableCell>
-                <TableCell>{detail.status}</TableCell>
+                <TableCell>{detail.action}</TableCell>
+                <TableCell>{detail.source}</TableCell>
                 <TableCell>{detail.engineer}</TableCell>
                 <TableCell>{detail.createDate}</TableCell>
                 <TableCell>{detail.modifyDate}</TableCell>
-                <TableCell>{detail.stkWenNo}</TableCell>
+                <TableCell>{detail.ecnRcnNo}</TableCell>
                 <TableCell>{detail.technician}</TableCell>
-                <TableCell>{detail.equipmentNo}</TableCell>
-                <TableCell>{detail.adpErrorCode}</TableCell>
-                <TableCell>
-                  <Button size="sm" className="h-7">View</Button>
-                </TableCell>
               </TableRow>
             ))}
           </TableBody>

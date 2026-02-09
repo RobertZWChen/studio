@@ -59,54 +59,34 @@ export interface ShippingInfo {
 
 export interface KboItem {
   id: string;
-  group: string;
-  seqNo: number;
-  cancelReason: string;
+  kboNo: string;
+  orderId: string;
   status: string;
   reqType: string;
-  charge: string;
-  kboCharge: string;
-  orderType: string;
   newPn: string;
+  newPnDesc: string;
   newSn: string;
-  orgPn: string;
   orgSn: string;
-  brandNewOrgPn: string;
-  kboNo: string;
-  etdEtaEnd: string;
-  claimGroup: string;
-  biosKey: string;
-  csn: string;
-  kpType: string;
-  reusable: string;
-  cidOowMbRepair: string;
+  charge: string;
+  orderType: string;
   orderFrom: string;
+  createDate: string;
+  cancelReason: string;
+  action: string;
 }
 
 export interface RepairDetailItem {
   id: string;
-  seqNo: number;
-  claimGroup: string;
-  claimCode: string;
-  problemGroup: string;
-  problemCode: string;
-  subReasonCode: string;
-  actionGroup: string;
-  actionCode: string;
-  orgSn: string;
-  orgPn: string;
-  newSn: string;
-  newPn: string;
-  lotDateCode: string;
+  initialSN: string;
+  loc: string;
   memo: string;
-  status: string;
+  action: string;
+  source: string;
   engineer: string;
   createDate: string;
   modifyDate: string;
-  stkWenNo: string;
+  ecnRcnNo: string;
   technician: string;
-  equipmentNo: string;
-  adpErrorCode: string;
 }
 
 
@@ -182,18 +162,32 @@ export interface Product {
 }
 
 const generateKboData = (index: number): KboItem[] => {
-  const data: Omit<KboItem, 'id'>[] = [
-    { group: '', seqNo: 2, cancelReason: '', status: 'CLOSED', reqType: 'WEB_REPLACE', charge: 'Y', kboCharge: 'ODD', orderType: 'Manually', newPn: '18010-16023300 / LCD 16.0" WQXGA WV EDP...', newSn: '', orgPn: '18010-16040200 / LCD 16.0" WQXGA WV EDP...', orgSn: '18010-1606023300AB4036TM', brandNewOrgPn: '', kboNo: 'CHEMUSA-2212-T90208434 /', etdEtaEnd: '', claimGroup: '[NBPG00] External mechanism pa... / [NBPF01] Cosmetic parts or Keys...', biosKey: '', csn: '', kpType: '', reusable: '', cidOowMbRepair: '', orderFrom: '' },
-    { group: '', seqNo: 3, cancelReason: '', status: 'CLOSED', reqType: 'WEB_REPLACE', charge: 'Y', kboCharge: 'ODD', orderType: 'SYS', newPn: '13NR0D90L02011 / G634JY LCD ADHESIVE PAN...', newSn: '', orgPn: '13NR0D90L02011 / G634JY LCD ADHESIVE PAN...', orgSn: 'SCNRKD0036950A', brandNewOrgPn: '', kboNo: 'CHEMUSA-2212-T90208433 /', etdEtaEnd: '', claimGroup: '[RLTP01] Related Parts Code /', biosKey: '', csn: '', kpType: '', reusable: '', cidOowMbRepair: '', orderFrom: '' },
-    { group: '', seqNo: 4, cancelReason: '', status: 'CLOSED', reqType: 'WEB_REPLACE', charge: 'Y', kboCharge: 'ODD', orderType: 'SYS', newPn: '13NR0C90L04011 / G634JY LCD ADHESIVE PAN...', newSn: '', orgPn: '13NR0C90L04011 / G634JY LCD ADHESIVE PAN...', orgSn: 'SCNRKD0036950A', brandNewOrgPn: '', kboNo: 'CHEMUSA-2212-T90208432 /', etdEtaEnd: '', claimGroup: '[RLTP01] Related Parts Code /', biosKey: '', csn: '', kpType: '', reusable: '', cidOowMbRepair: '', orderFrom: '' },
-    { group: '', seqNo: 5, cancelReason: '', status: 'CLOSED', reqType: 'WEB_REPLACE', charge: 'Y', kboCharge: 'ODD', orderType: 'SYS', newPn: '13NR0CDL06011 / G634JZR LCD BEZEL ADHES...', newSn: '', orgPn: '13NR0CDL06011 / G634JZR LCD BEZEL ADHES...', orgSn: 'SCNRKD0036950A', brandNewOrgPn: '', kboNo: 'CHEMUSA-2212-T90208431 /', etdEtaEnd: '', claimGroup: '[RLTP01] Related Parts Code /', biosKey: '', csn: '', kpType: '', reusable: '', cidOowMbRepair: '', orderFrom: '' },
+  const data: Omit<KboItem, 'id' | 'action'>[] = [
+    { kboNo: 'CHEMUSA-2212-T90208434', orderId: '', status: 'CLOSED', reqType: 'WEB_REPLACE', newPn: '18010-16023300', newPnDesc: 'LCD 16.0" WQXGA WV EDP', newSn: '', orgSn: '18010-1606023300AB4036TM', charge: 'Y', orderType: 'Manually', orderFrom: '', createDate: '2025-09-12 07:28:27', cancelReason: '' },
+    { kboNo: 'CHEMUSA-2212-T90208433', orderId: '', status: 'CLOSED', reqType: 'WEB_REPLACE', newPn: '13NR0D90L02011', newPnDesc: 'G634JY LCD ADHESIVE PAN', newSn: '', orgSn: 'SCNRKD0036950A', charge: 'Y', orderType: 'SYS', orderFrom: '', createDate: '2025-09-12 07:28:28', cancelReason: '' },
+    { kboNo: 'CHEMUSA-2212-T90208432', orderId: '', status: 'CLOSED', reqType: 'WEB_REPLACE', newPn: '13NR0C90L04011', newPnDesc: 'G634JY LCD ADHESIVE PAN', newSn: '', orgSn: 'SCNRKD0036950A', charge: 'Y', orderType: 'SYS', orderFrom: '', createDate: '2025-09-12 07:28:29', cancelReason: '' },
+    { kboNo: 'CHEMUSA-2212-T90208431', orderId: '', status: 'CLOSED', reqType: 'WEB_REPLACE', newPn: '13NR0CDL06011', newPnDesc: 'G634JZR LCD BEZEL ADHES', newSn: '', orgSn: 'SCNRKD0036950A', charge: 'Y', orderType: 'SYS', orderFrom: '', createDate: '2025-09-12 07:28:29', cancelReason: '' },
   ];
 
   return data.map((item, i) => ({
     ...item,
     id: `${index}-${i}`,
+    action: ''
   }));
 };
+
+const repairDetailCreateDates = [
+    '2025-09-12 07:28:27',
+    '2025-09-12 07:28:28',
+    '2025-09-12 07:28:29',
+    '2025-09-12 07:28:29',
+    '2025-09-12 07:28:29',
+    '2025-09-12 07:28:29',
+    '2025-09-12 07:28:30',
+    '2025-09-12 07:28:30',
+    '2025-09-12 07:28:30',
+    '2025-09-12 07:28:30',
+];
 
 export const rmaData: RmaData = {
   rmaInfo: {
@@ -324,18 +318,19 @@ PRODUCT ISSUE: Device dropped - Screen bent with chips.`,
           ]
         },
         kboData: generateKboData(i),
-        repairDetailData: [
-          { id: `${i + 1}-1`, seqNo: 2, claimGroup: '[NBPG00] External mechanism parts and appearance problem', claimCode: '[NBPF01] Cosmetic parts or Keycap has [Scratch, Crack, Dent, Bump, Dirt...]', problemGroup: '[NG2004] Mechanical Error', problemCode: '[NDM041] Panel Broken/leakage in the inner layer', subReasonCode: '[R10-2] Replace new parts to solve the problem', actionGroup: '[R] Repair OK', actionCode: '[R10] Add or replace new parts can solve the problem', orgSn: '18010-16023300ABUD67M', orgPn: '18010-16040200', newSn: '', newPn: '18010-16023300', lotDateCode: 'LCD 16.0" WQXGA WV EDP 240HZ', memo: 'MEMO', status: 'REPAIR', engineer: 'Mary Major', createDate: '2025-09-12 07:05:17', modifyDate: '2025-09-12 07:29:02', stkWenNo: '', technician: '', equipmentNo: '', adpErrorCode: '' },
-          { id: `${i + 1}-2`, seqNo: 3, claimGroup: '[RLTP01] Related Parts Code', claimCode: '[RLTP01] Related Parts Code', problemGroup: '[PUB000] Related Parts', problemCode: '[PUB000] Related Parts', subReasonCode: '[R10-2] Replace new parts to solve the problem', actionGroup: '[R] Repair OK', actionCode: '[R10] Add or replace new parts can solve the problem', orgSn: 'SCNRKD00036950A', orgPn: '13NR0D90L02011', newSn: '', newPn: '13NR0D90L02011', lotDateCode: 'G634JY LCD ADHESIVE PANEL H2.6 L', memo: 'MEMO', status: 'REPAIR', engineer: 'Mary Major', createDate: '2025-09-12 07:05:20', modifyDate: '2025-09-12 07:29:02', stkWenNo: '', technician: '', equipmentNo: '', adpErrorCode: '' },
-          { id: `${i + 1}-3`, seqNo: 4, claimGroup: '[RLTP01] Related Parts Code', claimCode: '[RLTP01] Related Parts Code', problemGroup: '[PUB000] Related Parts', problemCode: '[PUB000] Related Parts', subReasonCode: '[R10-2] Replace new parts to solve the problem', actionGroup: '[R] Repair OK', actionCode: '[R10] Add or replace new parts can solve the problem', orgSn: 'SCNRKD00036950A', orgPn: '13NR0C90L04011', newSn: '', newPn: '13NR0C90L04011', lotDateCode: 'G634JY LCD ADHESIVE PANEL H2.6 R', memo: 'MEMO', status: 'REPAIR', engineer: 'Mary Major', createDate: '2025-09-12 07:05:27', modifyDate: '2025-09-12 07:29:02', stkWenNo: '', technician: '', equipmentNo: '', adpErrorCode: '' },
-          { id: `${i + 1}-4`, seqNo: 5, claimGroup: '[RLTP01] Related Parts Code', claimCode: '[RLTP01] Related Parts Code', problemGroup: '[PUB000] Related Parts', problemCode: '[PUB000] Related Parts', subReasonCode: '[R10-2] Replace new parts to solve the problem', actionGroup: '[R] Repair OK', actionCode: '[R10] Add or replace new parts can solve the problem', orgSn: 'SCNRKD00036950A', orgPn: '13NR0CDL06011', newSn: '', newPn: '13NR0CDL06011', lotDateCode: 'G634JZR LCD BEZEL ADHESIVE DOWN', memo: 'MEMO', status: 'REPAIR', engineer: 'Mary Major', createDate: '2025-09-12 07:05:32', modifyDate: '2025-09-12 07:29:02', stkWenNo: '', technician: '', equipmentNo: '', adpErrorCode: '' },
-          { id: `${i + 1}-5`, seqNo: 6, claimGroup: '[RLTP01] Related Parts Code', claimCode: '[RLTP01] Related Parts Code', problemGroup: '[PUB000] Related Parts', problemCode: '[PUB000] Related Parts', subReasonCode: '[R10-2] Replace new parts to solve the problem', actionGroup: '[R] Repair OK', actionCode: '[R10] Add or replace new parts can solve the problem', orgSn: 'SCNRKD00036950A', orgPn: '13NR0CDL07011', newSn: '', newPn: '13NR0CDL07011', lotDateCode: 'G634JZR LCD BEZEL ADHESIVE UP', memo: 'MEMO', status: 'REPAIR', engineer: 'Mary Major', createDate: '2025-09-12 07:05:37', modifyDate: '2025-09-12 07:29:02', stkWenNo: '', technician: '', equipmentNo: '', adpErrorCode: '' },
-          { id: `${i + 1}-6`, seqNo: 7, claimGroup: '[RLTP01] Related Parts Code', claimCode: '[RLTP01] Related Parts Code', problemGroup: '[PUB000] Related Parts', problemCode: '[PUB000] Related Parts', subReasonCode: '[R10-2] Replace new parts to solve the problem', actionGroup: '[R] Repair OK', actionCode: '[R10] Add or replace new parts can solve the problem', orgSn: 'SCNRKD00036950A', orgPn: '13NR0CDL08011', newSn: '', newPn: '13NR0CDL08011', lotDateCode: 'G634JZR LCD BEZEL ADHESIVE SIDE', memo: 'MEMO', status: 'REPAIR', engineer: 'Mary Major', createDate: '2025-09-12 07:05:41', modifyDate: '2025-09-12 07:29:02', stkWenNo: '', technician: '', equipmentNo: '', adpErrorCode: '' },
-          { id: `${i + 1}-7`, seqNo: 8, claimGroup: '[RLTP01] Related Parts Code', claimCode: '[RLTP01] Related Parts Code', problemGroup: '[PUB000] Related Parts', problemCode: '[PUB000] Related Parts', subReasonCode: '[R10-2] Replace new parts to solve the problem', actionGroup: '[R] Repair OK', actionCode: '[R10] Add or replace new parts can solve the problem', orgSn: 'SCNRKD00036950A', orgPn: '13NR0CDL08011', newSn: '', newPn: '13NR0CDL08011', lotDateCode: 'G634JZR LCD BEZEL ADHESIVE SIDE', memo: 'MEMO', status: 'REPAIR', engineer: 'Mary Major', createDate: '2025-09-12 07:05:44', modifyDate: '2025-09-12 07:29:02', stkWenNo: '', technician: '', equipmentNo: '', adpErrorCode: '' },
-          { id: `${i + 1}-8`, seqNo: 9, claimGroup: '[RLTP01] Related Parts Code', claimCode: '[RLTP01] Related Parts Code', problemGroup: '[PUB000] Related Parts', problemCode: '[PUB000] Related Parts', subReasonCode: '[R10-2] Replace new parts to solve the problem', actionGroup: '[R] Repair OK', actionCode: '[R10] Add or replace new parts can solve the problem', orgSn: 'SCNRKD00036950A', orgPn: '13NR0COL14011', newSn: '', newPn: '13NR0COL14011', lotDateCode: 'G634JZR PANEL CONDUCTIVE TAPE', memo: 'MEMO', status: 'REPAIR', engineer: 'Mary Major', createDate: '2025-09-12 07:05:47', modifyDate: '2025-09-12 07:29:02', stkWenNo: '', technician: '', equipmentNo: '', adpErrorCode: '' },
-          { id: `${i + 1}-9`, seqNo: 10, claimGroup: '[NBPG00] External mechanism parts and appearance problem', claimCode: '[NBPF01] Cosmetic parts or Keycap has [Scratch, Crack, Dent, Bump, Dirt...]', problemGroup: '[NG2004] Mechanical Error', problemCode: '[NDM016] Cosmetic damage on the mechanical parts (deformation/scrat...)', subReasonCode: '[R10-2] Replace new parts to solve the problem', actionGroup: '[R] Repair OK', actionCode: '[R10] Add or replace new parts can solve the problem', orgSn: '13NR0ISAM0211100A1RCS01ABC', orgPn: '90NR0II5-R7AM10', newSn: '', newPn: '90NR0II5-R7AM10', lotDateCode: 'G614JVR-3C LCD COVER ASSY(H2.6)', memo: 'MEMO', status: 'REPAIR', engineer: 'Mary Major', createDate: '2025-09-12 07:05:50', modifyDate: '2025-09-12 07:29:02', stkWenNo: '', technician: '', equipmentNo: '', adpErrorCode: '' },
-          { id: `${i + 1}-10`, seqNo: 11, claimGroup: '[RLTP01] Related Parts Code', claimCode: '[RLTP01] Related Parts Code', problemGroup: '[PUB000] Related Parts', problemCode: '[PUB000] Related Parts', subReasonCode: '[R10-2] Replace new parts to solve the problem', actionGroup: '[R] Repair OK', actionCode: '[R10] Add or replace new parts can solve the problem', orgSn: 'SCNRKD00036950A', orgPn: '13NR0D90L47011', newSn: '', newPn: '13NR0D90L47011', lotDateCode: 'G634JY LCD CAMERA GASKET', memo: 'MEMO', status: 'REPAIR', engineer: 'Mary Major', createDate: '2025-09-12 07:05:53', modifyDate: '2025-09-12 07:29:02', stkWenNo: '', technician: '', equipmentNo: '', adpErrorCode: '' },
-        ],
+        repairDetailData: Array.from({ length: 10 }, (__, j) => ({
+          id: `${i + 1}-${j + 1}`,
+          initialSN: '',
+          loc: '',
+          memo: '',
+          action: 'KBO',
+          source: 'REPAIR',
+          engineer: 'Huy Ngo',
+          createDate: repairDetailCreateDates[j],
+          modifyDate: '2025-09-12 07:29:50',
+          ecnRcnNo: '',
+          technician: ''
+        })),
         finalTest: [
           { task: 'WTP', taskResult: 'PASS', taskResultDescription: 'WTP task is DONE.', uploadDate: '2025-09-12 07:07:29', systemCheck: 'Finished', bypassReason: '', action: '' },
         ],
