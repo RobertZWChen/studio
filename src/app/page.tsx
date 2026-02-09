@@ -1,21 +1,20 @@
 "use client";
 
 import { useState } from "react";
-import type { RmaData, Product } from "@/lib/rma-data";
-import { rmaData } from "@/lib/rma-data";
-import { HeaderTabs } from "@/components/rma-tracker/header-tabs";
-import { DetailsModal } from "@/components/rma-tracker/details-modal";
-import { ScrollArea } from "@/components/ui/scroll-area";
 import { RmaStatusTab } from "@/components/rma-tracker/tabs/rma-status-tab";
 import { TransactionTab } from "@/components/rma-tracker/tabs/transaction-tab";
 import { RepairDocTab } from "@/components/rma-tracker/tabs/repair-doc-tab";
 import { SupportSiteTab } from "@/components/rma-tracker/tabs/support-site-tab";
 import { BusinessLogTab } from "@/components/rma-tracker/tabs/business-log-tab";
+import { HeaderTabs } from "@/components/rma-tracker/header-tabs";
+import { DetailsModal } from "@/components/rma-tracker/details-modal";
+import { ScrollArea } from "@/components/ui/scroll-area";
+import type { RmaData } from "@/lib/rma-data";
+import { rmaData } from "@/lib/rma-data";
 
 export default function RmaTrackerPage() {
   const [data] = useState<RmaData>(rmaData);
   const [activeTab, setActiveTab] = useState("RMA Status");
-  const [selectedProduct, setSelectedProduct] = useState<Product>(data.products[0]);
   
   const [modalState, setModalState] = useState<{
     isOpen: boolean;
@@ -26,10 +25,6 @@ export default function RmaTrackerPage() {
 
   const handleOpenModal = (title: string, content: React.ReactNode, className?: string) => {
     setModalState({ isOpen: true, title, content, className });
-  };
-  
-  const handleSelectProduct = (product: Product) => {
-    setSelectedProduct(product);
   };
   
   const textModalContent = (content: string) => (
@@ -46,8 +41,6 @@ export default function RmaTrackerPage() {
         return (
           <RmaStatusTab
             data={data}
-            selectedProduct={selectedProduct}
-            onSelectProduct={handleSelectProduct}
             onOpenModal={handleOpenModal}
             textModalContent={textModalContent}
           />
@@ -66,13 +59,11 @@ export default function RmaTrackerPage() {
   };
 
   return (
-    <div className="min-h-screen bg-background text-foreground font-body">
-      <main className="p-4 lg:p-6">
-        <div className="flex flex-col gap-4">
-          <HeaderTabs activeTab={activeTab} onTabChange={setActiveTab} />
-          <div className="mt-[-2px]">{renderTabContent()}</div>
-        </div>
-      </main>
+    <div className="flex flex-col h-screen bg-background text-foreground font-body">
+      <HeaderTabs activeTab={activeTab} onTabChange={setActiveTab} />
+      <div className="flex-1 overflow-hidden">
+        {renderTabContent()}
+      </div>
       <DetailsModal
         isOpen={modalState.isOpen}
         setIsOpen={(isOpen) => setModalState({ ...modalState, isOpen })}

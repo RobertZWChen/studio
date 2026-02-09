@@ -46,7 +46,7 @@ export function SerialNumberList({ products, onSelectProduct, selectedProductId 
 
 
   return (
-    <div className="border-heavy rounded-lg bg-card flex flex-col h-[60vh] lg:h-auto">
+    <div className="bg-card flex flex-col h-full">
       <div className="flex items-center p-3 border-b-2 border-black">
         <h2 className="text-xl font-bold flex-grow">Serial No.</h2>
       </div>
@@ -77,7 +77,7 @@ export function SerialNumberList({ products, onSelectProduct, selectedProductId 
                         <TableRow
                             key={product.id}
                             ref={el => listRefs.current[product.id.toString()] = el}
-                            className={cn("cursor-pointer", { "bg-accent/20": product.id.toString() === selectedProductId })}
+                            className={cn("cursor-pointer", { "bg-muted": product.id.toString() === selectedProductId })}
                             onClick={() => onSelectProduct(product)}
                         >
                             <TableCell className="font-medium">{product.sn}</TableCell>

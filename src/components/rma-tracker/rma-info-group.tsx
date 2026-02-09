@@ -22,20 +22,16 @@ const InfoField = ({ label, value }: { label: string; value?: string | number })
 
 export function RmaInfoGroup({ rmaInfo, onOpenModal }: RmaInfoGroupProps) {
   return (
-    <GroupBox title="RMA Info">
+    <GroupBox title="RMA Info" className="h-full">
       <div className="grid grid-cols-2 gap-x-6 gap-y-4">
         {/* Left Column */}
         <div className="space-y-4">
           <InfoField label="RMA No." value={rmaInfo.rmaNo} />
           <InfoField label="RMA Center" value={rmaInfo.rmaCenter} />
           <InfoField label="Pre-Sale Flag." value={rmaInfo.preSaleFlag} />
-          <InfoField label="Issue Date2" value={format(rmaInfo.issueDate2, "yyyy-MM-dd")} />
+          <InfoField label="Issue Date" value={format(rmaInfo.issueDate2, "yyyy-MM-dd")} />
           <InfoField label="Reason (Lean)" value={rmaInfo.reasonLean} />
           <InfoField label="Client (Lean)" value={rmaInfo.clientLean} />
-           <div className="space-y-1">
-                <Label>Other Details</Label>
-                <Button onClick={() => onOpenModal("Details", <OtherDetailsModal rmaInfo={rmaInfo} />, "sm:max-w-[960px]")}>Details</Button>
-            </div>
         </div>
 
         {/* Right Column */}
@@ -47,6 +43,10 @@ export function RmaInfoGroup({ rmaInfo, onOpenModal }: RmaInfoGroupProps) {
           <InfoField label="Cust Type" value={rmaInfo.custType} />
           <InfoField label="*Customer DOA" value={rmaInfo.customerDOA} />
         </div>
+      </div>
+      <div className="mt-4">
+        <Label>Other Details</Label>
+        <Button onClick={() => onOpenModal("Details", <OtherDetailsModal rmaInfo={rmaInfo} />, "sm:max-w-[960px]")} className="w-full">Details</Button>
       </div>
     </GroupBox>
   );

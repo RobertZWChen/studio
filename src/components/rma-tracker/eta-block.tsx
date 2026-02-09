@@ -28,7 +28,7 @@ export function EtaBlock({ product }: EtaBlockProps) {
     }
 
     return (
-        <div className="border-heavy rounded-lg bg-card p-3 flex items-center justify-between flex-wrap gap-x-6 gap-y-3">
+        <div className="border-heavy rounded-lg bg-card p-3 flex items-center justify-between flex-wrap gap-x-6 gap-y-3 mb-4">
             <SummaryItem 
                 label="Estimate Repair Completion (ETA)" 
                 value={format(product.eta, 'yyyy-MM-dd')} 

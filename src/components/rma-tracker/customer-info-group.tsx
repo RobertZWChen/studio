@@ -9,12 +9,11 @@ import { Textarea } from "@/components/ui/textarea";
 
 interface CustomerInfoGroupProps {
   customerInfo: CustomerInfo;
-  onOpenModal: (title: string, content: string) => void;
 }
 
-export function CustomerInfoGroup({ customerInfo, onOpenModal }: CustomerInfoGroupProps) {
+export function CustomerInfoGroup({ customerInfo }: CustomerInfoGroupProps) {
   return (
-    <GroupBox title="Customer Info">
+    <GroupBox title="Customer Info" className="h-full">
       <div className="space-y-4">
         <div className="grid grid-cols-2 gap-4">
           <div className="space-y-1">
@@ -66,7 +65,6 @@ export function CustomerInfoGroup({ customerInfo, onOpenModal }: CustomerInfoGro
                 disabled 
                 readOnly 
                 className="h-20" 
-                onClick={() => onOpenModal("Customer Memo", customerInfo.customerMemo)}
             />
         </div>
       </div>

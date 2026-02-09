@@ -3,41 +3,50 @@
 import type { Product } from "@/lib/rma-data";
 import { GroupBox } from "@/components/rma-tracker/group-box";
 import { Button } from "../ui/button";
-import { Label } from "../ui/label";
-import { Input } from "../ui/input";
 import Link from "next/link";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "../ui/table";
+import { ScrollArea } from "../ui/scroll-area";
 
 interface RepairQuotationProps {
   product: Product;
 }
 
-const InfoField = ({ label, value, currency }: { label: string; value?: string | number, currency?: string }) => (
-  <div className="space-y-1">
-    <Label>{label}</Label>
-    <Input disabled value={currency ? `${value} ${currency}` : value || 'N/A'} />
-  </div>
-);
-
 export function RepairQuotation({ product }: RepairQuotationProps) {
   const { quotation } = product;
 
   return (
-    <GroupBox title="Repair Quotation">
-      <div className="flex justify-end mb-4">
+    <GroupBox title="Repair Quotation" contentClassName="p-0">
+       <div className="flex justify-end p-4 border-b-2 border-black">
         <Button asChild>
           <Link href="/repair-report-placeholder" target="_blank" rel="noopener noreferrer">
             Open
           </Link>
         </Button>
       </div>
-      <div className="grid grid-cols-2 gap-4">
-        <InfoField label="Quotation Invoice" value={quotation.quotationInvoice} />
-        <InfoField label="Quotation Invoice Date" value={quotation.quotationInvoiceDate} />
-        <InfoField label="Item Total (Pre-Tax)" value={quotation.itemTotal} />
-        <InfoField label="E-Waste Fee" value={quotation.eWasteFee} />
-        <InfoField label="Sales Tax" value={quotation.salesTax} />
-        <InfoField label="Balance Due (USD)" value={quotation.balanceDue} currency="USD" />
-      </div>
+      <ScrollArea className="w-full">
+        <Table className="min-w-[800px] whitespace-nowrap">
+          <TableHeader>
+            <TableRow>
+              <TableHead>Quotation Invoice</TableHead>
+              <TableHead>Invoice Date</TableHead>
+              <TableHead>Item Total (Pre-Tax)</TableHead>
+              <TableHead>E-Waste Fee</TableHead>
+              <TableHead>Sales Tax</TableHead>
+              <TableHead>Balance Due (USD)</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            <TableRow>
+              <TableCell>{quotation.quotationInvoice}</TableCell>
+              <TableCell>{quotation.quotationInvoiceDate}</TableCell>
+              <TableCell>{quotation.itemTotal.toFixed(2)}</TableCell>
+              <TableCell>{quotation.eWasteFee.toFixed(2)}</TableCell>
+              <TableCell>{quotation.salesTax.toFixed(2)}</TableCell>
+              <TableCell>{quotation.balanceDue.toFixed(2)} USD</TableCell>
+            </TableRow>
+          </TableBody>
+        </Table>
+      </ScrollArea>
     </GroupBox>
   );
 }
