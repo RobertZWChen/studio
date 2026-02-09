@@ -1,3 +1,4 @@
+
 "use client";
 
 import type { Product } from "@/lib/rma-data";
@@ -27,9 +28,10 @@ export function RepairQuotation({ product, onOpenModal }: RepairQuotationProps) 
 
   const titleContent = (
     <>
+      Repair Quotation
       <Button
         variant="link"
-        className="absolute left-2 top-1/2 -translate-y-1/2 p-1 h-auto text-primary font-bold"
+        className="absolute right-2 top-1/2 -translate-y-1/2 p-1 h-auto text-primary font-bold"
         onClick={(e) => {
           e.stopPropagation();
           handleOpenQuotation();
@@ -38,7 +40,6 @@ export function RepairQuotation({ product, onOpenModal }: RepairQuotationProps) 
         <ExternalLink className="h-4 w-4 mr-1" />
         Open
       </Button>
-      Repair Quotation
     </>
   );
 
