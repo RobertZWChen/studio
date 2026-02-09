@@ -45,7 +45,6 @@ export function RmaInfoGroup({ rmaInfo, onOpenModal }: RmaInfoGroupProps) {
         </div>
       </div>
       <div className="mt-4">
-        <Label>Other Details</Label>
         <Button onClick={() => onOpenModal("Details", <OtherDetailsModal rmaInfo={rmaInfo} />, "sm:max-w-[960px]")} className="w-full">Details</Button>
       </div>
     </GroupBox>
