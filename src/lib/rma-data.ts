@@ -59,44 +59,28 @@ export interface ShippingInfo {
 
 export interface KboItem {
   id: string;
-  repairDetailSeq: string;
-  kboSeq: string;
-  requestType: string;
-  kboStatus: string;
-  kboAction: string;
+  group: number;
+  seqNo: number;
+  cancelReason: string;
+  status: string;
+  reqType: string;
+  charge: string;
   kboCharge: string;
   orderType: string;
-  partDescr: string;
-  orgPartN: string;
-  brandOrgN: string;
-  orgPNDesc: string;
-  newPartN: string;
-  brandNewN: string;
-  newPNDesc: string;
-  applyUser: string;
-  warrantedUser: string;
-  bookedUser: string;
-  readyUser: string;
-  dropUser: string;
-  submitUser: string;
-  applyDate: string;
-  warrantedDate: string;
-  bookDate: string;
-  readyDate: string;
-  dropDate: string;
-  submitDate: string;
+  newPn: string;
+  newPnDesc: string;
+  newSn: string;
+  orgPn: string;
+  orgPnDesc: string;
+  orgSn: string;
   kboNo: string;
-  cslNo: string;
-  orderT: string;
-  partNCode: string;
-  cancelReason: string;
-  allocationReason: string;
-  allocationCompany: string;
-  allocatedWarehouse: string;
-  allocatedLocation: string;
-  allocatedLot: string;
-  allocationRealLocation: string;
-  ecr: string;
+  claimGroup: string;
+  claimCode: string;
+  biosKey: string;
+  csn: string;
+  kpType: string;
+  cidOowMbRepair: string;
+  orderFrom: string;
 }
 
 export interface RepairDetailItem {
@@ -179,47 +163,25 @@ export interface Product {
   finalTest: FinalTestItem[];
 }
 
-const generateKboData = (index: number): KboItem[] => Array.from({ length: 10 }, (_, i) => ({
+const generateKboData = (index: number): KboItem[] => {
+  const data: Omit<KboItem, 'id'>[] = [
+    { group: 1, seqNo: 1, cancelReason: '', status: 'CLOSED', reqType: 'WEB_REPLACE', charge: 'Y', kboCharge: 'ODD', orderType: 'Manually', newPn: '18010-16023300', newPnDesc: 'LCD 16.0" WQXGA WV EDP...', newSn: '', orgPn: '18010-16040200', orgPnDesc: 'LCD 16.0" WQXGA WV EDP...', orgSn: '18010-1606023300AB4036TM', kboNo: 'CHEMUSA-2212-T90208434', claimGroup: '[NBPG00] External mechanism pa...', claimCode: '[NBPF01] Cosmetic parts or Keys...', biosKey: 'RCNRCK003260HC', csn: '', kpType: 'KP RETURN', cidOowMbRepair: 'N', orderFrom: 'REPAIR_MANUAL'},
+    { group: 1, seqNo: 2, cancelReason: '', status: 'CLOSED', reqType: 'WEB_REPLACE', charge: 'Y', kboCharge: 'ODD', orderType: 'SYS', newPn: '13NR0D90L02011', newPnDesc: 'G634JY LCD ADHESIVE PAN...', newSn: '', orgPn: '13NR0D90L02011', orgPnDesc: 'G634JY LCD ADHESIVE PAN...', orgSn: 'SCNRKD0036950A', kboNo: 'CHEMUSA-2212-T90208433', claimGroup: '[RLTP01] Related Parts Code', claimCode: '', biosKey: '', csn: 'CHEMUSA-2212-T90208433', kpType: 'NONE KP', cidOowMbRepair: 'N', orderFrom: 'REPAIR_MANUAL'},
+    { group: 1, seqNo: 3, cancelReason: '', status: 'CLOSED', reqType: 'WEB_REPLACE', charge: 'Y', kboCharge: 'ODD', orderType: 'SYS', newPn: '13NR0C90L04011', newPnDesc: 'G634JY LCD ADHESIVE PAN...', newSn: '', orgPn: '13NR0C90L04011', orgPnDesc: 'G634JY LCD ADHESIVE PAN...', orgSn: 'SCNRKD0036950A', kboNo: 'CHEMUSA-2212-T90208432', claimGroup: '[RLTP01] Related Parts Code', claimCode: '', biosKey: '', csn: 'CHEMUSA-2212-T90208432', kpType: 'NONE KP', cidOowMbRepair: 'N', orderFrom: 'REPAIR_MANUAL'},
+    { group: 1, seqNo: 4, cancelReason: '', status: 'CLOSED', reqType: 'WEB_REPLACE', charge: 'Y', kboCharge: 'ODD', orderType: 'SYS', newPn: '13NR0CDL06011', newPnDesc: 'G634JZR LCD BEZEL ADHES...', newSn: '', orgPn: '13NR0CDL06011', orgPnDesc: 'G634JZR LCD BEZEL ADHES...', orgSn: 'SCNRKD0036950A', kboNo: 'CHEMUSA-2212-T90208431', claimGroup: '[RLTP01] Related Parts Code', claimCode: '', biosKey: '', csn: 'CHEMUSA-2212-T90208431', kpType: 'NONE KP', cidOowMbRepair: 'N', orderFrom: 'REPAIR_MANUAL'},
+    { group: 1, seqNo: 5, cancelReason: '', status: 'CLOSED', reqType: 'WEB_REPLACE', charge: 'Y', kboCharge: 'ODD', orderType: 'SYS', newPn: '13NR0CDL07011', newPnDesc: 'G634JZR LCD BEZEL ADHES...', newSn: '', orgPn: '13NR0CDL07011', orgPnDesc: 'G634JZR LCD BEZEL ADHES...', orgSn: 'SCNRKD0036950A', kboNo: 'CHEMUSA-2212-T90208430', claimGroup: '[RLTP01] Related Parts Code', claimCode: '', biosKey: '', csn: 'CHEMUSA-2212-T90208430', kpType: 'NONE KP', cidOowMbRepair: 'N', orderFrom: 'REPAIR_MANUAL'},
+    { group: 1, seqNo: 6, cancelReason: '', status: 'CLOSED', reqType: 'WEB_REPLACE', charge: 'Y', kboCharge: 'ODD', orderType: 'SYS', newPn: '13NR0CDL08011', newPnDesc: 'G634JZR LCD BEZEL ADHES...', newSn: '', orgPn: '13NR0CDL08011', orgPnDesc: 'G634JZR LCD BEZEL ADHES...', orgSn: 'SCNRKD0036950A', kboNo: 'CHEMUSA-2212-T90208429', claimGroup: '[RLTP01] Related Parts Code', claimCode: '', biosKey: '', csn: 'CHEMUSA-2212-T90208429', kpType: 'NONE KP', cidOowMbRepair: 'N', orderFrom: 'REPAIR_MANUAL'},
+    { group: 1, seqNo: 7, cancelReason: '', status: 'CLOSED', reqType: 'WEB_REPLACE', charge: 'Y', kboCharge: 'ODD', orderType: 'SYS', newPn: '13NR0CDL08011', newPnDesc: 'G634JZR LCD BEZEL ADHES...', newSn: '', orgPn: '13NR0CDL08011', orgPnDesc: 'G634JZR LCD BEZEL ADHES...', orgSn: 'SCNRKD0036950A', kboNo: 'CHEMUSA-2212-T90208419', claimGroup: '[RLTP01] Related Parts Code', claimCode: '', biosKey: '', csn: 'CHEMUSA-2212-T90208419', kpType: 'NONE KP', cidOowMbRepair: 'N', orderFrom: 'REPAIR_MANUAL'},
+    { group: 1, seqNo: 8, cancelReason: '', status: 'CLOSED', reqType: 'WEB_REPLACE', charge: 'Y', kboCharge: 'ODD', orderType: 'SYS', newPn: '13NR0COL14011', newPnDesc: 'G634JZR PANEL CONDUCTI...', newSn: '', orgPn: '13NR0COL14011', orgPnDesc: 'G634JZR PANEL CONDUCTI...', orgSn: 'SCNRKD0036950A', kboNo: 'CHEMUSA-2212-T90208420', claimGroup: '[RLTP01] Related Parts Code', claimCode: '', biosKey: '', csn: 'CHEMUSA-2212-T90208420', kpType: 'NONE KP', cidOowMbRepair: 'N', orderFrom: 'REPAIR_MANUAL'},
+    { group: 2, seqNo: 9, cancelReason: '', status: 'CLOSED', reqType: 'WEB_REPLACE', charge: 'Y', kboCharge: 'ODD', orderType: 'Manually', newPn: '90NR0IS-R7AM10', newPnDesc: 'G614JVR-3C LCD COVER AS...', newSn: '', orgPn: '90NR0IS-R7AM10', orgPnDesc: 'G614JVR-3C LCD COVER AS...', orgSn: '13NR0ISAM0211100A1RCS01ABC', kboNo: 'CHEMUSA-2212-T90208435', claimGroup: '[NBPG00] External mechanism pa...', claimCode: '[NBPF01] Cosmetic parts or Keys...', biosKey: '', csn: '', kpType: 'NONE KP', cidOowMbRepair: 'N', orderFrom: 'REPAIR_MANUAL'},
+    { group: 2, seqNo: 10, cancelReason: '', status: 'CLOSED', reqType: 'WEB_REPLACE', charge: 'Y', kboCharge: 'ODD', orderType: 'SYS', newPn: '13NR0D90L47011', newPnDesc: 'G634JY LCD CAMERA GASKET', newSn: '', orgPn: '13NR0D90L47011', orgPnDesc: 'G634JY LCD CAMERA GASKET', orgSn: 'SCNRKD0036950A', kboNo: 'CHEMUSA-2212-T90208421', claimGroup: '[RLTP01] Related Parts Code', claimCode: '', biosKey: '', csn: 'CHEMUSA-2212-T90208421', kpType: 'NONE KP', cidOowMbRepair: 'N', orderFrom: 'REPAIR_MANUAL'},
+  ];
+
+  return data.map((item, i) => ({
+    ...item,
     id: `${index}-${i}`,
-    repairDetailSeq: `${i + 2}`,
-    kboSeq: `${i + 1}`,
-    requestType: i % 2 === 0 ? 'WEB_REPLACE' : 'RMA_REPLACE',
-    kboStatus: 'CLOSED',
-    kboAction: 'REPLACED',
-    kboCharge: i % 3 === 0 ? 'CID' : 'IW',
-    orderType: i % 2 === 0 ? 'Manually' : 'SN',
-    partDescr: ['LCD PANEL', 'ADHESIVE', 'TWEEZER', 'LED COVER', 'GASKET'][i % 5],
-    orgPartN: `180K-002800${i}M`,
-    brandOrgN: '',
-    orgPNDesc: `DESC FOR 180K-002800${i}M`,
-    newPartN: `120K-002800${i}M`,
-    brandNewN: '',
-    newPNDesc: `NEW DESC FOR 120K-002800${i}M`,
-    applyUser: 'LancyChu',
-    warrantedUser: 'SYSTEM ADMIN',
-    bookedUser: 'sys.faci',
-    readyUser: 'sys.faci',
-    dropUser: '',
-    submitUser: '',
-    applyDate: `2025-08-${10 + i} 09:37:40`,
-    warrantedDate: `2025-10-${10 + i} 00:52:08`,
-    bookDate: `2025-05-${10 + i} 17:28:47`,
-    readyDate: `2025-05-${10 + i} 17:29:41`,
-    dropDate: '',
-    submitDate: '',
-    kboNo: `CHMUSA-221-7502540${i}`,
-    cslNo: `SCN${1000 + i}`,
-    orderT: '',
-    partNCode: '',
-    cancelReason: '',
-    allocationReason: '',
-    allocationCompany: 'C',
-    allocatedWarehouse: i % 2 === 0 ? 'A0' : 'B1',
-    allocatedLocation: 'CORRIDO',
-    allocatedLot: `S/N:J9NXXXX${i}`,
-    allocationRealLocation: '',
-    ecr: '',
   }));
+};
 
 export const rmaData: RmaData = {
   rmaInfo: {
@@ -320,7 +282,7 @@ PRODUCT ISSUE: Device dropped - Screen bent with chips.`,
           country: 'US',
           zip: '87507',
         },
-        claimCodeList: Array.from({ length: 11 }, (__, j) => ({
+        claimCodeList: Array.from({ length: 25 }, (__, j) => ({
           id: `${i + 1}-${j + 1}`,
           seqNo: `00${j + 1}`.slice(-3),
           aiFlag: j % 2 === 0 ? 'N' : 'Y',
@@ -365,3 +327,5 @@ PRODUCT ISSUE: Device dropped - Screen bent with chips.`,
     }),
   ],
 };
+
+export type RmaData = typeof rmaData;
