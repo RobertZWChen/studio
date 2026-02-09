@@ -2,10 +2,10 @@
 
 import type { Product } from "@/lib/rma-data";
 import { GroupBox } from "@/components/rma-tracker/group-box";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Button } from "../ui/button";
 import { Label } from "../ui/label";
 import { Input } from "../ui/input";
+import Link from "next/link";
 
 interface RepairQuotationProps {
   product: Product;
@@ -24,7 +24,11 @@ export function RepairQuotation({ product }: RepairQuotationProps) {
   return (
     <GroupBox title="Repair Quotation">
       <div className="flex justify-end mb-4">
-        <Button>Open</Button>
+        <Button asChild>
+          <Link href="/repair-report-placeholder" target="_blank" rel="noopener noreferrer">
+            Open
+          </Link>
+        </Button>
       </div>
       <div className="grid grid-cols-2 gap-4">
         <InfoField label="Quotation Invoice" value={quotation.quotationInvoice} />

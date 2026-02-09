@@ -27,21 +27,15 @@ interface RmaStatusTabProps {
 
 const Timeline = ({ children }: { children: React.ReactNode }) => (
   <div className="relative pl-8">
-    <div className="absolute left-4 top-4 bottom-4 w-0.5 bg-border -z-1" />
+    <div className="absolute left-4 top-4 bottom-4 w-0.5 bg-primary -z-1" />
     <div className="flex flex-col gap-4">{children}</div>
   </div>
 );
 
-const TimelineNode = ({ title, children, isLast = false }: { title?: string, children: React.ReactNode, isLast?: boolean }) => (
+const TimelineNode = ({ children }: { children: React.ReactNode }) => (
   <div className="relative">
     <div className="absolute left-[-22px] top-4 h-3 w-3 rounded-full bg-primary" />
-    {title ? (
-      <GroupBox title={title} contentClassName="p-4">
-        {children}
-      </GroupBox>
-    ) : (
-      children
-    )}
+    {children}
   </div>
 );
 
@@ -62,35 +56,35 @@ export function RmaStatusTab({ data, selectedProduct, onSelectProduct, onOpenMod
                     selectedProductId={selectedProduct.id.toString()}
                 />
                 
-                <ScrollArea className="h-[75vh] pr-3">
+                <ScrollArea className="h-[75vh] pr-3 -mr-3">
                     <div className="flex flex-col gap-4">
                         <EtaBlock product={selectedProduct} />
                         <Timeline>
-                            <TimelineNode title="Repair Info">
+                             <TimelineNode>
                                 <RepairInfoSection product={selectedProduct} onOpenModal={(title, content) => onOpenModal(title, textModalContent(content))} />
                             </TimelineNode>
-                            <TimelineNode title="Claim Code List">
+                             <TimelineNode>
                                 <ClaimCodeList product={selectedProduct} />
                             </TimelineNode>
-                            <TimelineNode title="Ship In Info">
+                             <TimelineNode>
                                 <ShipInInfo shippingInfo={selectedProduct.shipInInfo} />
                             </TimelineNode>
-                            <TimelineNode title="Repair Quotation">
+                             <TimelineNode>
                                 <RepairQuotation product={selectedProduct} />
                             </TimelineNode>
-                            <TimelineNode title="KBO">
+                             <TimelineNode>
                                 <KboTable product={selectedProduct} />
                             </TimelineNode>
-                            <TimelineNode title="Repair Detail">
+                             <TimelineNode>
                                 <RepairDetailTable product={selectedProduct} />
                             </TimelineNode>
-                            <TimelineNode title="Final Test">
+                            <TimelineNode>
                                 <FinalTest product={selectedProduct} />
                             </TimelineNode>
-                             <TimelineNode title="Ship Out Info">
+                             <TimelineNode>
                                 <ShipOutInfo shippingInfo={selectedProduct.shipOutInfo} />
                             </TimelineNode>
-                            <TimelineNode isLast>
+                            <TimelineNode>
                                 <CaseClosed />
                             </TimelineNode>
                         </Timeline>

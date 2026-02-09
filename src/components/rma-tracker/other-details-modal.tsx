@@ -20,19 +20,19 @@ export function OtherDetailsModal({ rmaInfo }: OtherDetailsModalProps) {
       {/* RMA Info Section */}
       <GroupBox title="RMA Info" contentClassName="p-3">
         <div className="grid grid-cols-2 gap-x-4 gap-y-3">
-          <div className="space-y-1"><Label>Customer P/N</Label><Input disabled value={rmaInfo.customerPN} /></div>
-          <div className="space-y-1"><Label>Apply Qty</Label><Input disabled value={rmaInfo.applyQty} /></div>
+          <div className="space-y-1"><Label>Customer P/N</Label><Input defaultValue={rmaInfo.customerPN} /></div>
+          <div className="space-y-1"><Label>Apply Qty</Label><Input value={rmaInfo.applyQty} disabled /></div>
           
-          <DatePickerField label="Closed Date" dateVal={rmaInfo.closedDate} disabled />
-          <div className="space-y-1"><Label>Transfer RMA number</Label><Input disabled value={rmaInfo.transferRmaNumber} /></div>
+          <DatePickerField label="Closed Date" dateVal={rmaInfo.closedDate} />
+          <div className="space-y-1"><Label>Transfer RMA number</Label><Input defaultValue={rmaInfo.transferRmaNumber} /></div>
           
-          <div className="space-y-1"><Label>Dest Port</Label><Input disabled value={rmaInfo.destPort} /></div>
-          <div className="space-y-1"><Label>Transaction ID</Label><Input disabled value={rmaInfo.transactionID} /></div>
+          <div className="space-y-1"><Label>Dest Port</Label><Input defaultValue={rmaInfo.destPort} /></div>
+          <div className="space-y-1"><Label>Transaction ID</Label><Input defaultValue={rmaInfo.transactionID} /></div>
           
-          <div className="space-y-1"><Label>SH Transaction ID</Label><Input disabled value={rmaInfo.shTransactionID} /></div>
+          <div className="space-y-1"><Label>SH Transaction ID</Label><Input defaultValue={rmaInfo.shTransactionID} /></div>
           <div className="flex items-end pb-1">
             <div className="flex items-center space-x-2">
-                <Checkbox id="cid" checked={rmaInfo.cid} disabled />
+                <Checkbox id="cid" defaultChecked={rmaInfo.cid} />
                 <Label htmlFor="cid" className="font-bold">CID</Label>
             </div>
           </div>

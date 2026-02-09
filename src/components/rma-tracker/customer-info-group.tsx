@@ -5,9 +5,7 @@ import { GroupBox } from "@/components/rma-tracker/group-box";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
-import { AlertDialog, AlertDialogAction, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog";
 
 interface CustomerInfoGroupProps {
   customerInfo: CustomerInfo;
@@ -21,24 +19,7 @@ export function CustomerInfoGroup({ customerInfo, onOpenModal }: CustomerInfoGro
         <div className="grid grid-cols-2 gap-4">
           <div className="space-y-1">
             <Label>Contact</Label>
-             <AlertDialog>
-                <AlertDialogTrigger asChild>
-                    <Button variant="link" className="p-0 h-auto justify-start text-blue-600">
-                        {customerInfo.contact}
-                    </Button>
-                </AlertDialogTrigger>
-                <AlertDialogContent>
-                    <AlertDialogHeader>
-                        <AlertDialogTitle>Contact Info</AlertDialogTitle>
-                        <AlertDialogDescription>
-                            This is a read-only view for '{customerInfo.contact}'.
-                        </AlertDialogDescription>
-                    </AlertDialogHeader>
-                    <AlertDialogFooter>
-                        <AlertDialogAction>OK</AlertDialogAction>
-                    </AlertDialogFooter>
-                </AlertDialogContent>
-            </AlertDialog>
+             <Input defaultValue={customerInfo.contact} />
           </div>
           <div className="space-y-1">
             <Label>Contact Name</Label>
@@ -48,7 +29,7 @@ export function CustomerInfoGroup({ customerInfo, onOpenModal }: CustomerInfoGro
         <div className="grid grid-cols-2 gap-4">
           <div className="space-y-1">
             <Label>Phone (Lean)</Label>
-            <Input value={customerInfo.phoneLean} disabled />
+            <Input defaultValue={customerInfo.phoneLean} />
           </div>
           <div className="space-y-1">
             <Label>Mobile (Lean)</Label>
@@ -58,7 +39,7 @@ export function CustomerInfoGroup({ customerInfo, onOpenModal }: CustomerInfoGro
         <div className="grid grid-cols-2 gap-4">
           <div className="space-y-1">
             <Label>Email</Label>
-            <Input value={customerInfo.email} disabled />
+            <Input defaultValue={customerInfo.email} />
           </div>
           <div className="space-y-1">
             <Label>Fax (Lean)</Label>

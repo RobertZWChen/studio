@@ -77,7 +77,7 @@ export function SerialNumberList({ products, onSelectProduct, selectedProductId 
                         <TableRow
                             key={product.id}
                             ref={el => listRefs.current[product.id.toString()] = el}
-                            className={cn("cursor-pointer", { "border-l-4 border-l-primary": product.id.toString() === selectedProductId })}
+                            className={cn("cursor-pointer", { "bg-accent/20": product.id.toString() === selectedProductId })}
                             onClick={() => onSelectProduct(product)}
                         >
                             <TableCell className="font-medium">{product.sn}</TableCell>
