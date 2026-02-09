@@ -72,6 +72,7 @@ export interface KboItem {
   newSn: string;
   orgPn: string;
   orgPnDesc: string;
+  orgSn: string;
 }
 
 export interface RepairDetailItem {
@@ -85,6 +86,10 @@ export interface RepairDetailItem {
 
 export interface ClaimCodeItem {
   id: string;
+  seqNo: string;
+  aiFlag: string;
+  claimType: string;
+  claimGroup: string;
   claimCode: string;
   frequency: string;
   connectivity: string;
@@ -224,7 +229,7 @@ PRODUCT ISSUE: Device dropped - Screen bent with chips.`,
           trackingNo: '791905862250',
           city: 'SANTA FE',
           state: 'NM',
-          country: 'US',
+  country: 'US',
           zip: '87507',
           address: '45 Los Pinos Rd #13\nSANTA FE NM 87507, USA',
         },
@@ -242,7 +247,7 @@ PRODUCT ISSUE: Device dropped - Screen bent with chips.`,
           zip: '87507',
         },
         claimCodeList: [
-          { id: '1', claimCode: '[NBFG01] Cosmetic parts or Keycap has (Scratch, Crack, Dent, Bump, Dirty, Paint peeling off / Loose / missing screws)', frequency: 'Always', connectivity: 'N/A', scenario: 'During unboxing', confirmation: 'Confirmed', preOrderProblem: '[NOM016] Cosmetic damage on the mechanical parts' },
+          { id: '1', seqNo: '001', aiFlag: 'N', claimType: 'Hardware', claimGroup: 'CG01', claimCode: '[NBFG01] Cosmetic parts or Keycap has (Scratch, Crack, Dent, Bump, Dirty, Paint peeling off / Loose / missing screws)', frequency: 'Always', connectivity: 'N/A', scenario: 'During unboxing', confirmation: 'Confirmed', preOrderProblem: '[NOM016] Cosmetic damage on the mechanical parts' },
         ],
         quotation: {
           quotationInvoice: 'REP-USBVT81287',
@@ -253,7 +258,7 @@ PRODUCT ISSUE: Device dropped - Screen bent with chips.`,
           balanceDue: 653.64,
         },
         kboData: [
-          { id: '1', group: '1', seqNo: '1', cancelReason: '', status: 'CLOSED', reqType: 'WEB_REPLACE', charge: 'Y', kboCharge: 'CID', orderType: 'Manually', newPn: '18010-16023300', newPnDesc: 'LCD 16.0 WXGA', newSn: 'SN-NEW-001', orgPn: '18010-16040200', orgPnDesc: 'Old LCD screen' },
+          { id: '1', group: '1', seqNo: '1', cancelReason: '', status: 'CLOSED', reqType: 'WEB_REPLACE', charge: 'Y', kboCharge: 'CID', orderType: 'Manually', newPn: '18010-16023300', newPnDesc: 'LCD 16.0 WXGA', newSn: 'SN-NEW-001', orgPn: '18010-16040200', orgPnDesc: 'Old LCD screen', orgSn: 'SN-OLD-001' },
         ],
         repairDetailData: [
           { id: '1', seqNo: '001', claimGroup: "CG01", claimCode: 'CC01-Damaged', problemGroup: 'PG01', problemCode: 'PC01-Screen' },

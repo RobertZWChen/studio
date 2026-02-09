@@ -46,7 +46,7 @@ export function SerialNumberList({ products, onSelectProduct, selectedProductId 
 
 
   return (
-    <div className="bg-card flex flex-col h-full">
+    <div className="bg-card flex flex-col h-full border-r-2 border-black">
       <div className="flex items-center p-3 border-b-2 border-black">
         <h2 className="text-xl font-bold flex-grow">Serial No.</h2>
       </div>

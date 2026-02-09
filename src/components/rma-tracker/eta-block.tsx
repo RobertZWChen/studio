@@ -45,7 +45,7 @@ export function EtaBlock({ product }: EtaBlockProps) {
             />
             <div className="flex items-center gap-2 flex-1 min-w-[200px]">
                 <Label htmlFor="sn-memo" className="flex items-center gap-1.5 shrink-0"><FileText className="h-5 w-5 text-primary"/> Memo</Label>
-                <Input id="sn-memo" value={product.memo} disabled placeholder="Memo for this SN"/>
+                <Input id="sn-memo" defaultValue={product.memo} placeholder="Memo for this SN"/>
             </div>
         </div>
     )

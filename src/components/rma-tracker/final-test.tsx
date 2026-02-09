@@ -18,6 +18,7 @@ export function FinalTest({ product }: FinalTestProps) {
             <p className="font-bold">Status: {test.systemCheck}</p>
         </div>
         <ScrollArea className="w-full">
+          <div className="overflow-x-auto">
             <Table className="min-w-[800px]">
                 <TableHeader>
                     <TableRow>
@@ -40,6 +41,7 @@ export function FinalTest({ product }: FinalTestProps) {
                     </TableRow>
                 </TableBody>
             </Table>
+          </div>
         </ScrollArea>
     </GroupBox>
   );

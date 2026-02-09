@@ -47,7 +47,7 @@ export function CustomerInfoGroup({ customerInfo }: CustomerInfoGroupProps) {
         </div>
         <div className="space-y-2">
             <Label>Privacy policy clause</Label>
-            <RadioGroup value={customerInfo.privacyPolicyClause} className="flex items-center gap-6" disabled>
+            <RadioGroup defaultValue={customerInfo.privacyPolicyClause} className="flex items-center gap-6">
                 <div className="flex items-center space-x-2">
                     <RadioGroupItem value="Y" id="privacy-y" />
                     <Label htmlFor="privacy-y" className="font-normal">Y</Label>
@@ -62,8 +62,8 @@ export function CustomerInfoGroup({ customerInfo }: CustomerInfoGroupProps) {
             <Label>Customer Memo</Label>
             <Textarea 
                 value={customerInfo.customerMemo} 
-                disabled 
                 readOnly 
+                disabled
                 className="h-20" 
             />
         </div>

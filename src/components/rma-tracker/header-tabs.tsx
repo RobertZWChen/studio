@@ -11,8 +11,8 @@ export function HeaderTabs({ activeTab, onTabChange }: HeaderTabsProps) {
   const tabs = ["RMA Status", "Transaction", "Repair Doc.", "Support Site", "Business Log"];
 
   return (
-    <Tabs value={activeTab} onValueChange={onTabChange} className="shrink-0">
-      <TabsList className="bg-card p-0 gap-0 h-auto rounded-none border-b-2 border-black">
+    <Tabs value={activeTab} onValueChange={onTabChange} className="shrink-0 w-full">
+      <TabsList className="bg-card p-0 gap-0 h-auto rounded-none border-b-2 border-black w-full justify-start">
         {tabs.map((tab) => (
           <TabsTrigger
             key={tab}

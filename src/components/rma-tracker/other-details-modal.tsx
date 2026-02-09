@@ -20,19 +20,19 @@ export function OtherDetailsModal({ rmaInfo }: OtherDetailsModalProps) {
       {/* RMA Info Section */}
       <GroupBox title="RMA Info" contentClassName="p-3">
         <div className="grid grid-cols-2 gap-x-4 gap-y-3">
-          <div className="space-y-1"><Label>Customer P/N</Label><Input defaultValue={rmaInfo.customerPN} /></div>
+          <div className="space-y-1"><Label>Customer P/N</Label><Input value={rmaInfo.customerPN} disabled /></div>
           <div className="space-y-1"><Label>Apply Qty</Label><Input value={rmaInfo.applyQty} disabled /></div>
           
-          <DatePickerField label="Closed Date" dateVal={rmaInfo.closedDate} />
-          <div className="space-y-1"><Label>Transfer RMA number</Label><Input defaultValue={rmaInfo.transferRmaNumber} /></div>
+          <DatePickerField label="Closed Date" dateVal={rmaInfo.closedDate} disabled />
+          <div className="space-y-1"><Label>Transfer RMA number</Label><Input value={rmaInfo.transferRmaNumber} disabled /></div>
           
-          <div className="space-y-1"><Label>Dest Port</Label><Input defaultValue={rmaInfo.destPort} /></div>
-          <div className="space-y-1"><Label>Transaction ID</Label><Input defaultValue={rmaInfo.transactionID} /></div>
+          <div className="space-y-1"><Label>Dest Port</Label><Input value={rmaInfo.destPort} disabled /></div>
+          <div className="space-y-1"><Label>Transaction ID</Label><Input value={rmaInfo.transactionID} disabled /></div>
           
-          <div className="space-y-1"><Label>SH Transaction ID</Label><Input defaultValue={rmaInfo.shTransactionID} /></div>
+          <div className="space-y-1"><Label>SH Transaction ID</Label><Input value={rmaInfo.shTransactionID} disabled /></div>
           <div className="flex items-end pb-1">
             <div className="flex items-center space-x-2">
-                <Checkbox id="cid" defaultChecked={rmaInfo.cid} />
+                <Checkbox id="cid" defaultChecked={rmaInfo.cid} disabled />
                 <Label htmlFor="cid" className="font-bold">CID</Label>
             </div>
           </div>
