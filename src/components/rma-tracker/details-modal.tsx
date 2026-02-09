@@ -7,22 +7,24 @@ import {
   DialogTitle,
   DialogClose,
 } from "@/components/ui/dialog";
-import { ScrollArea } from "@/components/ui/scroll-area";
 import { Button } from "../ui/button";
 import { X } from "lucide-react";
+import { Separator } from "@/components/ui/separator";
+import { cn } from "@/lib/utils";
 
 interface DetailsModalProps {
   isOpen: boolean;
   setIsOpen: (isOpen: boolean) => void;
   title: string;
   children: React.ReactNode;
+  className?: string;
 }
 
-export function DetailsModal({ isOpen, setIsOpen, title, children }: DetailsModalProps) {
+export function DetailsModal({ isOpen, setIsOpen, title, children, className }: DetailsModalProps) {
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
-      <DialogContent className="sm:max-w-[600px] border-heavy rounded-lg">
-        <DialogHeader>
+      <DialogContent className={cn("sm:max-w-[600px] border-heavy rounded-lg bg-card p-0", className)}>
+        <DialogHeader className="p-4">
           <DialogTitle className="text-xl">{title}</DialogTitle>
            <DialogClose asChild>
              <Button variant="ghost" size="icon" className="absolute right-4 top-4 h-8 w-8">
@@ -31,9 +33,10 @@ export function DetailsModal({ isOpen, setIsOpen, title, children }: DetailsModa
             </Button>
           </DialogClose>
         </DialogHeader>
-        <ScrollArea className="max-h-[60vh] pr-4">
+        <Separator className="bg-black"/>
+        <div className="p-4">
           {children}
-        </ScrollArea>
+        </div>
       </DialogContent>
     </Dialog>
   );

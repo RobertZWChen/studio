@@ -13,10 +13,11 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Calendar as CalendarIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { RequiredLabel } from "./required-label";
+import { OtherDetailsModal } from "./other-details-modal";
 
 interface RmaInfoGroupProps {
   rmaInfo: RmaInfo;
-  onOpenModal: (title: string, content: string) => void;
+  onOpenModal: (title: string, content: React.ReactNode, className?: string) => void;
 }
 
 export function RmaInfoGroup({ rmaInfo, onOpenModal }: RmaInfoGroupProps) {
@@ -48,7 +49,7 @@ export function RmaInfoGroup({ rmaInfo, onOpenModal }: RmaInfoGroupProps) {
           <div className="space-y-1"><Label>Client (Lean)</Label><Input disabled value={rmaInfo.clientLean} /></div>
           <div className="space-y-1">
             <Label>Other Details</Label>
-            <Button variant="outline" className="w-full border-2 border-accent text-foreground hover:bg-accent/10" onClick={() => onOpenModal("Other Details", rmaInfo.otherDetails)}>Details</Button>
+            <Button variant="outline" className="w-full border-2 border-accent text-foreground hover:bg-accent/10" onClick={() => onOpenModal("Details", <OtherDetailsModal rmaInfo={rmaInfo} />, "sm:max-w-4xl")}>Details</Button>
           </div>
         </div>
 
@@ -62,7 +63,7 @@ export function RmaInfoGroup({ rmaInfo, onOpenModal }: RmaInfoGroupProps) {
           <div className="space-y-1">
             <RequiredLabel>Customer DOA</RequiredLabel>
             <Select defaultValue={rmaInfo.customerDOA}>
-                <SelectTrigger className="bg-card">
+                <SelectTrigger>
                     <SelectValue placeholder="Select Y/N" />
                 </SelectTrigger>
                 <SelectContent>

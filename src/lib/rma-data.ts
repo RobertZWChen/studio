@@ -12,6 +12,26 @@ export interface RmaInfo {
   repairTypeLean: string;
   custType: string;
   customerDOA: "Y" | "N";
+  // New fields for 'Details' modal
+  customerPN?: string;
+  closedDate?: Date;
+  destPort?: string;
+  shTransactionID?: string;
+  applyQty?: number;
+  transferRmaNumber?: string;
+  transactionID?: string;
+  cid?: boolean;
+  serviceType?: string;
+  fedexNo?: string;
+  fedexUrl?: string;
+  fedexMessage?: string;
+  signatureOption?: string;
+  reasonCode?: string;
+  createDept?: string;
+  callCase?: string;
+  lastModifyDate?: Date;
+  createDate?: Date;
+  lastModifyDept?: string;
 }
 
 export interface CustomerInfo {
@@ -63,6 +83,26 @@ export const rmaData: RmaData = {
     repairTypeLean: "Standard Repair",
     custType: "Enterprise",
     customerDOA: "N",
+    // New fields data
+    customerPN: "CPN-456",
+    closedDate: new Date("2025-09-11"),
+    destPort: "LAX",
+    shTransactionID: "SH-TR-987",
+    applyQty: 1,
+    transferRmaNumber: "TR-RMA-555",
+    transactionID: "TID-XYZ",
+    cid: true,
+    serviceType: "FEDEX_GROUND",
+    fedexNo: "791905862250",
+    fedexUrl: "https://www.fedex.com/fedextrack/?trknbr=791905862250",
+    fedexMessage: "Success",
+    signatureOption: "INDIRECT",
+    reasonCode: "PUR",
+    createDept: "Sales Dept",
+    callCase: "Case-9876",
+    lastModifyDate: new Date("2025-08-21T16:34:40Z"),
+    createDate: new Date("2025-08-21T16:34:40Z"),
+    lastModifyDept: "Engineering",
   },
   customerInfo: {
     contact: "C-00123",
@@ -72,7 +112,11 @@ export const rmaData: RmaData = {
     email: "jane.smith@example.com",
     faxLean: "02-1234-5679",
     privacyPolicyClause: "Y",
-    customerMemo: "Customer mentioned that the issue is intermittent. Please check carefully. They also requested a follow-up call after the repair is complete. This memo can be quite long, so it needs a modal to display fully.",
+    customerMemo: `2026-05-21
+
+USBVT81285:Deleted RMA: Email Issue
+Would like to Utilize ADP?
+Not Eligible`,
   },
   products: [
     ...Array.from({ length: 200 }, (_, i) => {
@@ -90,10 +134,24 @@ export const rmaData: RmaData = {
         warranty: i % 5 === 0 ? "Expired" : "Active",
         eta: new Date(new Date().setDate(new Date().getDate() + (i % 10))),
         modifyUser: "Tech-01",
-        modifyDate: "",
+        modifyDate: "2024-07-20",
         memo: i % 10 === 0 ? "Replaced capacitor C25." : "",
-        problemDescription: `Unit does not power on. No visual signs of damage. BIOS does not post. Power supply has been tested and is functional. Problem description for ${sn}. This can be a very long text describing the issue in detail, reported by the customer.`,
-        repairSolution: `Initial inspection found a short on the 12V rail. Traced short to a faulty MOSFET (Q32). Replaced Q32 and tested. System now powers on and posts correctly. Running stress tests. Repair solution for ${sn}. This text describes what was done to fix the item.`,
+        problemDescription: `WARRANTY STATUS:IW
+PRODUCT ISSUE: Device dropped-Screen bent with chips.
+This can be a very long text describing the issue in detail, reported by the customer for ${sn}.`,
+        repairSolution: `1. Tech name: Tech 2
+2. Tech Diagnosis Steps: 
+CID: case bent, replace LCD, LCD cover, LCD bezel.
+CID: KB case has a dent on the left corner, replace keyboard.
+cosmetic issue, bottom case scratched, no replace.
+3. Aging Test (Y/NA): Y
+4. Jig board (Y/NA): N 
+5. EC Reset (Y/N/NA): Y
+6. RE-OS (Y/NA): Y
+7. RMA SHIM (Y/N/NA): N
+8. CX complaint resolved (Y/N): Y-Replaced all CID parts.
+9. Partial Repair (Y/N): N
+This text describes what was done to fix the item for ${sn}.`,
       };
     }),
   ],

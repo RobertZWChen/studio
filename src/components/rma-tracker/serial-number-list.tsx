@@ -5,7 +5,7 @@ import type { Product } from "@/lib/rma-data";
 import { Input } from "@/components/ui/input";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { Search, X } from "lucide-react";
+import { Search, X, ChevronLeft, ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -14,9 +14,11 @@ interface SerialNumberListProps {
   products: Product[];
   onSelectProduct: (product: Product) => void;
   selectedProductId: string;
+  isCollapsed: boolean;
+  onToggleCollapse: () => void;
 }
 
-export function SerialNumberList({ products, onSelectProduct, selectedProductId }: SerialNumberListProps) {
+export function SerialNumberList({ products, onSelectProduct, selectedProductId, isCollapsed, onToggleCollapse }: SerialNumberListProps) {
   const [searchTerm, setSearchTerm] = useState("");
   const [showNotFound, setShowNotFound] = useState(false);
   const scrollContainerRef = useRef<HTMLDivElement>(null);
@@ -44,9 +46,24 @@ export function SerialNumberList({ products, onSelectProduct, selectedProductId 
     }
   }, [showNotFound]);
 
+  if (isCollapsed) {
+    return (
+      <div className="border-heavy rounded-lg bg-card p-2 flex justify-center items-start">
+        <Button onClick={onToggleCollapse} variant="ghost" size="icon" className="h-7 w-7">
+          <ChevronRight className="h-5 w-5" />
+        </Button>
+      </div>
+    );
+  }
+
   return (
     <div className="border-heavy rounded-lg bg-card flex flex-col h-[60vh] lg:h-auto">
-      <h2 className="text-xl font-bold p-3 border-b-2 border-black">Serial No.</h2>
+      <div className="flex items-center p-3 border-b-2 border-black">
+        <h2 className="text-xl font-bold flex-grow">Serial No.</h2>
+         <Button onClick={onToggleCollapse} variant="ghost" size="icon" className="h-7 w-7">
+          <ChevronLeft className="h-5 w-5" />
+        </Button>
+      </div>
       <div className="p-2 border-b-2 border-black">
         <form onSubmit={handleSearch}>
             <div className="relative">
