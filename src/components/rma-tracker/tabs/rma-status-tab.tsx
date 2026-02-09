@@ -3,7 +3,6 @@
 import { useState } from "react";
 import type { RmaData, Product } from "@/lib/rma-data";
 import { cn } from "@/lib/utils";
-import { Button } from "@/components/ui/button";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { RmaInfoGroup } from "@/components/rma-tracker/rma-info-group";
 import { CustomerInfoGroup } from "@/components/rma-tracker/customer-info-group";
@@ -18,7 +17,6 @@ import { RepairDetailTable } from "../repair-detail-table";
 import { FinalTest } from "../final-test";
 import { CaseClosed } from "../case-closed";
 import { EtaBlock } from "../eta-block";
-import { CollapsibleGroupBox } from "../collapsible-group-box";
 
 interface RmaStatusTabProps {
     data: RmaData;
@@ -28,16 +26,32 @@ interface RmaStatusTabProps {
 
 export function RmaStatusTab({ data, onOpenModal, textModalContent }: RmaStatusTabProps) {
     const [selectedProduct, setSelectedProduct] = useState<Product>(data.products[0]);
-    const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
+    const [isSerialPanelCollapsed, setIsSerialPanelCollapsed] = useState(false);
+    const [isInfoPanelCollapsed, setIsInfoPanelCollapsed] = useState(false);
     
     const handleSelectProduct = (product: Product) => {
         setSelectedProduct(product);
     };
 
+    const CollapseHandle = ({ isCollapsed, onClick }: { isCollapsed: boolean, onClick: () => void}) => (
+        <div 
+            onClick={onClick} 
+            className="shrink-0 h-full w-4 flex items-center justify-center bg-muted hover:bg-accent cursor-pointer transition-colors group border-r-2 border-black"
+        >
+            { isCollapsed ? 
+                <ChevronRight className="h-5 w-5 text-muted-foreground group-hover:text-accent-foreground" /> : 
+                <ChevronLeft className="h-5 w-5 text-muted-foreground group-hover:text-accent-foreground" /> 
+            }
+        </div>
+    );
+
     return (
         <div className="flex h-full">
-            <aside className={cn("transition-all duration-300", isSidebarCollapsed ? "w-0" : "w-[280px]")}>
-                 {!isSidebarCollapsed && (
+            <aside className={cn(
+                "bg-card transition-all duration-300 h-full flex flex-col", 
+                isSerialPanelCollapsed ? "w-0" : "w-[280px]"
+            )}>
+                 {!isSerialPanelCollapsed && (
                     <SerialNumberList
                         products={data.products}
                         onSelectProduct={handleSelectProduct}
@@ -45,19 +59,19 @@ export function RmaStatusTab({ data, onOpenModal, textModalContent }: RmaStatusT
                     />
                  )}
             </aside>
-             <div className="shrink-0 border-l-2 border-black h-full">
-                <Button variant="ghost" size="icon" onClick={() => setIsSidebarCollapsed(!isSidebarCollapsed)} className="h-full rounded-none">
-                    {isSidebarCollapsed ? <ChevronRight className="h-5 w-5" /> : <ChevronLeft className="h-5 w-5" />}
-                </Button>
-            </div>
-            <main className="flex-1 overflow-y-auto p-4">
-                <CollapsibleGroupBox>
-                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 p-4">
+            <CollapseHandle isCollapsed={isSerialPanelCollapsed} onClick={() => setIsSerialPanelCollapsed(!isSerialPanelCollapsed)} />
+            
+            <div className={cn("transition-all duration-300 overflow-hidden bg-card", isInfoPanelCollapsed ? "w-0" : "w-[720px]")}>
+                {!isInfoPanelCollapsed && (
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 p-4 h-full overflow-y-auto">
                         <RmaInfoGroup rmaInfo={data.rmaInfo} onOpenModal={onOpenModal} />
                         <CustomerInfoGroup customerInfo={data.customerInfo} />
                     </div>
-                </CollapsibleGroupBox>
-                
+                )}
+            </div>
+            <CollapseHandle isCollapsed={isInfoPanelCollapsed} onClick={() => setIsInfoPanelCollapsed(!isInfoPanelCollapsed)} />
+
+            <main className="flex-1 overflow-y-auto p-4">
                 <EtaBlock product={selectedProduct} />
 
                 <div className="flex flex-col gap-4 mt-4">
