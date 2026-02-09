@@ -108,7 +108,7 @@ export interface RepairDetailItem {
   modifyDate: string;
   ecnRcnNo: string;
   technician: string;
-  performedBy: string;
+  equipmentNo: string;
   atpErrorCode: string;
 }
 
@@ -223,7 +223,7 @@ const generateRepairDetailData = (productId: number): RepairDetailItem[] => {
     modifyDate: '2025-09-12 07:29:50',
     ecnRcnNo: '',
     technician: '',
-    performedBy: 'WISTRON',
+    equipmentNo: 'WISTRON',
     atpErrorCode: '',
   }));
 }
