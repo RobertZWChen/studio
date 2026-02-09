@@ -15,18 +15,18 @@ export function ClaimCodeList({ product }: ClaimCodeListProps) {
        <ScrollArea className="h-72 w-full border-t">
         <div className="overflow-x-auto">
           <Table className="whitespace-nowrap min-w-[1200px]">
-            <TableHeader className="sticky top-0 bg-card z-10">
-              <TableRow>
-                <TableHead>Seq No</TableHead>
-                <TableHead>AI Flag</TableHead>
-                <TableHead>Claim Type</TableHead>
-                <TableHead>Claim Group</TableHead>
-                <TableHead>Claim Code</TableHead>
-                <TableHead>Frequency</TableHead>
-                <TableHead>Connectivity</TableHead>
-                <TableHead>Scenario</TableHead>
-                <TableHead>Confirmation (recognize claim)</TableHead>
-                <TableHead>PreOrder Problem</TableHead>
+            <TableHeader className="sticky top-0 bg-primary z-10">
+              <TableRow className="hover:bg-primary">
+                <TableHead className="text-primary-foreground">Seq No</TableHead>
+                <TableHead className="text-primary-foreground">AI Flag</TableHead>
+                <TableHead className="text-primary-foreground">Claim Type</TableHead>
+                <TableHead className="text-primary-foreground">Claim Group</TableHead>
+                <TableHead className="text-primary-foreground">Claim Code</TableHead>
+                <TableHead className="text-primary-foreground">Frequency</TableHead>
+                <TableHead className="text-primary-foreground">Connectivity</TableHead>
+                <TableHead className="text-primary-foreground">Scenario</TableHead>
+                <TableHead className="text-primary-foreground">Confirmation (recognize claim)</TableHead>
+                <TableHead className="text-primary-foreground">PreOrder Problem</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -36,12 +36,12 @@ export function ClaimCodeList({ product }: ClaimCodeListProps) {
                   <TableCell>{claim.aiFlag}</TableCell>
                   <TableCell>{claim.claimType}</TableCell>
                   <TableCell>{claim.claimGroup}</TableCell>
-                  <TableCell className="max-w-xs truncate">{claim.claimCode}</TableCell>
+                  <TableCell>{claim.claimCode}</TableCell>
                   <TableCell>{claim.frequency}</TableCell>
                   <TableCell>{claim.connectivity}</TableCell>
                   <TableCell>{claim.scenario}</TableCell>
                   <TableCell>{claim.confirmation}</TableCell>
-                  <TableCell className="max-w-xs truncate">{claim.preOrderProblem}</TableCell>
+                  <TableCell>{claim.preOrderProblem}</TableCell>
                 </TableRow>
               ))}
             </TableBody>
