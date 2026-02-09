@@ -64,15 +64,10 @@ export function RmaStatusTab({ data, onOpenModal, textModalContent }: RmaStatusT
             
             <main className="flex-1 overflow-y-auto p-4">
                 <Collapsible open={isInfoSectionOpen} onOpenChange={setIsInfoSectionOpen} className="border-heavy rounded-lg bg-card shadow mb-4">
-                    <div className="flex items-center justify-between bg-muted rounded-t-md border-b-2 border-black p-2 font-bold">
-                        <h3 className="text-lg pl-2">RMA & Customer Info</h3>
-                        <CollapsibleTrigger asChild>
-                            <button className="p-1">
-                                {isInfoSectionOpen ? <ChevronUp className="h-5 w-5" /> : <ChevronDown className="h-5 w-5" />}
-                                <span className="sr-only">Toggle Info</span>
-                            </button>
-                        </CollapsibleTrigger>
-                    </div>
+                    <CollapsibleTrigger className="flex w-full items-center justify-between bg-muted rounded-t-md border-b-2 border-black p-2 font-bold cursor-pointer">
+                        <h3 className="text-lg pl-2">RMA Info</h3>
+                        {isInfoSectionOpen ? <ChevronUp className="h-5 w-5" /> : <ChevronDown className="h-5 w-5" />}
+                    </CollapsibleTrigger>
                     <CollapsibleContent>
                         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 p-4">
                             <RmaInfoGroup rmaInfo={data.rmaInfo} onOpenModal={onOpenModal} />
