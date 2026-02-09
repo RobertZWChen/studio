@@ -6,6 +6,8 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from ".
 import { ScrollArea } from "../ui/scroll-area";
 import { QuotationInvoiceModal } from "./quotation-invoice-modal";
 import React from "react";
+import { Button } from "../ui/button";
+import { ExternalLink } from "lucide-react";
 
 interface RepairQuotationProps {
   product: Product;
@@ -23,11 +25,27 @@ export function RepairQuotation({ product, onOpenModal }: RepairQuotationProps) 
     );
   };
 
+  const titleContent = (
+    <>
+      <Button
+        variant="link"
+        className="absolute left-2 top-1/2 -translate-y-1/2 p-1 h-auto text-primary font-bold"
+        onClick={(e) => {
+          e.stopPropagation();
+          handleOpenQuotation();
+        }}
+      >
+        <ExternalLink className="h-4 w-4 mr-1" />
+        Open
+      </Button>
+      Repair Quotation
+    </>
+  );
+
   return (
     <GroupBox 
-      title="Repair Quotation" 
+      title={titleContent} 
       contentClassName="p-0"
-      onTitleClick={handleOpenQuotation}
     >
       <ScrollArea className="w-full">
         <Table className="min-w-[800px] whitespace-nowrap">
