@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Calendar } from "@/components/ui/calendar";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Calendar as CalendarIcon, Edit } from "lucide-react";
+import { Calendar as CalendarIcon, Edit, ChevronDown } from "lucide-react";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Textarea } from "@/components/ui/textarea";
 import { AlertDialog, AlertDialogAction, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog";
@@ -26,9 +26,12 @@ function InfoLinkButton({ label, value }: { label: string, value?: string }) {
             <Label>{label}</Label>
             <AlertDialog>
                 <AlertDialogTrigger asChild>
-                    <Button variant="link" className="p-0 h-auto justify-start text-primary font-normal">
-                        {value}
-                        <Edit className="h-3 w-3 ml-2" />
+                    <Button variant="outline" className="w-full justify-between font-normal bg-card">
+                        <span className="text-primary">{value}</span>
+                        <div className="flex items-center gap-1 text-gray-500">
+                            <Edit className="h-3 w-3" />
+                            <ChevronDown className="h-4 w-4" />
+                        </div>
                     </Button>
                 </AlertDialogTrigger>
                 <AlertDialogContent>
@@ -47,8 +50,9 @@ function InfoLinkButton({ label, value }: { label: string, value?: string }) {
     )
 }
 
-function DatePickerField({ label, dateVal }: { label:string, dateVal?: Date }) {
+function DatePickerField({ label, dateVal, showTime = false }: { label:string, dateVal?: Date, showTime?: boolean }) {
     const [date, setDate] = React.useState<Date | undefined>(dateVal);
+    const dateFormat = showTime ? "yyyy-MM-dd HH:mm:ss" : "yyyy-MM-dd";
     return (
         <div className="space-y-1">
             <Label>{label}</Label>
@@ -56,7 +60,7 @@ function DatePickerField({ label, dateVal }: { label:string, dateVal?: Date }) {
               <PopoverTrigger asChild>
                 <Button variant="outline" className={cn("w-full justify-start text-left font-normal bg-card", !date && "text-muted-foreground")}>
                   <CalendarIcon className="mr-2 h-4 w-4" />
-                  {date ? format(date, "yyyy-MM-dd") : <span>Pick a date</span>}
+                  {date ? format(date, dateFormat) : <span>Pick a date</span>}
                 </Button>
               </PopoverTrigger>
               <PopoverContent className="w-auto p-0">
@@ -138,10 +142,10 @@ export function OtherDetailsModal({ rmaInfo }: OtherDetailsModalProps) {
       <GroupBox title="Management" contentClassName="p-3">
         <div className="grid grid-cols-2 gap-x-4 gap-y-3">
             <InfoLinkButton label="Create Dept" value={rmaInfo.createDept} />
-            <DatePickerField label="Create Date" dateVal={rmaInfo.createDate} />
+            <DatePickerField label="Create Date" dateVal={rmaInfo.createDate} showTime={true} />
             <InfoLinkButton label="Call Case" value={rmaInfo.callCase} />
             <InfoLinkButton label="Last Modify Dept" value={rmaInfo.lastModifyDept} />
-            <DatePickerField label="Last Modify Date" dateVal={rmaInfo.lastModifyDate} />
+            <DatePickerField label="Last Modify Date" dateVal={rmaInfo.lastModifyDate} showTime={true} />
         </div>
       </GroupBox>
     </div>
