@@ -1,10 +1,10 @@
-
 "use client";
 
 import type { Product } from "@/lib/rma-data";
 import { GroupBox } from "@/components/rma-tracker/group-box";
-import { ScrollArea } from "@/components/ui/scroll-area";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area";
+import { TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { cn } from "@/lib/utils";
 
 interface ClaimCodeListProps {
   product: Product;
@@ -13,9 +13,8 @@ interface ClaimCodeListProps {
 export function ClaimCodeList({ product }: ClaimCodeListProps) {
   return (
     <GroupBox title="Claim Code List" contentClassName="p-0">
-      <div className="overflow-x-auto border-t">
-        <ScrollArea className="h-72">
-          <Table className="min-w-[1200px] whitespace-nowrap">
+      <ScrollArea className="h-72 w-full border-t">
+          <table className={cn("w-full caption-bottom text-sm min-w-[1200px] whitespace-nowrap")}>
             <TableHeader className="sticky top-0 z-10 bg-muted">
               <TableRow className="hover:bg-muted">
                 <TableHead>Seq No</TableHead>
@@ -46,9 +45,9 @@ export function ClaimCodeList({ product }: ClaimCodeListProps) {
                 </TableRow>
               ))}
             </TableBody>
-          </Table>
-        </ScrollArea>
-      </div>
+        </table>
+        <ScrollBar orientation="horizontal" />
+      </ScrollArea>
     </GroupBox>
   );
 }
