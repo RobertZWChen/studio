@@ -1,13 +1,9 @@
 "use client";
 
 import type { Product } from "@/lib/rma-data";
-import { GroupBox } from "@/components/rma-tracker/group-box";
 import { Label } from "../ui/label";
 import { Input } from "../ui/input";
-
-interface FinalTestProps {
-  product: Product;
-}
+import { CheckCircle2 } from "lucide-react";
 
 const InfoField = ({ label, value }: { label: string; value?: string | number }) => (
   <div className="space-y-1">
@@ -22,16 +18,23 @@ export function FinalTest({ product }: FinalTestProps) {
   if (!test) return null;
   
   return (
-    <GroupBox title="Final Test">
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <InfoField label="Task" value={test.task} />
-        <InfoField label="Task Result" value={test.taskResult} />
-        <InfoField label="Task Result Description" value={test.taskResultDescription} />
-        <InfoField label="Upload Date" value={test.uploadDate} />
-        <InfoField label="System Check" value={test.systemCheck} />
-        <InfoField label="Bypass Reason" value={test.bypassReason} />
-        <InfoField label="Action" value={test.action} />
-      </div>
-    </GroupBox>
+    <div className="space-y-4">
+        <div className="flex items-center gap-2">
+            <CheckCircle2 className="h-5 w-5 text-green-600" />
+            <p className="font-bold">Status: {test.systemCheck}</p>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <InfoField label="Task" value={test.task} />
+            <InfoField label="Task Result" value={test.taskResult} />
+            <InfoField label="Task Result Description" value={test.taskResultDescription} />
+            <InfoField label="Upload Date" value={test.uploadDate} />
+            <InfoField label="Bypass Reason" value={test.bypassReason} />
+            <InfoField label="Action" value={test.action} />
+        </div>
+    </div>
   );
+}
+
+interface FinalTestProps {
+  product: Product;
 }

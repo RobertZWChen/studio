@@ -5,7 +5,6 @@ export interface RmaInfo {
   issueDate2: Date;
   reasonLean: string;
   clientLean: string;
-  otherDetails: string;
   headerStatus: string;
   applyNo: string;
   issuer: string;
@@ -55,6 +54,7 @@ export interface ShippingInfo {
   deliveredDateTime?: string;
   forwarder: string;
   trackingNo: string;
+  mailInOut?: string;
 }
 
 export interface KboItem {
@@ -150,7 +150,6 @@ export const rmaData: RmaData = {
     issueDate2: new Date("2025-08-21"),
     reasonLean: "None",
     clientLean: "Brayan Chavez",
-    otherDetails: "Details",
     headerStatus: "CLOSED",
     applyNo: "7856360",
     issuer: "Raheim R.",
@@ -173,9 +172,9 @@ export const rmaData: RmaData = {
     reasonCode: "PUR",
     createDept: "STARTEK_JM",
     callCase: "N2508024988-0001",
-    createDate: new Date("2025-08-22"),
+    createDate: new Date("2025-08-22T16:34:40Z"),
     lastModifyDept: "STARTEK_JM",
-    lastModifyDate: new Date("2025-08-22"),
+    lastModifyDate: new Date("2025-08-22T16:34:40Z"),
   },
   customerInfo: {
     contact: "Brayan Chavez",
@@ -190,7 +189,7 @@ USBVT81285: Deleted RMA: Email Issue`,
   },
   products: [
     ...Array.from({ length: 20 }, (_, i) => {
-      const statuses: ("CLOSED" | "FINALTEST" | "IN_REPAIR" | "PENDING")[] = ["CLOSED", "FINALTEST"];
+      const statuses: ("CLOSED" | "FINALTEST" | "IN_REPAIR" | "PENDING")[] = ["CLOSED", "FINALTEST", "IN_REPAIR", "PENDING"];
       const sn = i % 2 === 0 ? `N6NXCV018${100000 + i * 11}D` : `N6NXCV018${100000 + i * 11}G`;
       return {
         id: i + 1,
@@ -211,7 +210,14 @@ PRODUCT ISSUE: Device dropped - Screen bent with chips.`,
 2. Tech Diagnosis Steps:
    CID: case bent, replace LCD, LCD cover, LCD bezel.
    CID: KB case has a dent on the left corner, replace keyboard.
-   cosmetic issue, bottom case scratched, no replace.`,
+   cosmetic issue, bottom case scratched, no replace.
+3. Aging Test (Y/NA): Y
+4. Jig board (Y/NA): N 
+5. EC Reset (Y/N/NA): Y
+6. RE-OS (Y/NA): Y
+7. RMA SHIM (Y/N/NA): N
+8. CX complaint resolved (Y/N): Y-Replaced all CID parts.
+9. Partial Repair (Y/N): N`,
         shipInInfo: {
           shippingTypeDesc: 'Mail in/Out',
           forwarder: 'FEDEX_US',
@@ -224,6 +230,7 @@ PRODUCT ISSUE: Device dropped - Screen bent with chips.`,
         },
         shipOutInfo: {
           shippingTypeDesc: 'Mail Out',
+          mailInOut: 'Mail Out',
           forwarder: 'FEDEX_US',
           trackingNo: '884310251916',
           pickupDateTime: '2025-09-13 05:01:00',

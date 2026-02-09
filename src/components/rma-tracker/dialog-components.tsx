@@ -6,7 +6,7 @@ import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { Calendar as CalendarIcon, ChevronDown } from "lucide-react";
+import { Calendar as CalendarIcon } from "lucide-react";
 import { format } from "date-fns";
 import React from "react";
 import { AlertDialog, AlertDialogAction, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog";
@@ -15,31 +15,25 @@ export function InfoLinkButton({ label, value }: { label: string, value?: string
     return (
         <div className="space-y-1">
             <Label>{label}</Label>
-            <AlertDialog>
-                <AlertDialogTrigger asChild>
-                    <Button
-                        variant="outline"
-                        className="w-full justify-between font-normal bg-secondary text-foreground opacity-70 cursor-default hover:bg-secondary"
-                        disabled
-                    >
-                        <span>{value}</span>
-                        <div className="flex items-center gap-1 text-muted-foreground">
-                            <ChevronDown className="h-4 w-4" />
-                        </div>
-                    </Button>
-                </AlertDialogTrigger>
-                <AlertDialogContent>
-                    <AlertDialogHeader>
-                        <AlertDialogTitle>{label} Info</AlertDialogTitle>
-                        <AlertDialogDescription>
-                            This is a read-only view of the data for '{value}'.
-                        </AlertDialogDescription>
-                    </AlertDialogHeader>
-                    <AlertDialogFooter>
-                        <AlertDialogAction>OK</AlertDialogAction>
-                    </AlertDialogFooter>
-                </AlertDialogContent>
-            </AlertDialog>
+            <div className="relative">
+                <Input disabled value={value} className="text-blue-600"/>
+                <AlertDialog>
+                    <AlertDialogTrigger asChild>
+                        <div className="absolute inset-0 cursor-pointer" title={`View info for ${label}`}></div>
+                    </AlertDialogTrigger>
+                    <AlertDialogContent>
+                        <AlertDialogHeader>
+                            <AlertDialogTitle>{label} Info</AlertDialogTitle>
+                            <AlertDialogDescription>
+                                This is a read-only view of the data for '{value}'.
+                            </AlertDialogDescription>
+                        </AlertDialogHeader>
+                        <AlertDialogFooter>
+                            <AlertDialogAction>OK</AlertDialogAction>
+                        </AlertDialogFooter>
+                    </AlertDialogContent>
+                </AlertDialog>
+            </div>
         </div>
     )
 }
