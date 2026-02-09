@@ -260,9 +260,19 @@ PRODUCT ISSUE: Device dropped - Screen bent with chips.`,
           country: 'US',
           zip: '87507',
         },
-        claimCodeList: [
-          { id: '1', seqNo: '001', aiFlag: 'N', claimType: 'Hardware', claimGroup: 'CG01', claimCode: '[NBFG01] Cosmetic parts or Keycap has (Scratch, Crack, Dent, Bump, Dirty, Paint peeling off / Loose / missing screws)', frequency: 'Always', connectivity: 'N/A', scenario: 'During unboxing', confirmation: 'Confirmed', preOrderProblem: '[NOM016] Cosmetic damage on the mechanical parts' },
-        ],
+        claimCodeList: Array.from({ length: 11 }, (__, j) => ({
+          id: `${i + 1}-${j + 1}`,
+          seqNo: `00${j + 1}`.slice(-3),
+          aiFlag: j % 2 === 0 ? 'N' : 'Y',
+          claimType: 'Hardware',
+          claimGroup: `CG0${(j % 3) + 1}`,
+          claimCode: `[CODE-${j + 1}] Generic cosmetic or functional issue description that is long enough to wrap or require scrolling.`,
+          frequency: 'Sometimes',
+          connectivity: 'N/A',
+          scenario: 'During General Use',
+          confirmation: j > 5 ? 'Confirmed' : 'Pending',
+          preOrderProblem: `[NOM0${(j % 5) + 15}] Pre-order problem description goes here which can also be quite long.`
+        })),
         quotation: {
           quotationInvoice: 'REP-USBVT81287',
           quotationInvoiceDate: '2026-02-01 22:23:30',

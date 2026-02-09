@@ -13,18 +13,18 @@ export function ClaimCodeList({ product }: ClaimCodeListProps) {
     <GroupBox title="Claim Code List" contentClassName="p-0">
       <div className="h-72 overflow-auto border-t">
         <Table className="min-w-[1200px] whitespace-nowrap">
-          <TableHeader className="sticky top-0 z-10 bg-primary">
-            <TableRow className="hover:bg-primary">
-              <TableHead className="text-primary-foreground">Seq No</TableHead>
-              <TableHead className="text-primary-foreground">AI Flag</TableHead>
-              <TableHead className="text-primary-foreground">Claim Type</TableHead>
-              <TableHead className="text-primary-foreground">Claim Group</TableHead>
-              <TableHead className="text-primary-foreground">Claim Code</TableHead>
-              <TableHead className="text-primary-foreground">Frequency</TableHead>
-              <TableHead className="text-primary-foreground">Connectivity</TableHead>
-              <TableHead className="text-primary-foreground">Scenario</TableHead>
-              <TableHead className="text-primary-foreground">Confirmation (recognize claim)</TableHead>
-              <TableHead className="text-primary-foreground">PreOrder Problem</TableHead>
+          <TableHeader className="sticky top-0 z-10 bg-muted">
+            <TableRow className="hover:bg-muted">
+              <TableHead>Seq No</TableHead>
+              <TableHead>AI Flag</TableHead>
+              <TableHead>Claim Type</TableHead>
+              <TableHead>Claim Group</TableHead>
+              <TableHead>Claim Code</TableHead>
+              <TableHead>Frequency</TableHead>
+              <TableHead>Connectivity</TableHead>
+              <TableHead>Scenario</TableHead>
+              <TableHead>Confirmation (recognize claim)</TableHead>
+              <TableHead>PreOrder Problem</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
