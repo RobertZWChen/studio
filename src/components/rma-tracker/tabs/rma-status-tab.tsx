@@ -15,7 +15,6 @@ import { ClaimCodeList } from "../claim-code-list";
 import { RepairQuotation } from "../repair-quotation";
 import { RepairDetailTable } from "../repair-detail-table";
 import { FinalTest } from "../final-test";
-import { CaseClosed } from "../case-closed";
 import { EtaBlock } from "../eta-block";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 
@@ -87,7 +86,6 @@ export function RmaStatusTab({ data, onOpenModal, textModalContent }: RmaStatusT
                     <RepairDetailTable product={selectedProduct} />
                     <FinalTest product={selectedProduct} />
                     <ShipOutInfo shippingInfo={selectedProduct.shipOutInfo} />
-                    <CaseClosed />
                 </div>
             </main>
         </div>
