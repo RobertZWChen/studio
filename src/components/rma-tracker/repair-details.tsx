@@ -7,6 +7,9 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { CalendarDays, FileText } from "lucide-react";
 import { ExpandableSection } from "@/components/rma-tracker/expandable-section";
+import { ShipInInfo } from "./ship-in-info";
+import { ShipOutInfo } from "./ship-out-info";
+import { RepairReportLink } from "./repair-report-link";
 
 interface RepairDetailsProps {
   product: Product;
@@ -88,6 +91,10 @@ export function RepairDetails({ product, onOpenModal }: RepairDetailsProps) {
                 />
             </div>
         </div>
+
+        <ShipInInfo shippingInfo={product.shipInInfo} />
+        <ShipOutInfo shippingInfo={product.shipOutInfo} />
+        <RepairReportLink />
     </div>
   );
 }

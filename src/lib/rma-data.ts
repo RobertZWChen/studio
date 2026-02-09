@@ -45,6 +45,20 @@ export interface CustomerInfo {
   customerMemo: string;
 }
 
+export interface ShippingInfo {
+  shippingTypeDesc: string;
+  mailInOut: string;
+  address: string;
+  city: string;
+  state: string;
+  country: string;
+  zip: string;
+  pickupDateTime: string;
+  deliveredDateTime: string;
+  forwarder: string;
+  trackingNo: string;
+}
+
 export interface Product {
   id: number;
   sn: string;
@@ -60,6 +74,8 @@ export interface Product {
   memo: string;
   problemDescription: string;
   repairSolution: string;
+  shipInInfo: ShippingInfo;
+  shipOutInfo: ShippingInfo;
 }
 
 export interface RmaData {
@@ -152,6 +168,32 @@ cosmetic issue, bottom case scratched, no replace.
 8. CX complaint resolved (Y/N): Y-Replaced all CID parts.
 9. Partial Repair (Y/N): N
 This text describes what was done to fix the item for ${sn}.`,
+        shipInInfo: {
+          shippingTypeDesc: 'Standard Ground',
+          mailInOut: 'Mail In',
+          address: '123 Customer St, Suite 100',
+          city: 'Anytown',
+          state: 'CA',
+          country: 'USA',
+          zip: '98765',
+          pickupDateTime: '2024-07-10 10:00:00',
+          deliveredDateTime: '2024-07-15 14:30:00',
+          forwarder: 'UPS',
+          trackingNo: `1Z${(9999999999999999 + i).toString().slice(-16)}`
+        },
+        shipOutInfo: {
+          shippingTypeDesc: 'FedEx Priority',
+          mailInOut: 'Mail Out',
+          address: '123 Customer St, Suite 100',
+          city: 'Anytown',
+          state: 'CA',
+          country: 'USA',
+          zip: '98765',
+          pickupDateTime: '2024-07-25 17:00:00',
+          deliveredDateTime: 'N/A',
+          forwarder: 'FedEx',
+          trackingNo: `98765432101${i}`
+        }
       };
     }),
   ],
