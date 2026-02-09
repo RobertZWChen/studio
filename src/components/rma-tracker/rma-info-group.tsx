@@ -33,19 +33,9 @@ export function RmaInfoGroup({ rmaInfo, onOpenModal }: RmaInfoGroupProps) {
           <div className="space-y-1"><Label>Pre-Sale Flag.</Label><Input disabled value={rmaInfo.preSaleFlag} /></div>
           <div className="space-y-1">
             <Label>Issue Date2</Label>
-            <Popover>
-              <PopoverTrigger asChild>
-                <Button variant="outline" className={cn("w-full justify-start text-left font-normal bg-card", !date && "text-muted-foreground")}>
-                  <CalendarIcon className="mr-2 h-4 w-4" />
-                  {date ? format(date, "PPP") : <span>Pick a date</span>}
-                </Button>
-              </PopoverTrigger>
-              <PopoverContent className="w-auto p-0">
-                <Calendar mode="single" selected={date} onSelect={setDate} initialFocus />
-              </PopoverContent>
-            </Popover>
+             <Input disabled value={format(rmaInfo.issueDate2, "yyyy-MM-dd")} />
           </div>
-          <div className="space-y-1"><Label>Reason (Lean)</Label><Input defaultValue={rmaInfo.reasonLean} /></div>
+          <div className="space-y-1"><Label>Reason (Lean)</Label><Input disabled value={rmaInfo.reasonLean} /></div>
           <div className="space-y-1"><Label>Client (Lean)</Label><Input disabled value={rmaInfo.clientLean} /></div>
           <div className="space-y-1">
             <Label>Other Details</Label>

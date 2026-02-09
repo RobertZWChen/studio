@@ -6,7 +6,8 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { RequiredLabel } from "@/components/rma-tracker/required-label";
-import { ExpandableButton } from "@/components/rma-tracker/expandable-button";
+import { Button } from "@/components/ui/button";
+import { Textarea } from "@/components/ui/textarea";
 
 interface CustomerInfoGroupProps {
   customerInfo: CustomerInfo;
@@ -20,10 +21,13 @@ export function CustomerInfoGroup({ customerInfo, onOpenModal }: CustomerInfoGro
         <div className="grid grid-cols-2 gap-4">
           <div className="space-y-1">
             <Label>Contact</Label>
-            <ExpandableButton
-              value={customerInfo.contact}
-              onClick={() => onOpenModal("Contact Details", `Contact ID: ${customerInfo.contact}\nName: ${customerInfo.contactName}`)}
-            />
+             <Button
+                variant="outline"
+                onClick={() => onOpenModal("Contact Details", `Contact ID: ${customerInfo.contact}\nName: ${customerInfo.contactName}`)}
+                className="w-full justify-start text-left font-normal border-2 border-accent text-foreground hover:bg-accent/10"
+                >
+                {customerInfo.contact}
+            </Button>
           </div>
           <div className="space-y-1">
             <Label>Contact Name</Label>
@@ -51,7 +55,7 @@ export function CustomerInfoGroup({ customerInfo, onOpenModal }: CustomerInfoGro
           </div>
         </div>
         <div className="space-y-2">
-            <RequiredLabel>Privacy policy clause</RequiredLabel>
+            <Label>Privacy policy clause</Label>
             <RadioGroup defaultValue={customerInfo.privacyPolicyClause} className="flex items-center gap-6">
                 <div className="flex items-center space-x-2">
                     <RadioGroupItem value="Y" id="privacy-y" />
@@ -65,11 +69,7 @@ export function CustomerInfoGroup({ customerInfo, onOpenModal }: CustomerInfoGro
         </div>
         <div className="space-y-1">
             <Label>Customer Memo</Label>
-            <ExpandableButton
-              value={customerInfo.customerMemo}
-              onClick={() => onOpenModal("Customer Memo", customerInfo.customerMemo)}
-              className="h-20"
-            />
+            <Textarea value={customerInfo.customerMemo} disabled readOnly className="h-20" />
         </div>
       </div>
     </GroupBox>

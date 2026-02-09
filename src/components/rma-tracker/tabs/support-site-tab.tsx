@@ -5,9 +5,9 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { ScrollArea } from "@/components/ui/scroll-area";
 
 const tableData = [
-    { item: 1, rmaNo: "RMA-202407-001", serialNumber: "SN20240001", product: "MB-X1000", receiveDate: "2024-07-15", completeDate: "2024-07-22", repairStatus: "CLOSED", forwarder: "FedEx", trackingNo: "987654321010" },
-    { item: 2, rmaNo: "RMA-202407-001", serialNumber: "SN20240002", product: "MB-X1001", receiveDate: "2024-07-15", completeDate: "", repairStatus: "IN_REPAIR", forwarder: "", trackingNo: "" },
-    { item: 3, rmaNo: "RMA-202407-002", serialNumber: "SN20240003", product: "MB-X1002", receiveDate: "2024-07-16", completeDate: "", repairStatus: "PENDING", forwarder: "", trackingNo: "" },
+    { item: 1, rmaNo: "RMA-202407-001", serialNumber: "SN20240001", product: "MB-X1000", receiveDate: "2024-07-15", completeDate: "2024-07-22", repairStatus: "CLOSED", forwarderIn: "UPS", trackingNoIn: "1Z...", forwarderOut: "FedEx", trackingNoOut: "987..." },
+    { item: 2, rmaNo: "RMA-202407-001", serialNumber: "SN20240002", product: "MB-X1001", receiveDate: "2024-07-15", completeDate: "", repairStatus: "IN_REPAIR", forwarderIn: "UPS", trackingNoIn: "1Z...", forwarderOut: "", trackingNoOut: "" },
+    { item: 3, rmaNo: "RMA-202407-002", serialNumber: "SN20240003", product: "MB-X1002", receiveDate: "2024-07-16", completeDate: "", repairStatus: "PENDING", forwarderIn: "DHL", trackingNoIn: "2Z...", forwarderOut: "", trackingNoOut: "" },
 ];
 
 export function SupportSiteTab() {
@@ -24,8 +24,8 @@ export function SupportSiteTab() {
                         <TableHead>Receive Date</TableHead>
                         <TableHead>Complete Date</TableHead>
                         <TableHead>Repair Status</TableHead>
-                        <TableHead>Forwarder</TableHead>
-                        <TableHead>Tracking No.</TableHead>
+                        <TableHead>Forwarder (IN / OUT)</TableHead>
+                        <TableHead>Tracking No. (IN / OUT)</TableHead>
                     </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -38,8 +38,8 @@ export function SupportSiteTab() {
                             <TableCell>{row.receiveDate}</TableCell>
                             <TableCell>{row.completeDate}</TableCell>
                             <TableCell>{row.repairStatus}</TableCell>
-                            <TableCell>{row.forwarder}</TableCell>
-                            <TableCell>{row.trackingNo}</TableCell>
+                            <TableCell>{row.forwarderIn} / {row.forwarderOut}</TableCell>
+                            <TableCell>{row.trackingNoIn} / {row.trackingNoOut}</TableCell>
                         </TableRow>
                     ))}
                 </TableBody>

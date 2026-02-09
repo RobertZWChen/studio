@@ -3,6 +3,7 @@
 import type { Product } from "@/lib/rma-data";
 import { GroupBox } from "@/components/rma-tracker/group-box";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { Button } from "../ui/button";
 
 interface RepairQuotationProps {
   product: Product;
@@ -11,6 +12,9 @@ interface RepairQuotationProps {
 export function RepairQuotation({ product }: RepairQuotationProps) {
   return (
     <GroupBox title="Repair Quotation">
+      <div className="flex justify-end mb-4">
+        <Button>Open</Button>
+      </div>
       <Table>
         <TableHeader>
           <TableRow>

@@ -11,7 +11,7 @@ export function RepairDocTab() {
         <div className="p-6 text-center">
             <Button asChild variant="link" className="text-primary text-lg font-bold">
                 <Link href="/repair-report-placeholder" target="_blank" rel="noopener noreferrer">
-                View Report
+                Report
                 <ExternalLink className="ml-2 h-5 w-5" />
                 </Link>
             </Button>

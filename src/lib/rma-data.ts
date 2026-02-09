@@ -77,31 +77,31 @@ export interface KboItem {
 
 export interface RepairDetailItem {
   id: string;
-  item: string;
-  status: string;
-  repairCode: string;
-  repairDesc: string;
-  componentPn: string;
-  componentDesc: string;
-  qty: number;
+  seqNo: string;
+  claimGroup: string;
+  claimCode: string;
+  problemGroup: string;
+  problemCode: string;
 }
 
-export interface ClaimCode {
-  code: string;
-  description: string;
+export interface ClaimCodeItem {
+  id: string;
+  claimCode: string;
+  confirmation: string;
+  preOrderProblem: string;
 }
 
-export interface RepairQuotation {
+export interface RepairQuotationItem {
   item: string;
   amount: number;
   currency: string;
 }
 
-export interface FinalTest {
-  testName: string;
+export interface FinalTestItem {
+  task: string;
   result: 'PASS' | 'FAIL' | 'N/A';
-  tester: string;
-  date: string;
+  uploadDate: string;
+  systemCheck: string;
 }
 
 export interface CaseClosed {
@@ -130,9 +130,9 @@ export interface Product {
   shipOutInfo: ShippingInfo;
   kboData: KboItem[];
   repairDetailData: RepairDetailItem[];
-  claimCodeList: ClaimCode[];
-  repairQuotation: RepairQuotation[];
-  finalTest: FinalTest[];
+  claimCodeList: ClaimCodeItem[];
+  repairQuotation: RepairQuotationItem[];
+  finalTest: FinalTestItem[];
   caseClosed: CaseClosed;
 }
 
@@ -144,20 +144,19 @@ export interface RmaData {
 
 export const rmaData: RmaData = {
   rmaInfo: {
-    rmaNo: "RMA-202407-001",
-    rmaCenter: "TAIPEI-HQ",
+    rmaNo: "USBVT81287",
+    rmaCenter: "ChemUSA",
     preSaleFlag: "N",
-    issueDate2: new Date("2024-07-15"),
-    reasonLean: "Functional Issue",
-    clientLean: "ACME Corp",
-    otherDetails: "This is a long text detailing other aspects of the RMA. It can contain multiple lines and special characters. The user needs to be able to see this full text in a modal window.",
+    issueDate2: new Date("2025-08-21"),
+    reasonLean: "None",
+    clientLean: "Brayan Chavez",
+    otherDetails: "Click to see details",
     headerStatus: "OPEN",
     applyNo: "APP-12345",
     issuer: "John Doe",
     repairTypeLean: "Standard Repair",
     custType: "Enterprise",
     customerDOA: "N",
-    // New fields data
     customerPN: "CPN-456",
     closedDate: new Date("2025-09-11"),
     destPort: "LAX",
@@ -172,25 +171,22 @@ export const rmaData: RmaData = {
     fedexMessage: "Success",
     signatureOption: "INDIRECT",
     reasonCode: "PUR",
-    createDept: "Sales Dept",
-    callCase: "Case-9876",
+    createDept: "STARTEK_JM",
+    callCase: "N2508024898-0001",
     lastModifyDate: new Date("2025-08-21T16:34:40Z"),
     createDate: new Date("2025-08-21T16:34:40Z"),
-    lastModifyDept: "Engineering",
+    lastModifyDept: "STARTEK_JM",
   },
   customerInfo: {
-    contact: "C-00123",
-    contactName: "Jane Smith",
-    phoneLean: "02-1234-5678",
-    mobileLean: "0912-345-678",
-    email: "jane.smith@example.com",
-    faxLean: "02-1234-5679",
+    contact: "Brayan Chavez",
+    contactName: "Brayan Chavez",
+    phoneLean: "5052040948",
+    mobileLean: "",
+    email: "brayanchavez69351416@icloud.com",
+    faxLean: "",
     privacyPolicyClause: "Y",
     customerMemo: `2026-05-21
-
-USBVT81285:Deleted RMA: Email Issue
-Would like to Utilize ADP?
-Not Eligible`,
+USBVT81285: Deleted RMA: Email Issue`,
   },
   products: [
     ...Array.from({ length: 200 }, (_, i) => {
@@ -206,13 +202,12 @@ Not Eligible`,
         model: `MB-X${1000 + i}`,
         partNo: `PN-00${100 + i}`,
         warranty: i % 5 === 0 ? "Expired" : "Active",
-        eta: new Date(new Date().setDate(new Date().getDate() + (i % 10))),
-        modifyUser: "Tech-01",
-        modifyDate: "2024-07-20",
-        memo: i % 10 === 0 ? "Replaced capacitor C25." : "",
+        eta: new Date("2026-01-01"),
+        modifyUser: "Robert Chen",
+        modifyDate: "2025-09-11",
+        memo: i % 10 === 0 ? "Customer Follow-up Required" : "",
         problemDescription: `WARRANTY STATUS:IW
-PRODUCT ISSUE: Device dropped-Screen bent with chips.
-This can be a very long text describing the issue in detail, reported by the customer for ${sn}.`,
+PRODUCT ISSUE: Device dropped-Screen bent with chips.`,
         repairSolution: `1. Tech name: Tech 2
 2. Tech Diagnosis Steps: 
 CID: case bent, replace LCD, LCD cover, LCD bezel.
@@ -224,8 +219,7 @@ cosmetic issue, bottom case scratched, no replace.
 6. RE-OS (Y/NA): Y
 7. RMA SHIM (Y/N/NA): N
 8. CX complaint resolved (Y/N): Y-Replaced all CID parts.
-9. Partial Repair (Y/N): N
-This text describes what was done to fix the item for ${sn}.`,
+9. Partial Repair (Y/N): N`,
         shipInInfo: {
           shippingTypeDesc: 'Standard Ground',
           mailInOut: 'Mail In',
@@ -247,37 +241,34 @@ This text describes what was done to fix the item for ${sn}.`,
           state: 'CA',
           country: 'USA',
           zip: '98765',
-          pickupDateTime: '2024-07-25 17:00:00',
+          pickupDateTime: '2025-09-13 17:00:00',
           deliveredDateTime: 'N/A',
           forwarder: 'FedEx',
-          trackingNo: `98765432101${i}`
+          trackingNo: '884310251916'
         },
         claimCodeList: [
-          { code: 'C-01', description: 'Cracked Screen' },
-          { code: 'D-05', description: 'Water Damage' },
+          { id: '1', claimCode: '[NBFG01] Cosmetic parts or Keycap has (Scratch, Crack, Dent, Bump, Dirty, Paint peeling off / Loose / missing screws)', confirmation: 'Confirmed', preOrderProblem: '[NOM016] Cosmetic damage on the mechanical parts' },
+          { id: '2', claimCode: '[ABFG02] Cannot Power On', confirmation: 'Pending', preOrderProblem: '[POW001] No Power' },
         ],
         repairQuotation: [
           { item: 'Screen Replacement', amount: 250, currency: 'USD' },
           { item: 'Labor', amount: 80, currency: 'USD' },
         ],
         kboData: [
-          { id: '1', group: 'A', seqNo: '001', status: 'OPEN', reqType: 'REPAIR', charge: 'Y', kboCharge: 'Y', orderType: 'STANDARD', newPn: 'PN-NEW-01', newPnDesc: 'New Part Alpha', newSn: 'SN-NEW-001', orgPn: 'PN-OLD-01', orgPnDesc: 'Old Part Alpha' },
-          { id: '2', group: 'A', seqNo: '002', status: 'CLOSED', reqType: 'REPLACE', charge: 'N', kboCharge: 'N', orderType: 'WARRANTY', newPn: 'PN-NEW-02', newPnDesc: 'New Part Beta', newSn: 'SN-NEW-002', orgPn: 'PN-OLD-02', orgPnDesc: 'Old Part Beta' },
+          { id: '1', group: '1', seqNo: '1', status: 'CLOSED', reqType: 'WEB_REPLACE', charge: 'Y', kboCharge: 'CID', orderType: 'Manually', newPn: '18010-16023300', newPnDesc: 'LCD 16.0 WXGA', newSn: 'SN-NEW-001', orgPn: '18010-16040200', orgPnDesc: 'Old LCD screen' },
         ],
         repairDetailData: [
-          { id: '1', item: '001', status: 'REPAIRED', repairCode: 'R01', repairDesc: 'Replaced mainboard', componentPn: 'MB-123', componentDesc: 'Mainboard v1.2', qty: 1 },
-          { id: '2', item: '002', status: 'TESTED', repairCode: 'T05', repairDesc: 'Ran diagnostics', componentPn: 'N/A', componentDesc: 'N/A', qty: 0 },
+          { id: '1', seqNo: '001', claimGroup: "CG01", claimCode: 'CC01-Damaged', problemGroup: 'PG01', problemCode: 'PC01-Screen' },
+          { id: '2', seqNo: '002', claimGroup: "CG02", claimCode: 'CC02-Power', problemGroup: 'PG02', problemCode: 'PC02-Board' },
         ],
         finalTest: [
-          { testName: 'Power On', result: 'PASS', tester: 'Tech-02', date: '2024-07-21' },
-          { testName: 'Display Check', result: 'PASS', tester: 'Tech-02', date: '2024-07-21' },
-          { testName: 'Network Test', result: 'PASS', tester: 'Tech-02', date: '2024-07-21' },
+          { task: 'WTP', result: 'PASS', uploadDate: '2025-09-12 07:07:29', systemCheck: 'Finished' },
         ],
         caseClosed: {
           reason: 'Repair Completed',
           notes: 'Customer notified. Awaiting shipment.',
           closedBy: 'Agent-Smith',
-          date: '2024-07-22'
+          date: '2025-09-12'
         }
       };
     }),

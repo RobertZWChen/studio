@@ -14,19 +14,19 @@ export function FinalTest({ product }: FinalTestProps) {
       <Table>
         <TableHeader>
           <TableRow>
-            <TableHead>Test Name</TableHead>
+            <TableHead>Task</TableHead>
             <TableHead>Result</TableHead>
-            <TableHead>Tester</TableHead>
-            <TableHead>Date</TableHead>
+            <TableHead>Upload Date</TableHead>
+            <TableHead>System Check</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
           {product.finalTest.map((test, index) => (
             <TableRow key={index}>
-              <TableCell>{test.testName}</TableCell>
+              <TableCell>{test.task}</TableCell>
               <TableCell>{test.result}</TableCell>
-              <TableCell>{test.tester}</TableCell>
-              <TableCell>{test.date}</TableCell>
+              <TableCell>{test.uploadDate}</TableCell>
+              <TableCell>{test.systemCheck}</TableCell>
             </TableRow>
           ))}
         </TableBody>

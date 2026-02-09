@@ -29,6 +29,7 @@ function InfoLinkButton({ label, value }: { label: string, value?: string }) {
                     <Button
                         variant="outline"
                         className="w-full justify-between font-normal bg-secondary text-foreground opacity-70 cursor-default hover:bg-secondary"
+                        disabled
                     >
                         <span>{value}</span>
                         <div className="flex items-center gap-1 text-muted-foreground">
@@ -125,7 +126,7 @@ export function OtherDetailsModal({ rmaInfo }: OtherDetailsModalProps) {
                     </SelectContent>
                 </Select>
             </div>
-            <div className="space-y-1">
+             <div className="space-y-1">
                 <Label>Signature Option</Label>
                 <Select defaultValue={rmaInfo.signatureOption}>
                     <SelectTrigger><SelectValue/></SelectTrigger>
@@ -136,7 +137,7 @@ export function OtherDetailsModal({ rmaInfo }: OtherDetailsModalProps) {
                 </Select>
             </div>
             <div className="space-y-1"><Label>FedEx No</Label><Input value={rmaInfo.fedexNo} disabled /></div>
-            <div className="space-y-1">
+             <div className="space-y-1">
                 <Label>Reason Code</Label>
                 <Select defaultValue={rmaInfo.reasonCode}>
                     <SelectTrigger><SelectValue/></SelectTrigger>

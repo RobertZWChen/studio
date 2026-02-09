@@ -59,13 +59,9 @@ export function RepairDetails({ product, onOpenModal }: RepairDetailsProps) {
         </div>
 
         {/* Repair Info Section */}
-        <div className="flex items-center gap-3">
-             <div className="w-1.5 h-6 bg-accent rounded-full"></div>
-             <h2 className="text-2xl font-bold">Repair Info</h2>
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 flex-grow">
-            <div className="flex flex-col gap-4">
-                <GroupBox title="Product Info" className="h-full">
+        <GroupBox title="Repair Info" className="h-full">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                 <div className="flex flex-col gap-4">
                     <div className="space-y-3">
                         <div className="space-y-1"><Label>Product Type</Label><Input disabled value={product.productType} /></div>
                         <div className="space-y-1"><Label>Product SN</Label><Input disabled value={product.productSN} /></div>
@@ -73,21 +69,21 @@ export function RepairDetails({ product, onOpenModal }: RepairDetailsProps) {
                         <div className="space-y-1"><Label>Part No</Label><Input disabled value={product.partNo} /></div>
                         <div className="space-y-1"><Label>Warranty</Label><Input disabled value={product.warranty} /></div>
                     </div>
-                </GroupBox>
+                </div>
+                <div className="flex flex-col gap-4">
+                    <ExpandableSection 
+                        title="Problem Description"
+                        content={product.problemDescription}
+                        onExpand={() => onOpenModal("Problem Description", product.problemDescription)}
+                    />
+                    <ExpandableSection 
+                        title="Repair Solution"
+                        content={product.repairSolution}
+                        onExpand={() => onOpenModal("Repair Solution", product.repairSolution)}
+                    />
+                </div>
             </div>
-            <div className="flex flex-col gap-4">
-                <ExpandableSection 
-                    title="Problem Description"
-                    content={product.problemDescription}
-                    onExpand={() => onOpenModal("Problem Description", product.problemDescription)}
-                />
-                <ExpandableSection 
-                    title="Repair Solution"
-                    content={product.repairSolution}
-                    onExpand={() => onOpenModal("Repair Solution", product.repairSolution)}
-                />
-            </div>
-        </div>
+        </GroupBox>
     </div>
   );
 }

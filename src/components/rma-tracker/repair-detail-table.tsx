@@ -16,25 +16,21 @@ export function RepairDetailTable({ product }: RepairDetailTableProps) {
         <Table className="whitespace-nowrap">
           <TableHeader className="sticky top-0 bg-card z-10">
             <TableRow>
-              <TableHead>Item</TableHead>
-              <TableHead>Status</TableHead>
-              <TableHead>Repair Code</TableHead>
-              <TableHead>Repair Desc</TableHead>
-              <TableHead>Component PN</TableHead>
-              <TableHead>Component Desc</TableHead>
-              <TableHead>Qty</TableHead>
+              <TableHead>Seq No</TableHead>
+              <TableHead>Claim Group</TableHead>
+              <TableHead>Claim Code</TableHead>
+              <TableHead>Problem Group</TableHead>
+              <TableHead>Problem Code</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
             {product.repairDetailData.map((detail) => (
               <TableRow key={detail.id}>
-                <TableCell>{detail.item}</TableCell>
-                <TableCell>{detail.status}</TableCell>
-                <TableCell>{detail.repairCode}</TableCell>
-                <TableCell>{detail.repairDesc}</TableCell>
-                <TableCell>{detail.componentPn}</TableCell>
-                <TableCell>{detail.componentDesc}</TableCell>
-                <TableCell>{detail.qty}</TableCell>
+                <TableCell>{detail.seqNo}</TableCell>
+                <TableCell>{detail.claimGroup}</TableCell>
+                <TableCell>{detail.claimCode}</TableCell>
+                <TableCell>{detail.problemGroup}</TableCell>
+                <TableCell>{detail.problemCode}</TableCell>
               </TableRow>
             ))}
           </TableBody>
