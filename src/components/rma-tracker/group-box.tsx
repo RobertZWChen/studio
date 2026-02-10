@@ -37,10 +37,10 @@ export function GroupBox({ title, children, className, contentClassName, collaps
     <Collapsible open={isOpen} onOpenChange={setIsOpen} className={cn("border-heavy rounded-lg bg-card shadow", className)}>
         <CollapsibleTrigger asChild>
             <div role="button" className={cn("relative flex items-center justify-center w-full bg-muted py-1 font-bold rounded-t-md text-muted-foreground border-b-2 border-black cursor-pointer")}>
-                <div className="absolute left-2 flex items-center">
+                {title}
+                <div className="absolute right-2 flex items-center">
                     {isOpen ? <ChevronUp className="h-5 w-5" /> : <ChevronDown className="h-5 w-5" />}
                 </div>
-                {title}
             </div>
         </CollapsibleTrigger>
       <CollapsibleContent>
