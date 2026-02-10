@@ -32,7 +32,7 @@ export function RepairInfoSection({ product, onOpenModal }: RepairInfoSectionPro
   }
 
   return (
-    <GroupBox title="Repair Info" className="h-full">
+    <GroupBox title="Repair Info" className="h-full" collapsible={true}>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="space-y-3">
                 <div className="space-y-1"><Label>Product Type</Label><Input disabled value={product.productType} /></div>

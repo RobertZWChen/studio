@@ -13,7 +13,7 @@ interface RepairDetailTableProps {
 
 export function RepairDetailTable({ product }: RepairDetailTableProps) {
   return (
-    <GroupBox title="Repair Detail List" contentClassName="p-0">
+    <GroupBox title="Repair Detail List" contentClassName="p-0" collapsible={true}>
       <ScrollArea className="w-full border-t">
         <div className="max-h-72 overflow-auto">
           <table className={cn("w-full caption-bottom text-sm min-w-[4000px] whitespace-nowrap")}>

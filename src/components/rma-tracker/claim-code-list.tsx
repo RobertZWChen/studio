@@ -12,7 +12,7 @@ interface ClaimCodeListProps {
 
 export function ClaimCodeList({ product }: ClaimCodeListProps) {
   return (
-    <GroupBox title="Claim Code List" contentClassName="p-0">
+    <GroupBox title="Claim Code List" contentClassName="p-0" collapsible={true}>
       <ScrollArea className="h-72 w-full border-t">
           <table className={cn("w-full caption-bottom text-sm min-w-[1200px] whitespace-nowrap")}>
             <TableHeader className="sticky top-0 z-10 bg-muted">

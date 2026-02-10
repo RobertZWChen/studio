@@ -47,6 +47,7 @@ export function RepairQuotation({ product, onOpenModal }: RepairQuotationProps) 
     <GroupBox 
       title={titleContent} 
       contentClassName="p-0"
+      collapsible={true}
     >
       <ScrollArea className="w-full">
         <Table className="min-w-[800px] whitespace-nowrap">

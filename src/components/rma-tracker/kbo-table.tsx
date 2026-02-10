@@ -20,7 +20,7 @@ interface KboTableProps {
 
 export function KboTable({ product }: KboTableProps) {
   return (
-    <GroupBox title="KBO" contentClassName="p-0">
+    <GroupBox title="KBO" contentClassName="p-0" collapsible={true}>
       <ScrollArea className="h-72 w-full border-t">
           <table className={cn("w-full caption-bottom text-sm min-w-[3000px] whitespace-nowrap")}>
             <TableHeader className="sticky top-0 z-10 bg-muted">

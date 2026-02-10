@@ -19,7 +19,7 @@ export function FinalTest({ product }: FinalTestProps) {
   if (!test) return null;
   
   return (
-    <GroupBox title="Final Test" contentClassName="p-0">
+    <GroupBox title="Final Test" contentClassName="p-0" collapsible={true}>
         <ScrollArea className="w-full border-t">
           <div className="overflow-x-auto">
             <table className={cn("w-full caption-bottom text-sm min-w-[1200px] whitespace-nowrap")}>

@@ -55,7 +55,7 @@ export function TransactionTab() {
   return (
     <ScrollArea className="h-full">
       <div className="p-4 space-y-4">
-        <GroupBox title="Header Status" contentClassName="p-0">
+        <GroupBox title="Header Status" contentClassName="p-0" collapsible={true}>
               <ScrollArea className="h-60 border-t">
                   <Table>
                   <TableHeader>
@@ -82,7 +82,7 @@ export function TransactionTab() {
               </ScrollArea>
           </GroupBox>
 
-        <GroupBox title="Item Status" contentClassName="p-0">
+        <GroupBox title="Item Status" contentClassName="p-0" collapsible={true}>
             <ScrollArea className="h-60 border-t">
                 <Table>
                 <TableHeader>
@@ -111,7 +111,7 @@ export function TransactionTab() {
             </ScrollArea>
         </GroupBox>
         
-        <GroupBox title="Quotation Trans" contentClassName="p-0">
+        <GroupBox title="Quotation Trans" contentClassName="p-0" collapsible={true}>
             <ScrollArea className="h-60 border-t">
                 <Table>
                     <TableHeader>
@@ -136,7 +136,7 @@ export function TransactionTab() {
             </ScrollArea>
         </GroupBox>
 
-        <GroupBox title="Message Trans" contentClassName="p-0">
+        <GroupBox title="Message Trans" contentClassName="p-0" collapsible={true}>
             <ScrollArea className="h-60 border-t">
                 <Table>
                     <TableHeader>
@@ -169,7 +169,7 @@ export function TransactionTab() {
             </ScrollArea>
         </GroupBox>
         
-        <GroupBox title="Memo Trans" contentClassName="p-0">
+        <GroupBox title="Memo Trans" contentClassName="p-0" collapsible={true}>
             <ScrollArea className="h-60 border-t">
                 <Table>
                     <TableHeader>

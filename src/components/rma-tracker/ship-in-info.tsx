@@ -18,7 +18,7 @@ const InfoField = ({ label, value }: { label: string; value?: string }) => (
 
 export function ShipInInfo({ shippingInfo }: ShipInInfoProps) {
   return (
-    <GroupBox title="Ship In Info">
+    <GroupBox title="Ship In Info" collapsible={true}>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <InfoField label="Shipping Type Desc" value={shippingInfo.shippingTypeDesc} />
         <InfoField label="Incoming Forwarder" value={shippingInfo.forwarder} />
