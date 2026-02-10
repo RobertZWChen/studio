@@ -16,16 +16,16 @@ const headerStatusData = [
 ];
 
 const itemStatusData = [
-    { id: 1, rmaNo: 'USBVT81287', productSn: 'SCNRKD00036950A', status: 'KEYIN', repairResult: '90NROIG5-M000SO', entryDate: '2025-08-28', entryUser: 'JimmyYan' },
-    { id: 2, rmaNo: 'USBVT81287', productSn: 'SCNRKD00036950A', status: 'PRETEST', repairResult: '', entryDate: '2025-08-28', entryUser: 'JimmyYan' },
-    { id: 3, rmaNo: 'USBVT81287', productSn: 'SCNRKD00036950A', status: 'REPAIR', repairResult: 'Pretest To Repair', entryDate: '2025-09-02', entryUser: 'Laney Chiu' },
-    { id: 4, rmaNo: 'USBVT81287', productSn: 'SCNRKD00036950A', status: 'WAIT', repairResult: '[WB16][WB16] Wait for quotation review', entryDate: '2025-09-02', entryUser: 'Laney Chiu' },
-    { id: 5, rmaNo: 'USBVT81287', productSn: 'SCNRKD00036950A', status: 'REPAIR', repairResult: 'RESUME', entryDate: '2025-09-03', entryUser: 'Brenda Chao' },
-    { id: 6, rmaNo: 'USBVT81287', productSn: 'SCNRKD00036950A', status: 'WAIT', repairResult: '[WF8][WF8] Wait for Customer Confirmation-Quote', entryDate: '2025-09-03', entryUser: 'Brenda Chao' },
-    { id: 7, rmaNo: 'USBVT81287', productSn: 'SCNRKD00036950A', status: 'REPAIR', repairResult: 'RESUME', entryDate: '2025-9-04', entryUser: 'CHARGE_PAYPAL' },
-    { id: 8, rmaNo: 'USBVT81287', productSn: 'SCNRKD00036950A', status: 'FINALTEST', repairResult: 'PASS', entryDate: '2025-09-11', entryUser: 'Huy Ngo' },
-    { id: 9, rmaNo: 'USBVT81287', productSn: 'SCNRKD00036950A', status: 'SHIP', repairResult: '', entryDate: '2025-09-11', entryUser: 'Huy Ngo' },
-    { id: 10, rmaNo: 'USBVT81287', productSn: 'SCNRKD00036950A', status: 'CLOSED', repairResult: '', entryDate: '2025-09-11', entryUser: 'Huy Ngo' },
+    { id: 1, status: 'KEYIN', repairResult: '90NROIG5-M000SO', entryDate: '2025-08-28', entryUser: 'JimmyYan' },
+    { id: 2, status: 'PRETEST', repairResult: '', entryDate: '2025-08-28', entryUser: 'JimmyYan' },
+    { id: 3, status: 'REPAIR', repairResult: 'Pretest To Repair', entryDate: '2025-09-02', entryUser: 'Laney Chiu' },
+    { id: 4, status: 'WAIT', repairResult: '[WB16][WB16] Wait for quotation review', entryDate: '2025-09-02', entryUser: 'Laney Chiu' },
+    { id: 5, status: 'REPAIR', repairResult: 'RESUME', entryDate: '2025-09-03', entryUser: 'Brenda Chao' },
+    { id: 6, status: 'WAIT', repairResult: '[WF8][WF8] Wait for Customer Confirmation-Quote', entryDate: '2025-09-03', entryUser: 'Brenda Chao' },
+    { id: 7, status: 'REPAIR', repairResult: 'RESUME', entryDate: '2025-9-04', entryUser: 'CHARGE_PAYPAL' },
+    { id: 8, status: 'FINALTEST', repairResult: 'PASS', entryDate: '2025-09-11', entryUser: 'Huy Ngo' },
+    { id: 9, status: 'SHIP', repairResult: '', entryDate: '2025-09-11', entryUser: 'Huy Ngo' },
+    { id: 10, status: 'CLOSED', repairResult: '', entryDate: '2025-09-11', entryUser: 'Huy Ngo' },
 ];
 
 const quotationTransData = [
@@ -38,8 +38,9 @@ const quotationTransData = [
 ];
 
 const messageTransData = [
-  { id: 1, date: "2024-07-19", from: "Agent", to: "Customer", message: "Quotation sent." },
-  { id: 2, date: "2024-07-20", from: "Customer", to: "Agent", message: "Approved, please proceed." },
+  { id: 1, createDate: '2025-08-29 07:28:32', messageType: 'EMAIL_en-US_RECEIVE', createUser: 'JimmyYan', transResult: 'SUCCESS', autoManual: 'AUTO', resend: '', transferRmaCenter: '', memo: '' },
+  { id: 2, createDate: '2025-09-04 05:32:30', messageType: 'Quotation mail by Notify', createUser: 'Brenda Chao', transResult: 'SUCCESS', autoManual: 'MANUAL', resend: '', transferRmaCenter: '', memo: '' },
+  { id: 3, createDate: '2025-09-12 07:31:45', messageType: 'EMAIL_en-US_SHIP2', createUser: 'Huy Ngo', transResult: 'SUCCESS', autoManual: 'AUTO', resend: '', transferRmaCenter: '', memo: '' },
 ];
 
 const memoTransData = [
@@ -86,8 +87,6 @@ export function TransactionTab() {
                     <TableRow>
                         <TableHead className="w-[50px] text-center"><Checkbox /></TableHead>
                         <TableHead className="w-[50px] text-center">#</TableHead>
-                        <TableHead>RMA No.</TableHead>
-                        <TableHead>Product SN</TableHead>
                         <TableHead>Status</TableHead>
                         <TableHead>Repair Result</TableHead>
                         <TableHead>Entry Date</TableHead>
@@ -95,12 +94,10 @@ export function TransactionTab() {
                     </TableRow>
                 </TableHeader>
                 <TableBody>
-                    {itemStatusData.map(row => (
+                    {itemStatusData.map((row, index) => (
                     <TableRow key={row.id}>
                         <TableCell className="text-center"><Checkbox /></TableCell>
-                        <TableCell className="text-center">{row.id}</TableCell>
-                        <TableCell>{row.rmaNo}</TableCell>
-                        <TableCell>{row.productSn}</TableCell>
+                        <TableCell className="text-center">{index + 1}</TableCell>
                         <TableCell>{row.status}</TableCell>
                         <TableCell>{row.repairResult}</TableCell>
                         <TableCell>{row.entryDate}</TableCell>
@@ -142,19 +139,27 @@ export function TransactionTab() {
                 <Table>
                     <TableHeader>
                         <TableRow>
-                            <TableHead>Date</TableHead>
-                            <TableHead>From</TableHead>
-                            <TableHead>To</TableHead>
-                            <TableHead>Message</TableHead>
+                            <TableHead>Create Date</TableHead>
+                            <TableHead>Message Type</TableHead>
+                            <TableHead>Create User</TableHead>
+                            <TableHead>Trans Result</TableHead>
+                            <TableHead>Auto/Manual</TableHead>
+                            <TableHead>Resend</TableHead>
+                            <TableHead>Transfer Rma Center</TableHead>
+                            <TableHead>Memo</TableHead>
                         </TableRow>
                     </TableHeader>
                     <TableBody>
                         {messageTransData.map((row) => (
                             <TableRow key={row.id}>
-                                <TableCell>{row.date}</TableCell>
-                                <TableCell>{row.from}</TableCell>
-                                <TableCell>{row.to}</TableCell>
-                                <TableCell>{row.message}</TableCell>
+                                <TableCell>{row.createDate}</TableCell>
+                                <TableCell>{row.messageType}</TableCell>
+                                <TableCell>{row.createUser}</TableCell>
+                                <TableCell>{row.transResult}</TableCell>
+                                <TableCell>{row.autoManual}</TableCell>
+                                <TableCell>{row.resend}</TableCell>
+                                <TableCell>{row.transferRmaCenter}</TableCell>
+                                <TableCell>{row.memo}</TableCell>
                             </TableRow>
                         ))}
                     </TableBody>
