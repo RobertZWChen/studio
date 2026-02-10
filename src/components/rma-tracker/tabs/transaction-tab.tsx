@@ -5,27 +5,27 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { Checkbox } from "@/components/ui/checkbox";
 
 const headerStatusData = [
-    { id: 1, status: 'PENDING', tranMemo: 'repair-rest', entryDate: '2025-08-21', entryUser: 'Raheim R.' },
-    { id: 2, status: 'APPLY', tranMemo: 'repair-rest', entryDate: '2025-08-21', entryUser: 'Raheim R.' },
-    { id: 3, status: 'ACCEPT', tranMemo: 'repair-rest', entryDate: '2025-08-21', entryUser: 'Raheim R.' },
-    { id: 4, status: 'RECEIVE', tranMemo: '', entryDate: '2025-08-28', entryUser: 'JimmyYan' },
-    { id: 5, status: 'KEYIN', tranMemo: '', entryDate: '2025-08-28', entryUser: 'JimmyYan' },
-    { id: 6, status: 'REPAIR', tranMemo: 'repair-web submitToRepair', entryDate: '2025-08-28', entryUser: 'JimmyYan' },
-    { id: 7, status: 'SHIP', tranMemo: '', entryDate: '2025-09-11', entryUser: 'Huy Ngo' },
-    { id: 8, status: 'CLOSED', tranMemo: '', entryDate: '2025-09-11', entryUser: 'Huy Ngo' },
+    { id: 1, status: 'PENDING', tranMemo: 'repair-rest', entryDate: '2025-08-21 21:34:40', entryUser: 'Raheim R.' },
+    { id: 2, status: 'APPLY', tranMemo: 'repair-rest', entryDate: '2025-08-21 21:34:40', entryUser: 'Raheim R.' },
+    { id: 3, status: 'ACCEPT', tranMemo: 'repair-rest', entryDate: '2025-08-21 21:34:40', entryUser: 'Raheim R.' },
+    { id: 4, status: 'RECEIVE', tranMemo: '', entryDate: '2025-08-28 14:28:32', entryUser: 'JimmyYan' },
+    { id: 5, status: 'KEYIN', tranMemo: '', entryDate: '2025-08-28 14:28:32', entryUser: 'JimmyYan' },
+    { id: 6, status: 'REPAIR', tranMemo: 'repair-web submitToRepair', entryDate: '2025-08-28 14:28:32', entryUser: 'JimmyYan' },
+    { id: 7, status: 'SHIP', tranMemo: '', entryDate: '2025-09-11 14:31:45', entryUser: 'Huy Ngo' },
+    { id: 8, status: 'CLOSED', tranMemo: '', entryDate: '2025-09-11 14:31:45', entryUser: 'Huy Ngo' },
 ];
 
 const itemStatusData = [
-    { id: 1, status: 'KEYIN', repairResult: '90NROIG5-M000SO', entryDate: '2025-08-28', entryUser: 'JimmyYan' },
-    { id: 2, status: 'PRETEST', repairResult: '', entryDate: '2025-08-28', entryUser: 'JimmyYan' },
-    { id: 3, status: 'REPAIR', repairResult: 'Pretest To Repair', entryDate: '2025-09-02', entryUser: 'Laney Chiu' },
-    { id: 4, status: 'WAIT', repairResult: '[WB16][WB16] Wait for quotation review', entryDate: '2025-09-02', entryUser: 'Laney Chiu' },
-    { id: 5, status: 'REPAIR', repairResult: 'RESUME', entryDate: '2025-09-03', entryUser: 'Brenda Chao' },
-    { id: 6, status: 'WAIT', repairResult: '[WF8][WF8] Wait for Customer Confirmation-Quote', entryDate: '2025-09-03', entryUser: 'Brenda Chao' },
-    { id: 7, status: 'REPAIR', repairResult: 'RESUME', entryDate: '2025-9-04', entryUser: 'CHARGE_PAYPAL' },
-    { id: 8, status: 'FINALTEST', repairResult: 'PASS', entryDate: '2025-09-11', entryUser: 'Huy Ngo' },
-    { id: 9, status: 'SHIP', repairResult: '', entryDate: '2025-09-11', entryUser: 'Huy Ngo' },
-    { id: 10, status: 'CLOSED', repairResult: '', entryDate: '2025-09-11', entryUser: 'Huy Ngo' },
+    { id: 1, sn: 'SCNRKD0036950A', status: 'KEYIN', repairResult: '90NROIG5-M000SO', entryDate: '2025-08-28 14:28:32', entryUser: 'JimmyYan' },
+    { id: 2, sn: 'SCNRKD0036950A', status: 'PRETEST', repairResult: '', entryDate: '2025-08-28 14:28:32', entryUser: 'JimmyYan' },
+    { id: 3, sn: 'SCNRKD0036950A', status: 'REPAIR', repairResult: 'Pretest To Repair', entryDate: '2025-09-02 07:07:29', entryUser: 'Laney Chiu' },
+    { id: 4, sn: 'SCNRKD0036950A', status: 'WAIT', repairResult: '[WB16][WB16] Wait for quotation review', entryDate: '2025-09-02 07:07:29', entryUser: 'Laney Chiu' },
+    { id: 5, sn: 'SCNRKD0036950A', status: 'REPAIR', repairResult: 'RESUME', entryDate: '2025-09-03 05:39:04', entryUser: 'Brenda Chao' },
+    { id: 6, sn: 'SCNRKD0036950A', status: 'WAIT', repairResult: '[WF8][WF8] Wait for Customer Confirmation-Quote', entryDate: '2025-09-03 05:39:04', entryUser: 'Brenda Chao' },
+    { id: 7, sn: 'SCNRKD0036950A', status: 'REPAIR', repairResult: 'RESUME', entryDate: '2025-9-04 17:16:05', entryUser: 'CHARGE_PAYPAL' },
+    { id: 8, sn: 'SCNRKD0036950A', status: 'FINALTEST', repairResult: 'PASS', entryDate: '2025-09-11 14:08:44', entryUser: 'Huy Ngo' },
+    { id: 9, sn: 'SCNRKD0036950A', status: 'SHIP', repairResult: '', entryDate: '2025-09-11 14:31:45', entryUser: 'Huy Ngo' },
+    { id: 10, sn: 'SCNRKD0036950A', status: 'CLOSED', repairResult: '', entryDate: '2025-09-11 14:31:45', entryUser: 'Huy Ngo' },
 ];
 
 const quotationTransData = [
@@ -38,13 +38,17 @@ const quotationTransData = [
 ];
 
 const messageTransData = [
-  { id: 1, createDate: '2025-08-29 07:28:32', messageType: 'EMAIL_en-US_RECEIVE', createUser: 'JimmyYan', transResult: 'SUCCESS', autoManual: 'AUTO', resend: '', transferRmaCenter: '', memo: '' },
-  { id: 2, createDate: '2025-09-04 05:32:30', messageType: 'Quotation mail by Notify', createUser: 'Brenda Chao', transResult: 'SUCCESS', autoManual: 'MANUAL', resend: '', transferRmaCenter: '', memo: '' },
-  { id: 3, createDate: '2025-09-12 07:31:45', messageType: 'EMAIL_en-US_SHIP2', createUser: 'Huy Ngo', transResult: 'SUCCESS', autoManual: 'AUTO', resend: '', transferRmaCenter: '', memo: '' },
+  { id: 1, createDate: '2025-08-29 07:28:32', messageType: 'EMAIL_en-US_RECEIVE', createUser: 'JimmyYan', transResult: 'SUCCESS', autoManual: 'AUTO', resend: '', transferRmaCenter: '', memo: '45 Los Pinos Rd #13 SANTA FE NM 87507, USA brayanchavez69351416@icloud.com' },
+  { id: 2, createDate: '2025-09-04 05:32:30', messageType: 'Quotation mail by Notify', createUser: 'Brenda Chao', transResult: 'SUCCESS', autoManual: 'MANUAL', resend: '', transferRmaCenter: '', memo: 'brayanchavez69351416@icloud.com' },
+  { id: 3, createDate: '2025-09-12 07:31:45', messageType: 'EMAIL_en-US_SHIP2', createUser: 'Huy Ngo', transResult: 'SUCCESS', autoManual: 'AUTO', resend: '', transferRmaCenter: '', memo: '45 Los Pinos Rd #13 SANTA FE NM 87507, USA brayanchavez69351416@icloud.com' },
 ];
 
 const memoTransData = [
-  { id: 1, date: "2024-07-21", user: "Tech-01", memo: "Replaced capacitor C25." },
+  { id: 1, memoType: 'Customer Memo', sourceSeq: 1, modifyDate: '2025-08-22 07:34:40', modifyUser: 'Raheim R.', memo: '2026-05-21 USBVT81285:Deleted RMA: Email Issue Would like to Utilize ADP? Not Eligible' },
+  { id: 2, memoType: 'Problem Description', sourceSeq: 1, modifyDate: '2025-08-29 07:28:06', modifyUser: 'JimmyYan', memo: 'WARRANTY STATUS:IW PRODUCT ISSUE: Device dropped-Screen bent with chips.' },
+  { id: 3, memoType: 'Repair Solution', sourceSeq: 1, modifyDate: '2025-09-12 07:28:06', modifyUser: 'Huy Ngo', memo: '1. Tech name: Tech 2 2. Tech Diagnosis Steps: CID: case bent, replace LCD, LCD cover, LCD bezel. CID: ...' },
+  { id: 4, memoType: 'repair report note', sourceSeq: 1, modifyDate: '2025-09-12 07:28:06', modifyUser: 'Huy Ngo', memo: 'Device dropped (CID). Replaced LCD-LCD cover and bezel. Keyboard. All function tests passed.' },
+  { id: 5, memoType: 'repair report note', sourceSeq: 1, modifyDate: '2025-09-12 07:30:03', modifyUser: 'Huy Ngo', memo: 'Device dropped (CID). Replaced LCD-LCD cover and bezel. Keyboard. All function tests passed.' },
 ];
 
 export function TransactionTab() {
@@ -57,7 +61,6 @@ export function TransactionTab() {
                   <TableHeader>
                       <TableRow>
                           <TableHead className="w-[50px] text-center"><Checkbox /></TableHead>
-                          <TableHead className="w-[50px] text-center">#</TableHead>
                           <TableHead>Status</TableHead>
                           <TableHead>Tran Memo</TableHead>
                           <TableHead>Entry Date</TableHead>
@@ -68,7 +71,6 @@ export function TransactionTab() {
                       {headerStatusData.map(row => (
                       <TableRow key={row.id}>
                           <TableCell className="text-center"><Checkbox /></TableCell>
-                          <TableCell className="text-center">{row.id}</TableCell>
                           <TableCell>{row.status}</TableCell>
                           <TableCell>{row.tranMemo}</TableCell>
                           <TableCell>{row.entryDate}</TableCell>
@@ -86,7 +88,7 @@ export function TransactionTab() {
                 <TableHeader>
                     <TableRow>
                         <TableHead className="w-[50px] text-center"><Checkbox /></TableHead>
-                        <TableHead className="w-[50px] text-center">#</TableHead>
+                        <TableHead>S/N</TableHead>
                         <TableHead>Status</TableHead>
                         <TableHead>Repair Result</TableHead>
                         <TableHead>Entry Date</TableHead>
@@ -94,10 +96,10 @@ export function TransactionTab() {
                     </TableRow>
                 </TableHeader>
                 <TableBody>
-                    {itemStatusData.map((row, index) => (
+                    {itemStatusData.map((row) => (
                     <TableRow key={row.id}>
                         <TableCell className="text-center"><Checkbox /></TableCell>
-                        <TableCell className="text-center">{index + 1}</TableCell>
+                        <TableCell>{row.sn}</TableCell>
                         <TableCell>{row.status}</TableCell>
                         <TableCell>{row.repairResult}</TableCell>
                         <TableCell>{row.entryDate}</TableCell>
@@ -172,16 +174,20 @@ export function TransactionTab() {
                 <Table>
                     <TableHeader>
                         <TableRow>
-                            <TableHead>Date</TableHead>
-                            <TableHead>User</TableHead>
+                            <TableHead>Memo Type</TableHead>
+                            <TableHead>Source Seq</TableHead>
+                            <TableHead>Modify Date</TableHead>
+                            <TableHead>Modify User</TableHead>
                             <TableHead>Memo</TableHead>
                         </TableRow>
                     </TableHeader>
                     <TableBody>
                         {memoTransData.map((row) => (
                             <TableRow key={row.id}>
-                                <TableCell>{row.date}</TableCell>
-                                <TableCell>{row.user}</TableCell>
+                                <TableCell>{row.memoType}</TableCell>
+                                <TableCell>{row.sourceSeq}</TableCell>
+                                <TableCell>{row.modifyDate}</TableCell>
+                                <TableCell>{row.modifyUser}</TableCell>
                                 <TableCell>{row.memo}</TableCell>
                             </TableRow>
                         ))}
