@@ -4,27 +4,6 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Checkbox } from "@/components/ui/checkbox";
 
-const SimpleTable = ({ title, headers, data }: {title: string, headers: string[], data: string[][]}) => (
-    <GroupBox title={title} contentClassName="p-0">
-        <ScrollArea className="h-60 border-t">
-            <Table>
-                <TableHeader>
-                    <TableRow>
-                        {headers.map(h => <TableHead key={h}>{h}</TableHead>)}
-                    </TableRow>
-                </TableHeader>
-                <TableBody>
-                    {data.map((row, i) => (
-                        <TableRow key={i}>
-                            {row.map((cell, j) => <TableCell key={j}>{cell}</TableCell>)}
-                        </TableRow>
-                    ))}
-                </TableBody>
-            </Table>
-        </ScrollArea>
-    </GroupBox>
-);
-
 const headerStatusData = [
     { id: 1, status: 'PENDING', tranMemo: 'repair-rest', entryDate: '2025-08-21', entryUser: 'Raheim R.' },
     { id: 2, status: 'APPLY', tranMemo: 'repair-rest', entryDate: '2025-08-21', entryUser: 'Raheim R.' },
@@ -43,35 +22,87 @@ const itemStatusData = [
     { id: 4, rmaNo: 'USBVT81287', productSn: 'SCNRKD00036950A', status: 'WAIT', repairResult: '[WB16][WB16] Wait for quotation review', entryDate: '2025-09-02', entryUser: 'Laney Chiu' },
     { id: 5, rmaNo: 'USBVT81287', productSn: 'SCNRKD00036950A', status: 'REPAIR', repairResult: 'RESUME', entryDate: '2025-09-03', entryUser: 'Brenda Chao' },
     { id: 6, rmaNo: 'USBVT81287', productSn: 'SCNRKD00036950A', status: 'WAIT', repairResult: '[WF8][WF8] Wait for Customer Confirmation-Quote', entryDate: '2025-09-03', entryUser: 'Brenda Chao' },
-    { id: 7, rmaNo: 'USBVT81287', productSn: 'SCNRKD00036950A', status: 'REPAIR', repairResult: 'RESUME', entryDate: '2025-09-04', entryUser: 'CHARGE_PAYPAL' },
+    { id: 7, rmaNo: 'USBVT81287', productSn: 'SCNRKD00036950A', status: 'REPAIR', repairResult: 'RESUME', entryDate: '2025-9-04', entryUser: 'CHARGE_PAYPAL' },
     { id: 8, rmaNo: 'USBVT81287', productSn: 'SCNRKD00036950A', status: 'FINALTEST', repairResult: 'PASS', entryDate: '2025-09-11', entryUser: 'Huy Ngo' },
     { id: 9, rmaNo: 'USBVT81287', productSn: 'SCNRKD00036950A', status: 'SHIP', repairResult: '', entryDate: '2025-09-11', entryUser: 'Huy Ngo' },
     { id: 10, rmaNo: 'USBVT81287', productSn: 'SCNRKD00036950A', status: 'CLOSED', repairResult: '', entryDate: '2025-09-11', entryUser: 'Huy Ngo' },
 ];
 
+const quotationTransData = [
+  { id: 1, createDate: '2025-09-03 05:38:47', status: 'PENDING', createUser: 'Laney Chiu', memo: 'Create Quotation(QUSBVT90024)' },
+  { id: 2, createDate: '2025-09-03 05:39:04', status: 'PROCESSING', createUser: 'Laney Chiu', memo: 'Save Quotation(QUSBVT90024_1)' },
+  { id: 3, createDate: '2025-09-04 05:32:30', status: 'SUBMITTING', createUser: 'Brenda Chao', memo: 'Notify(QUSBVT90024_1)(Mail to brayanchavez69351416@icloud.com)' },
+  { id: 4, createDate: '2025-09-05 10:15:17', status: 'CHECK_OUT', createUser: 'CHARGE_PAYPAL', memo: 'Amount paid' },
+  { id: 5, createDate: '2025-09-05 10:16:05', status: 'CHECK_OUT', createUser: 'CHARGE_PAYPAL', memo: 'Amount paid' },
+  { id: 6, createDate: '2025-09-12 07:30:32', status: 'INV_PRINTED', createUser: 'Huy Ngo', memo: 'Invoice(QUSBVT90024_1)' },
+];
+
+const messageTransData = [
+  { id: 1, date: "2024-07-19", from: "Agent", to: "Customer", message: "Quotation sent." },
+  { id: 2, date: "2024-07-20", from: "Customer", to: "Agent", message: "Approved, please proceed." },
+];
+
+const memoTransData = [
+  { id: 1, date: "2024-07-21", user: "Tech-01", memo: "Replaced capacitor C25." },
+];
+
 export function TransactionTab() {
   return (
-    <div className="p-4 space-y-4">
-      <GroupBox title="Header Status" contentClassName="p-0">
+    <ScrollArea className="h-full">
+      <div className="p-4 space-y-4">
+        <GroupBox title="Header Status" contentClassName="p-0">
+              <ScrollArea className="h-60 border-t">
+                  <Table>
+                  <TableHeader>
+                      <TableRow>
+                          <TableHead className="w-[50px] text-center"><Checkbox /></TableHead>
+                          <TableHead className="w-[50px] text-center">#</TableHead>
+                          <TableHead>Status</TableHead>
+                          <TableHead>Tran Memo</TableHead>
+                          <TableHead>Entry Date</TableHead>
+                          <TableHead>Entry User</TableHead>
+                      </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                      {headerStatusData.map(row => (
+                      <TableRow key={row.id}>
+                          <TableCell className="text-center"><Checkbox /></TableCell>
+                          <TableCell className="text-center">{row.id}</TableCell>
+                          <TableCell>{row.status}</TableCell>
+                          <TableCell>{row.tranMemo}</TableCell>
+                          <TableCell>{row.entryDate}</TableCell>
+                          <TableCell>{row.entryUser}</TableCell>
+                      </TableRow>
+                      ))}
+                  </TableBody>
+                  </Table>
+              </ScrollArea>
+          </GroupBox>
+
+        <GroupBox title="Item Status" contentClassName="p-0">
             <ScrollArea className="h-60 border-t">
                 <Table>
                 <TableHeader>
                     <TableRow>
                         <TableHead className="w-[50px] text-center"><Checkbox /></TableHead>
                         <TableHead className="w-[50px] text-center">#</TableHead>
+                        <TableHead>RMA No.</TableHead>
+                        <TableHead>Product SN</TableHead>
                         <TableHead>Status</TableHead>
-                        <TableHead>Tran Memo</TableHead>
+                        <TableHead>Repair Result</TableHead>
                         <TableHead>Entry Date</TableHead>
                         <TableHead>Entry User</TableHead>
                     </TableRow>
                 </TableHeader>
                 <TableBody>
-                    {headerStatusData.map(row => (
+                    {itemStatusData.map(row => (
                     <TableRow key={row.id}>
                         <TableCell className="text-center"><Checkbox /></TableCell>
                         <TableCell className="text-center">{row.id}</TableCell>
+                        <TableCell>{row.rmaNo}</TableCell>
+                        <TableCell>{row.productSn}</TableCell>
                         <TableCell>{row.status}</TableCell>
-                        <TableCell>{row.tranMemo}</TableCell>
+                        <TableCell>{row.repairResult}</TableCell>
                         <TableCell>{row.entryDate}</TableCell>
                         <TableCell>{row.entryUser}</TableCell>
                     </TableRow>
@@ -80,63 +111,80 @@ export function TransactionTab() {
                 </Table>
             </ScrollArea>
         </GroupBox>
+        
+        <GroupBox title="Quotation Trans" contentClassName="p-0">
+            <ScrollArea className="h-60 border-t">
+                <Table>
+                    <TableHeader>
+                        <TableRow>
+                            <TableHead>Create Date</TableHead>
+                            <TableHead>Status</TableHead>
+                            <TableHead>Create User</TableHead>
+                            <TableHead>Memo</TableHead>
+                        </TableRow>
+                    </TableHeader>
+                    <TableBody>
+                        {quotationTransData.map(row => (
+                            <TableRow key={row.id}>
+                                <TableCell>{row.createDate}</TableCell>
+                                <TableCell>{row.status}</TableCell>
+                                <TableCell>{row.createUser}</TableCell>
+                                <TableCell>{row.memo}</TableCell>
+                            </TableRow>
+                        ))}
+                    </TableBody>
+                </Table>
+            </ScrollArea>
+        </GroupBox>
 
-      <GroupBox title="Item Status" contentClassName="p-0">
-          <ScrollArea className="h-60 border-t">
-              <Table>
-              <TableHeader>
-                  <TableRow>
-                      <TableHead className="w-[50px] text-center"><Checkbox /></TableHead>
-                      <TableHead className="w-[50px] text-center">#</TableHead>
-                      <TableHead>RMA No.</TableHead>
-                      <TableHead>Product SN</TableHead>
-                      <TableHead>Status</TableHead>
-                      <TableHead>Repair Result</TableHead>
-                      <TableHead>Entry Date</TableHead>
-                      <TableHead>Entry User</TableHead>
-                  </TableRow>
-              </TableHeader>
-              <TableBody>
-                  {itemStatusData.map(row => (
-                  <TableRow key={row.id}>
-                      <TableCell className="text-center"><Checkbox /></TableCell>
-                      <TableCell className="text-center">{row.id}</TableCell>
-                      <TableCell>{row.rmaNo}</TableCell>
-                      <TableCell>{row.productSn}</TableCell>
-                      <TableCell>{row.status}</TableCell>
-                      <TableCell>{row.repairResult}</TableCell>
-                      <TableCell>{row.entryDate}</TableCell>
-                      <TableCell>{row.entryUser}</TableCell>
-                  </TableRow>
-                  ))}
-              </TableBody>
-              </Table>
-          </ScrollArea>
-      </GroupBox>
-      
-      <SimpleTable 
-        title="Quotation Trans" 
-        headers={["Date", "Action", "Amount", "User"]}
-        data={[
-            ["2024-07-18", "Generated", "330.00 USD", "System"],
-            ["2024-07-19", "Approved", "330.00 USD", "Customer"],
-        ]}
-      />
-       <SimpleTable 
-        title="Message Trans" 
-        headers={["Date", "From", "To", "Message"]}
-        data={[
-            ["2024-07-19", "Agent", "Customer", "Quotation sent."],
-            ["2024-07-20", "Customer", "Agent", "Approved, please proceed."],
-        ]}
-      />
-       <SimpleTable 
-        title="Memo Trans" 
-        headers={["Date", "User", "Memo"]}
-        data={[
-            ["2024-07-21", "Tech-01", "Replaced capacitor C25."],
-        ]}
-      />
-    </div>
+        <GroupBox title="Message Trans" contentClassName="p-0">
+            <ScrollArea className="h-60 border-t">
+                <Table>
+                    <TableHeader>
+                        <TableRow>
+                            <TableHead>Date</TableHead>
+                            <TableHead>From</TableHead>
+                            <TableHead>To</TableHead>
+                            <TableHead>Message</TableHead>
+                        </TableRow>
+                    </TableHeader>
+                    <TableBody>
+                        {messageTransData.map((row) => (
+                            <TableRow key={row.id}>
+                                <TableCell>{row.date}</TableCell>
+                                <TableCell>{row.from}</TableCell>
+                                <TableCell>{row.to}</TableCell>
+                                <TableCell>{row.message}</TableCell>
+                            </TableRow>
+                        ))}
+                    </TableBody>
+                </Table>
+            </ScrollArea>
+        </GroupBox>
+        
+        <GroupBox title="Memo Trans" contentClassName="p-0">
+            <ScrollArea className="h-60 border-t">
+                <Table>
+                    <TableHeader>
+                        <TableRow>
+                            <TableHead>Date</TableHead>
+                            <TableHead>User</TableHead>
+                            <TableHead>Memo</TableHead>
+                        </TableRow>
+                    </TableHeader>
+                    <TableBody>
+                        {memoTransData.map((row) => (
+                            <TableRow key={row.id}>
+                                <TableCell>{row.date}</TableCell>
+                                <TableCell>{row.user}</TableCell>
+                                <TableCell>{row.memo}</TableCell>
+                            </TableRow>
+                        ))}
+                    </TableBody>
+                </Table>
+            </ScrollArea>
+        </GroupBox>
+      </div>
+    </ScrollArea>
   );
 }
