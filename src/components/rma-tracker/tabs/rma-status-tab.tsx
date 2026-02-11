@@ -20,19 +20,16 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/component
 
 interface RmaStatusTabProps {
     data: RmaData;
+    selectedProduct: Product;
+    onSelectProduct: (product: Product) => void;
     onOpenModal: (title: string, content: React.ReactNode, className?: string) => void;
     textModalContent: (content: string) => React.ReactNode;
 }
 
-export function RmaStatusTab({ data, onOpenModal, textModalContent }: RmaStatusTabProps) {
-    const [selectedProduct, setSelectedProduct] = useState<Product>(data.products[0]);
+export function RmaStatusTab({ data, selectedProduct, onSelectProduct, onOpenModal, textModalContent }: RmaStatusTabProps) {
     const [isSerialPanelCollapsed, setIsSerialPanelCollapsed] = useState(false);
     const [isInfoSectionOpen, setIsInfoSectionOpen] = useState(true);
     
-    const handleSelectProduct = (product: Product) => {
-        setSelectedProduct(product);
-    };
-
     const CollapseHandle = ({ isCollapsed, onClick }: { isCollapsed: boolean, onClick: () => void}) => (
         <div 
             onClick={onClick} 
@@ -54,7 +51,7 @@ export function RmaStatusTab({ data, onOpenModal, textModalContent }: RmaStatusT
                  {!isSerialPanelCollapsed && (
                     <SerialNumberList
                         products={data.products}
-                        onSelectProduct={handleSelectProduct}
+                        onSelectProduct={onSelectProduct}
                         selectedProductId={selectedProduct.id.toString()}
                     />
                  )}
@@ -65,7 +62,9 @@ export function RmaStatusTab({ data, onOpenModal, textModalContent }: RmaStatusT
                 <Collapsible open={isInfoSectionOpen} onOpenChange={setIsInfoSectionOpen} className="border-heavy rounded-lg bg-card shadow mb-4">
                     <CollapsibleTrigger className="flex w-full items-center justify-between bg-muted rounded-t-md border-b-2 border-black p-2 font-bold cursor-pointer" onClick={() => setIsInfoSectionOpen((prev) => !prev)}>
                         <h3 className="text-lg pl-2">RMA Info</h3>
-                        {isInfoSectionOpen ? <ChevronUp className="h-5 w-5" /> : <ChevronDown className="h-5 w-5" />}
+                        <div className="flex items-center">
+                            {isInfoSectionOpen ? <ChevronUp className="h-5 w-5" /> : <ChevronDown className="h-5 w-5" />}
+                        </div>
                     </CollapsibleTrigger>
                     <CollapsibleContent>
                         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 p-4">

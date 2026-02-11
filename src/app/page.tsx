@@ -9,12 +9,13 @@ import { BusinessLogTab } from "@/components/rma-tracker/tabs/business-log-tab";
 import { HeaderTabs } from "@/components/rma-tracker/header-tabs";
 import { DetailsModal } from "@/components/rma-tracker/details-modal";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import type { RmaData } from "@/lib/rma-data";
+import type { RmaData, Product } from "@/lib/rma-data";
 import { rmaData } from "@/lib/rma-data";
 
 export default function RmaTrackerPage() {
   const [data] = useState<RmaData>(rmaData);
   const [activeTab, setActiveTab] = useState("RMA Status");
+  const [selectedProduct, setSelectedProduct] = useState<Product>(data.products[0]);
   
   const [modalState, setModalState] = useState<{
     isOpen: boolean;
@@ -35,18 +36,24 @@ export default function RmaTrackerPage() {
     </ScrollArea>
   );
 
+  const handleSelectProduct = (product: Product) => {
+    setSelectedProduct(product);
+  };
+
   const renderTabContent = () => {
     switch (activeTab) {
       case "RMA Status":
         return (
           <RmaStatusTab
             data={data}
+            selectedProduct={selectedProduct}
+            onSelectProduct={handleSelectProduct}
             onOpenModal={handleOpenModal}
             textModalContent={textModalContent}
           />
         );
       case "Transaction":
-        return <TransactionTab />;
+        return <TransactionTab rmaData={data} selectedProduct={selectedProduct} />;
       case "Repair Doc.":
         return <RepairDocTab />;
       case "Support Site":

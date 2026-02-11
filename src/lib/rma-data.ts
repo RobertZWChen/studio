@@ -159,6 +159,15 @@ export interface FinalTestItem {
   action: string;
 }
 
+export interface ItemStatus {
+  id: number;
+  sn: string;
+  status: string;
+  repairResult: string;
+  entryDate: string;
+  entryUser: string;
+}
+
 export interface Product {
   id: number;
   sn: string;
@@ -181,52 +190,111 @@ export interface Product {
   claimCodeList: ClaimCodeItem[];
   quotation: RepairQuotation;
   finalTest: FinalTestItem[];
+  itemStatusData: ItemStatus[];
 }
 
-const generateKboData = (productId: number): KboItem[] => {
-  const kboBaseData = [
-      { seqNo: '1', status: 'CLOSED', reqType: 'WEB_REPLACE', charge: 'Y', kboCharge: 'Y', orderType: 'Manually', newPn: '18010-16023300', newPnDesc: 'LCD 16.0" WQXGA WV EDP', newSn: '', orgPn: '18010-16023300', orgPnDesc: 'LCD 16.0" WQXGA WV EDP', orgSn: '18010-16023300AB4036TM', kboNo: 'CHEMUSA-2212-T90208434', claimGroup: '', claimCode: '', biosKey: '', csn: '', kpType: '', cidOowMbRepair: '', orderFrom: '', group: 'A', cancelReason: ''},
-      { seqNo: '1', status: 'CLOSED', reqType: 'WEB_REPLACE', charge: 'Y', kboCharge: 'Y', orderType: 'SYS', newPn: '13NR0D90L02011', newPnDesc: 'G634JY LCD ADHESIVE PAN', newSn: '', orgPn: '13NR0D90L02011', orgPnDesc: 'G634JY LCD ADHESIVE PAN', orgSn: 'SCNRKD0036950A', kboNo: 'CHEMUSA-2212-T90208433', claimGroup: '', claimCode: '', biosKey: '', csn: '', kpType: '', cidOowMbRepair: '', orderFrom: '', group: 'A', cancelReason: ''},
-      { seqNo: '1', status: 'CLOSED', reqType: 'WEB_REPLACE', charge: 'Y', kboCharge: 'Y', orderType: 'SYS', newPn: '13NR0C90L04011', newPnDesc: 'G634JZR LCD BEZEL ADHES', newSn: '', orgPn: '13NR0C90L04011', orgPnDesc: 'G634JZR LCD BEZEL ADHES', orgSn: 'SCNRKD0036950A', kboNo: 'CHEMUSA-2212-T90208432', claimGroup: '', claimCode: '', biosKey: '', csn: '', kpType: '', cidOowMbRepair: '', orderFrom: '', group: 'A', cancelReason: ''},
-      { seqNo: '1', status: 'CLOSED', reqType: 'WEB_REPLACE', charge: 'Y', kboCharge: 'Y', orderType: 'SYS', newPn: '13NR0CDL06011', newPnDesc: 'G634JZR LCD BEZEL ADHES', newSn: '', orgPn: '13NR0CDL06011', orgPnDesc: 'G634JZR LCD BEZEL ADHES', orgSn: 'SCNRKD0036950A', kboNo: 'CHEMUSA-2212-T90208431', claimGroup: 'A31B32', claimCode: 'B02', biosKey: 'Y', csn: '', kpType: 'BIOS', cidOowMbRepair: '', orderFrom: '', group: 'A', cancelReason: ''},
-  ];
+export interface HeaderStatus { id: number; status: string; tranMemo: string; entryDate: string; entryUser: string; }
+export interface QuotationTrans { id: number; createDate: string; status: string; createUser: string; memo: string; }
+export interface MessageTrans { id: number; createDate: string; messageType: string; createUser: string; transResult: string; autoManual: string; resend: string; transferRmaCenter: string; memo: string; }
+export interface MemoTrans { id: number; memoType: string; sourceSeq: number; modifyDate: string; modifyUser: string; memo: string; }
 
-  return kboBaseData.map((item, i) => ({
+export interface RmaData {
+  rmaInfo: RmaInfo;
+  customerInfo: CustomerInfo;
+  products: Product[];
+  headerStatusData: HeaderStatus[];
+  itemStatusData: ItemStatus[];
+  quotationTransData: QuotationTrans[];
+  messageTransData: MessageTrans[];
+  memoTransData: MemoTrans[];
+}
+
+const generateKboData = (productId: number, sn: string): KboItem[] => {
+    const kboBaseData = [
+        { status: 'CLOSED', reqType: 'WEB_REPLACE', charge: 'Y', kboCharge: 'Y', orderType: 'Manually', newPn: '18010-16023300', newPnDesc: 'LCD 16.0" WQXGA WV EDP', orgPn: '18010-16023300', orgPnDesc: 'LCD 16.0" WQXGA WV EDP', orgSn: `18010-${productId}AB4036TM`, claimGroup: '', claimCode: '', biosKey: '', csn: '', kpType: '', cidOowMbRepair: '', orderFrom: '', group: 'A', cancelReason: ''},
+        { status: 'OPEN', reqType: 'WEB_REPLACE', charge: 'N', kboCharge: 'N', orderType: 'SYS', newPn: '13NR0D90L02011', newPnDesc: 'G634JY LCD ADHESIVE PAN', orgPn: '13NR0D90L02011', orgPnDesc: 'G634JY LCD ADHESIVE PAN', orgSn: sn, claimGroup: 'A31B32', claimCode: 'B02', biosKey: 'Y', csn: '', kpType: 'BIOS', cidOowMbRepair: '', orderFrom: '', group: 'B', cancelReason: 'Out of stock'},
+    ];
+  
+    return kboBaseData.map((item, i) => ({
+        ...item,
+        id: `${productId}-${i}`,
+        seqNo: `${i + 1}`,
+        newSn: i === 0 ? `NEWSN${productId}` : '',
+        kboNo: `CHEMUSA-2212-T90${208434 + productId + i}`,
+        orderId: `T90${208434 + productId + i}`,
+    }));
+};
+  
+const generateRepairDetailData = (productId: number, sn: string): RepairDetailItem[] => {
+    const baseData = [
+      { claimGroup: '[MBP1005] External mechanism parts and appearance problem', claimCode: '[MBP1005] Comments/poems on Keycap from user\'s side', problemGroup: '[PVL0006] Scratch, Crack, Dent, Bump, Dim...', problemCode: '[PVL0006-2] Internal broken/leakage in the cover/case', subReasonCode: '[R00-1] Replace new parts to solve the problem', actionGroup: '[R] Repair Operation', actionCode: '[R14] Add or replace new parts can solve the problem', orgPn: '18010-16023300', newPn: '18010-16023300', initialSN: sn, engineer: 'Huy Ngo' },
+      { claimGroup: '[RLF901] Related Parts Code', claimCode: '[RLF901] Related Parts Code', problemGroup: '[PUB001] Related Parts', problemCode: '[PUB001] Related Parts', subReasonCode: '[R00-2] Replace new parts to solve the problem', actionGroup: '[R] Repair Operation', actionCode: '[R14] Add or replace new parts can solve the problem', orgPn: '13NR0D90L02011', newPn: '13NR0D90L02011', initialSN: '', engineer: 'Laney Chiu' },
+    ];
+  
+    return baseData.map((item, index) => ({
       ...item,
-      id: `${productId}-${i}`,
-      orderId: 'T90208434',
-  }));
+      id: `${productId}-${index}`,
+      seqNo: `${index + 1}`,
+      orgSn: sn,
+      newSn: index === 0 ? `NEWSN-RP-${productId}`: '',
+      loc: `LOC${productId}`,
+      memo: `Repair memo for ${sn}`,
+      action: 'KBO',
+      source: 'REPAIR',
+      createDate: `2025-09-${12 + index} 07:28:27`,
+      modifyDate: `2025-09-${12 + index} 07:29:50`,
+      ecnRcnNo: `ECN-${productId}`,
+      technician: `Tech ${index + 1}`,
+      equipmentNo: 'WISTRON',
+      atpErrorCode: '',
+    }));
 };
 
-const generateRepairDetailData = (productId: number): RepairDetailItem[] => {
-  const baseData = [
-    { seqNo: '2', claimGroup: '[MBP1005] External mechanism parts and appearance problem', claimCode: '[MBP1005] Comments/poems on Keycap from user\'s side', problemGroup: '[PVL0006] Scratch, Crack, Dent, Bump, Dim...', problemCode: '[PVL0006-2] Internal broken/leakage in the cover/case', subReasonCode: '[R00-1] Replace new parts to solve the problem', actionGroup: '[R] Repair Operation', actionCode: '[R14] Add or replace new parts can solve the problem', orgSn: '18010-16023300AB4036TM', orgPn: '18010-16023300', newSn: '', newPn: '18010-16023300', initialSN: 'SCNRKD00036950A', createDate: '2025-09-12 07:28:27' },
-    { seqNo: '3', claimGroup: '[RLF901] Related Parts Code', claimCode: '[RLF901] Related Parts Code', problemGroup: '[PUB001] Related Parts', problemCode: '[PUB001] Related Parts', subReasonCode: '[R00-2] Replace new parts to solve the problem', actionGroup: '[R] Repair Operation', actionCode: '[R14] Add or replace new parts can solve the problem', orgSn: 'SCNRKD0036950A', orgPn: '13NR0D90L02011', newSn: '', newPn: '13NR0D90L02011', initialSN: '', createDate: '2025-09-12 07:28:28' },
-    { seqNo: '6', claimGroup: '[RLF901] Related Parts Code', claimCode: '[RLF901] Related Parts Code', problemGroup: '[PUB001] Related Parts', problemCode: '[PUB001] Related Parts', subReasonCode: '[R00-2] Replace new parts to solve the problem', actionGroup: '[R] Repair Operation', actionCode: '[R14] Add or replace new parts can solve the problem', orgSn: 'SCNRKD0036950A', orgPn: '13NR0D90L02011', newSn: '', newPn: '13NR0D90L02011', initialSN: '', createDate: '2025-09-12 07:28:29' },
-    { seqNo: '5', claimGroup: '[RLF901] Related Parts Code', claimCode: '[RLF901] Related Parts Code', problemGroup: '[PUB001] Related Parts', problemCode: '[PUB001] Related Parts', subReasonCode: '[R00-2] Replace new parts to solve the problem', actionGroup: '[R] Repair Operation', actionCode: '[R14] Add or replace new parts can solve the problem', orgSn: 'SCNRKD0036950A', orgPn: '13NR0CDL06011', newSn: '', newPn: '13NR0CDL06011', initialSN: '', createDate: '2025-09-12 07:28:29' },
-    { seqNo: '4', claimGroup: '[RLF901] Related Parts Code', claimCode: '[RLF901] Related Parts Code', problemGroup: '[PUB001] Related Parts', problemCode: '[PUB001] Related Parts', subReasonCode: '[R00-2] Replace new parts to solve the problem', actionGroup: '[R] Repair Operation', actionCode: '[R14] Add or replace new parts can solve the problem', orgSn: 'SCNRKD0036950A', orgPn: '13NR0C90L04011', newSn: '', newPn: '13NR0C90L04011', initialSN: '', createDate: '2025-09-12 07:28:29' },
-    { seqNo: '7', claimGroup: '[RLF901] Related Parts Code', claimCode: '[RLF901] Related Parts Code', problemGroup: '[PUB001] Related Parts', problemCode: '[PUB001] Related Parts', subReasonCode: '[R00-2] Replace new parts to solve the problem', actionGroup: '[R] Repair Operation', actionCode: '[R14] Add or replace new parts can solve the problem', orgSn: 'SCNRKD0036950A', orgPn: '13NR0CDL05011', newSn: '', newPn: '13NR0CDL05011', initialSN: '', createDate: '2025-09-12 07:28:29' },
-    { seqNo: '8', claimGroup: '[RLF901] Related Parts Code', claimCode: '[RLF901] Related Parts Code', problemGroup: '[PUB001] Related Parts', problemCode: '[PUB001] Related Parts', subReasonCode: '[R00-2] Replace new parts to solve the problem', actionGroup: '[R] Repair Operation', actionCode: '[R14] Add or replace new parts can solve the problem', orgSn: 'SCNRKD0036950A', orgPn: '0406-00155600', newSn: '', newPn: '0406-00155600', initialSN: '', createDate: '2025-09-12 07:28:30' },
-    { seqNo: '9', claimGroup: '[MBP1005] External mechanism parts and appearance problem', claimCode: '[MBP1005] Comments/poems on Keycap from user\'s side', problemGroup: '[PVL0006] Scratch, Crack, Dent, Bump, Dim...', problemCode: '[PVL0006-2] Cosmetic damage on the mechanical parts (Deformation/cont)', subReasonCode: '[R00-2] Replace new parts to solve the problem', actionGroup: '[R] Repair Operation', actionCode: '[R14] Add or replace new parts can solve the problem', orgSn: 'SCNRKD0036950A', orgPn: '13NR0CD0L13011', newSn: '', newPn: '90NR0II5-R31US1', initialSN: '', createDate: '2025-09-12 07:28:30' },
-    { seqNo: '10', claimGroup: '[RLF901] Related Parts Code', claimCode: '[RLF901] Related Parts Code', problemGroup: '[PUB001] Related Parts', problemCode: '[PUB001] Related Parts', subReasonCode: '[R00-4] Replace new parts to solve the problem', actionGroup: '[R] Repair Operation', actionCode: '[R14] Add or replace new parts can solve the problem', orgSn: 'SCNRKD0036950A', orgPn: '13NR0II5L01011', newSn: '', newPn: '13NR0II5L01011', initialSN: '', createDate: '2025-09-12 07:28:30' },
-    { seqNo: '11', claimGroup: '[RLF901] Related Parts Code', claimCode: '[RLF901] Related Parts Code', problemGroup: '[PUB001] Related Parts', problemCode: '[PUB001] Related Parts', subReasonCode: '[R00-2] Replace new parts to solve the problem', actionGroup: '[R] Repair Operation', actionCode: '[R14] Add or replace new parts can solve the problem', orgSn: 'SCNRKD0036950A', orgPn: '13NR0D81L01011', newSn: '', newPn: '13NR0D81L01011', initialSN: '', createDate: '2025-09-12 07:28:30' },
-  ];
+const generateItemStatusData = (productId: number, sn: string): ItemStatus[] => {
+    const statuses = ['KEYIN', 'PRETEST', 'REPAIR', 'WAIT', 'REPAIR', 'FINALTEST', 'SHIP', 'CLOSED'];
+    return statuses.map((status, i) => ({
+      id: (productId -1) * statuses.length + i + 1,
+      sn: sn,
+      status: status,
+      repairResult: i === 2 ? 'Pretest To Repair' : i === 3 ? '[WB16] Wait for quotation review' : '',
+      entryDate: `2025-08-${28 + i} 14:28:32`,
+      entryUser: i % 2 === 0 ? 'JimmyYan' : 'Laney Chiu',
+    }));
+};
 
-  return baseData.map((item, index) => ({
-    ...item,
-    id: `${productId}-${index}`,
-    loc: '',
-    memo: '',
-    action: 'KBO',
-    source: 'REPAIR',
-    engineer: 'Huy Ngo',
-    modifyDate: '2025-09-12 07:29:50',
-    ecnRcnNo: '',
-    technician: '',
-    equipmentNo: 'WISTRON',
-    atpErrorCode: '',
-  }));
-}
+const headerStatusData: HeaderStatus[] = [
+    { id: 1, status: 'PENDING', tranMemo: 'repair-rest', entryDate: '2025-08-21 21:34:40', entryUser: 'Raheim R.' },
+    { id: 2, status: 'APPLY', tranMemo: 'repair-rest', entryDate: '2025-08-21 21:34:40', entryUser: 'Raheim R.' },
+    { id: 3, status: 'ACCEPT', tranMemo: 'repair-rest', entryDate: '2025-08-21 21:34:40', entryUser: 'Raheim R.' },
+    { id: 4, status: 'RECEIVE', tranMemo: '', entryDate: '2025-08-28 14:28:32', entryUser: 'JimmyYan' },
+    { id: 5, status: 'KEYIN', tranMemo: '', entryDate: '2025-08-28 14:28:32', entryUser: 'JimmyYan' },
+    { id: 6, status: 'REPAIR', tranMemo: 'repair-web submitToRepair', entryDate: '2025-08-28 14:28:32', entryUser: 'JimmyYan' },
+    { id: 7, status: 'SHIP', tranMemo: '', entryDate: '2025-09-11 14:31:45', entryUser: 'Huy Ngo' },
+    { id: 8, status: 'CLOSED', tranMemo: '', entryDate: '2025-09-11 14:31:45', entryUser: 'Huy Ngo' },
+];
+
+const quotationTransData: QuotationTrans[] = [
+  { id: 1, createDate: '2025-09-03 05:38:47', status: 'PENDING', createUser: 'Laney Chiu', memo: 'Create Quotation(QUSBVT90024)' },
+  { id: 2, createDate: '2025-09-03 05:39:04', status: 'PROCESSING', createUser: 'Laney Chiu', memo: 'Save Quotation(QUSBVT90024_1)' },
+  { id: 3, createDate: '2025-09-04 05:32:30', status: 'SUBMITTING', createUser: 'Brenda Chao', memo: 'Notify(QUSBVT90024_1)(Mail to brayanchavez69351416@icloud.com)' },
+  { id: 4, createDate: '2025-09-05 10:15:17', status: 'CHECK_OUT', createUser: 'CHARGE_PAYPAL', memo: 'Amount paid' },
+  { id: 5, createDate: '2025-09-05 10:16:05', status: 'CHECK_OUT', createUser: 'CHARGE_PAYPAL', memo: 'Amount paid' },
+  { id: 6, createDate: '2025-09-12 07:30:32', status: 'INV_PRINTED', createUser: 'Huy Ngo', memo: 'Invoice(QUSBVT90024_1)' },
+];
+
+const messageTransData: MessageTrans[] = [
+  { id: 1, createDate: '2025-08-29 07:28:32', messageType: 'EMAIL_en-US_RECEIVE', createUser: 'JimmyYan', transResult: 'SUCCESS', autoManual: 'AUTO', resend: '', transferRmaCenter: '', memo: '45 Los Pinos Rd #13 SANTA FE NM 87507, USA brayanchavez69351416@icloud.com' },
+  { id: 2, createDate: '2025-09-04 05:32:30', messageType: 'Quotation mail by Notify', createUser: 'Brenda Chao', transResult: 'SUCCESS', autoManual: 'MANUAL', resend: '', transferRmaCenter: '', memo: 'brayanchavez69351416@icloud.com' },
+  { id: 3, createDate: '2025-09-12 07:31:45', messageType: 'EMAIL_en-US_SHIP2', createUser: 'Huy Ngo', transResult: 'SUCCESS', autoManual: 'AUTO', resend: '', transferRmaCenter: '', memo: '45 Los Pinos Rd #13 SANTA FE NM 87507, USA brayanchavez69351416@icloud.com' },
+];
+
+const memoTransData: MemoTrans[] = [
+  { id: 1, memoType: 'Customer Memo', sourceSeq: 1, modifyDate: '2025-08-22 07:34:40', modifyUser: 'Raheim R.', memo: '2026-05-21 USBVT81285:Deleted RMA: Email Issue Would like to Utilize ADP? Not Eligible' },
+  { id: 2, memoType: 'Problem Description', sourceSeq: 1, modifyDate: '2025-08-29 07:28:06', modifyUser: 'JimmyYan', memo: 'WARRANTY STATUS:IW PRODUCT ISSUE: Device dropped-Screen bent with chips.' },
+  { id: 3, memoType: 'Repair Solution', sourceSeq: 1, modifyDate: '2025-09-12 07:28:06', modifyUser: 'Huy Ngo', memo: '1. Tech name: Tech 2 2. Tech Diagnosis Steps: CID: case bent, replace LCD, LCD cover, LCD bezel. CID: ...' },
+  { id: 4, memoType: 'repair report note', sourceSeq: 1, modifyDate: '2025-09-12 07:28:06', modifyUser: 'Huy Ngo', memo: 'Device dropped (CID). Replaced LCD-LCD cover and bezel. Keyboard. All function tests passed.' },
+  { id: 5, memoType: 'repair report note', sourceSeq: 1, modifyDate: '2025-09-12 07:30:03', modifyUser: 'Huy Ngo', memo: 'Device dropped (CID). Replaced LCD-LCD cover and bezel. Keyboard. All function tests passed.' },
+];
 
 export const rmaData: RmaData = {
   rmaInfo: {
@@ -275,42 +343,43 @@ USBVT81285: Deleted RMA: Email Issue`,
   },
   products: [
     ...Array.from({ length: 20 }, (_, i) => {
+      const productId = i + 1;
       const statuses: ("CLOSED" | "FINALTEST" | "IN_REPAIR" | "PENDING")[] = ["CLOSED", "FINALTEST", "IN_REPAIR", "PENDING"];
-      const sn = i % 2 === 0 ? `N6NXCV018${100000 + i * 11}D` : `N6NXCV018${100000 + i * 11}G`;
+      const sn = i % 2 === 0 ? `N6NXCV018${100000 + i * 11}D` : `SCNRKD003${6950 + i}A`;
+      const problemDescriptions = [
+        `WARRANTY STATUS: IW\nPRODUCT ISSUE: Device dropped - Screen bent with chips.`,
+        `WARRANTY STATUS: OW\nPRODUCT ISSUE: Unit does not power on. Liquid damage suspected.`,
+        `WARRANTY STATUS: IW\nPRODUCT ISSUE: Keyboard not responding. Several keys are stuck.`,
+        `WARRANTY STATUS: IW\nPRODUCT ISSUE: Battery drains very quickly and overheats during charging.`
+      ];
+      const repairSolutions = [
+          `1. Tech name: Tech ${productId}\n2. Tech Diagnosis Steps:\n   CID: case bent, replace LCD, LCD cover, LCD bezel.\n   Replaced keyboard assembly.\n3. Aging Test (Y/NA): Y\n4. Jig board (Y/NA): N\n5. EC Reset (Y/N/NA): Y\n6. RE-OS (Y/NA): Y`,
+          `1. Tech name: Tech ${productId}\n2. Tech Diagnosis Steps:\n   Liquid damage confirmed on motherboard. Replaced motherboard.\n   Cleaned all internal components.\n3. Aging Test (Y/NA): Y\n4. Jig board (Y/NA): N\n5. EC Reset (Y/N/NA): Y\n6. RE-OS (Y/NA): Y`,
+      ];
+      const newPartNo = `90NR0II5-M00${100 + i}`;
+
       return {
-        id: i + 1,
+        id: productId,
         sn: sn,
         status: statuses[i % statuses.length],
         productType: "GAMING NOTEBOOK (System)",
-        productSN: "SCNRKD00036950A",
-        model: "G614JIR-XS96",
-        partNo: "90NR0IG5-M000S0",
-        warranty: "IW (2026-05-21)",
-        eta: new Date("2026-01-01"),
-        modifyUser: "Robert Chen",
-        modifyDate: "Robert Chen",
-        memo: "",
-        problemDescription: `WARRANTY STATUS: IW
-PRODUCT ISSUE: Device dropped - Screen bent with chips.`,
-        repairSolution: `1. Tech name: Tech 2
-2. Tech Diagnosis Steps:
-   CID: case bent, replace LCD, LCD cover, LCD bezel.
-   CID: KB case has a dent on the left corner, replace keyboard.
-   cosmetic issue, bottom case scratched, no replace.
-3. Aging Test (Y/NA): Y
-4. Jig board (Y/NA): N 
-5. EC Reset (Y/N/NA): Y
-6. RE-OS (Y/NA): Y
-7. RMA SHIM (Y/N/NA): N
-8. CX complaint resolved (Y/N): Y-Replaced all CID parts.
-9. Partial Repair (Y/N): N`,
+        productSN: sn,
+        model: `G${614 + (i%5)}JIR-XS${96 - (i%5)}`,
+        partNo: `90NR0IG5-M000S${i}`,
+        warranty: `IW (2026-05-${21 + (i % 5)})`,
+        eta: new Date(`2026-01-${1 + i}`),
+        modifyUser: i % 2 === 0 ? "Robert Chen" : "Jane Doe",
+        modifyDate: `2025-11-${1 + i}`,
+        memo: i % 3 === 0 ? `Memo for SN ${sn}` : "",
+        problemDescription: problemDescriptions[i % problemDescriptions.length],
+        repairSolution: repairSolutions[i % repairSolutions.length],
         shipInInfo: {
           shippingTypeDesc: 'Mail in/Out',
           forwarder: 'FEDEX_US',
           trackingNo: '791905862250',
           city: 'SANTA FE',
           state: 'NM',
-  country: 'US',
+          country: 'US',
           zip: '87507',
           address: '45 Los Pinos Rd #13\nSANTA FE NM 87507, USA',
         },
@@ -318,52 +387,53 @@ PRODUCT ISSUE: Device dropped - Screen bent with chips.`,
           shippingTypeDesc: 'Mail Out',
           mailInOut: 'Mail Out',
           forwarder: 'FEDEX_US',
-          trackingNo: '884310251916',
-          pickupDateTime: '2025-09-13 05:01:00',
-          deliveredDateTime: '2025-09-16 06:26:00',
+          trackingNo: `8843102519${16 + i}`,
+          pickupDateTime: `2025-09-${13 + (i%3)} 05:01:00`,
+          deliveredDateTime: `2025-09-${16 + (i%3)} 06:26:00`,
           address: '45 Los Pinos Rd #13\nSANTA FE NM 87507, USA',
           city: 'SANTA FE',
           state: 'NM',
           country: 'US',
           zip: '87507',
         },
-        claimCodeList: Array.from({ length: 25 }, (__, j) => ({
-          id: `${i + 1}-${j + 1}`,
+        claimCodeList: Array.from({ length: 5 }, (__, j) => ({
+          id: `${productId}-${j + 1}`,
           seqNo: `00${j + 1}`.slice(-3),
           aiFlag: j % 2 === 0 ? 'N' : 'Y',
           claimType: 'Hardware',
           claimGroup: `CG0${(j % 3) + 1}`,
-          claimCode: `[CODE-${j + 1}] Generic cosmetic or functional issue description that is long enough to wrap or require scrolling.`,
+          claimCode: `[CODE-${productId}-${j + 1}] Generic cosmetic or functional issue description.`,
           frequency: 'Sometimes',
           connectivity: 'N/A',
           scenario: 'During General Use',
-          confirmation: j > 5 ? 'Confirmed' : 'Pending',
-          preOrderProblem: `[NOM0${(j % 5) + 15}] Pre-order problem description goes here which can also be quite long.`
+          confirmation: j > 2 ? 'Confirmed' : 'Pending',
+          preOrderProblem: `[NOM0${(j % 5) + 15}] Pre-order problem description for product ${productId}.`
         })),
         quotation: {
-          quotationInvoice: 'REP-USBVT81287',
-          quotationInvoiceDate: '2026-02-01 22:23:30',
-          itemTotal: 604.16,
+          quotationInvoice: `REP-USBVT81287-${productId}`,
+          quotationInvoiceDate: `2026-02-01 22:23:30`,
+          itemTotal: 604.16 + (i * 10),
           eWasteFee: 0.00,
-          salesTax: 49.48,
-          balanceDue: 653.64,
+          salesTax: 49.48 + (i * 0.5),
+          balanceDue: 653.64 + (i * 10.5),
           items: [
-            { id: '1', serialNo: 'SCNRKD00036950A', partNo: '18010-16023300', partDescription: "LCD 16.0' WQXGA WV", warrantyType: 'IW/CID', qty: 1, unitPrice: 322.12, subtotal: 322.12, discount: 0.00, total: 322.12 },
-            { id: '2', serialNo: 'SCNRKD00036950A', partNo: '90NR0II5-R7AM10', partDescription: 'G614JVR-3C LCD COV', warrantyType: 'IW/CID', qty: 1, unitPrice: 48.65, subtotal: 48.65, discount: 0.00, total: 48.65 },
-            { id: '3', serialNo: 'SCNRKD00036950A', partNo: '90NR0D82-R7B011', partDescription: 'G614JY-2G LCD BEZEL', warrantyType: 'IW/CID', qty: 1, unitPrice: 8.17, subtotal: 8.17, discount: 0.00, total: 8.17 },
-            { id: '4', serialNo: 'SCNRKD00036950A', partNo: '90NR0II5-R31US1', partDescription: 'G614JVR-3C K/B_(US)', warrantyType: 'IW/CID', qty: 1, unitPrice: 145.22, subtotal: 145.22, discount: 0.00, total: 145.22 },
-            { id: '5', serialNo: 'SCNRKD00036950A', partNo: 'ACX01-000300NR', partDescription: 'CSC LABOR FEE', warrantyType: 'IW/CID', qty: 1, unitPrice: 60.00, subtotal: 60.00, discount: 0.00, total: 60.00 },
-            { id: '6', serialNo: 'SCNRKD00036950A', partNo: 'ACX01-000200NR', partDescription: 'CSC SHIPPING FEE', warrantyType: 'IW/CID', qty: 1, unitPrice: 20.00, subtotal: 20.00, discount: 0.00, total: 20.00 },
+            { id: '1', serialNo: sn, partNo: '18010-16023300', partDescription: "LCD 16.0' WQXGA WV", warrantyType: 'IW/CID', qty: 1, unitPrice: 322.12, subtotal: 322.12, discount: 0.00, total: 322.12 },
+            { id: '2', serialNo: sn, partNo: newPartNo, partDescription: 'G614JVR-3C LCD COV', warrantyType: 'IW/CID', qty: 1, unitPrice: 48.65, subtotal: 48.65, discount: 0.00, total: 48.65 },
+            { id: '3', serialNo: sn, partNo: 'ACX01-000300NR', partDescription: 'CSC LABOR FEE', warrantyType: 'IW/CID', qty: 1, unitPrice: 60.00 + i, subtotal: 60.00 + i, discount: 0.00, total: 60.00 + i },
           ]
         },
-        kboData: generateKboData(i),
-        repairDetailData: generateRepairDetailData(i + 1),
+        kboData: generateKboData(productId, sn),
+        repairDetailData: generateRepairDetailData(productId, sn),
         finalTest: [
-          { task: 'WTP', taskResult: 'PASS', taskResultDescription: 'WTP task is DONE.', uploadDate: '2025-09-12 07:07:29', systemCheck: 'Finished', bypassReason: '', action: '' },
+          { task: 'WTP', taskResult: i % 3 === 0 ? 'FAIL' : 'PASS', taskResultDescription: i % 3 === 0 ? 'WTP task FAILED at step 3.' : 'WTP task is DONE.', uploadDate: `2025-09-12 07:07:29`, systemCheck: 'Finished', bypassReason: '', action: '' },
         ],
+        itemStatusData: generateItemStatusData(productId, sn),
       };
     }),
   ],
+  headerStatusData,
+  itemStatusData: [], // This will be populated by the selected product
+  quotationTransData,
+  messageTransData,
+  memoTransData,
 };
-
-export type RmaData = typeof rmaData;
