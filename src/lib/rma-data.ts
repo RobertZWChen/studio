@@ -168,6 +168,16 @@ export interface ItemStatus {
   entryUser: string;
 }
 
+export interface BusinessLogItem {
+    id: string;
+    time: string;
+    operator: string;
+    operating: string;
+    operatingUnit: string;
+    manipulateObjects: string;
+    description: string;
+}
+
 export interface Product {
   id: number;
   sn: string;
@@ -191,6 +201,7 @@ export interface Product {
   quotation: RepairQuotation;
   finalTest: FinalTestItem[];
   itemStatusData: ItemStatus[];
+  businessLogData: BusinessLogItem[];
 }
 
 export interface HeaderStatus { id: number; status: string; tranMemo: string; entryDate: string; entryUser: string; }
@@ -276,6 +287,49 @@ const generateItemStatusData = (productId: number, sn: string): ItemStatus[] => 
       entryDate: `2025-08-${28 + i} 14:28:32`,
       entryUser: i % 2 === 0 ? 'JimmyYan' : 'Laney Chiu',
     }));
+};
+
+const generateBusinessLogData = (productId: number, sn: string): BusinessLogItem[] => {
+    const operators = ["Agent-Smith", "Tech-01", "Tech-02", "John Doe", "Jane Doe", "Robert Chen", "JimmyYan", "Huy Ngo"];
+    
+    const logs = [];
+    logs.push({
+        id: `${productId}-1`,
+        time: `2024-07-15 11:45:03`,
+        operator: operators[productId % 4],
+        operating: 'Create RMA',
+        operatingUnit: `RMA-202407-00${productId}`,
+        manipulateObjects: sn,
+        description: `RMA created for customer for SN ${sn}.`
+    });
+    logs.push({
+        id: `${productId}-2`,
+        time: `2024-07-16 09:00:21`,
+        operator: operators[((productId + 1) % 4) + 4],
+        operating: 'Start Repair',
+        operatingUnit: `RMA-202407-00${productId}`,
+        manipulateObjects: sn,
+        description: 'Began diagnostics.'
+    });
+     logs.push({
+        id: `${productId}-3`,
+        time: `2024-07-21 15:30:12`,
+        operator: operators[((productId + 2) % 4) + 4],
+        operating: 'Final Test',
+        operatingUnit: `RMA-202407-00${productId}`,
+        manipulateObjects: sn,
+        description: 'All tests passed.'
+    });
+    logs.push({
+        id: `${productId}-4`,
+        time: `2024-07-22 10:05:00`,
+        operator: operators[(productId + 3) % 4],
+        operating: 'Update Status',
+        operatingUnit: `RMA-202407-00${productId}`,
+        manipulateObjects: sn,
+        description: 'Status changed to Case Closed'
+    });
+    return logs;
 };
 
 const headerStatusData: HeaderStatus[] = [
@@ -444,6 +498,7 @@ USBVT81285: Deleted RMA: Email Issue`,
           { task: 'WTP', taskResult: i % 3 === 0 ? 'FAIL' : 'PASS', taskResultDescription: i % 3 === 0 ? 'WTP task FAILED at step 3.' : 'WTP task is DONE.', uploadDate: `2025-09-12 07:07:29`, systemCheck: 'Finished', bypassReason: '', action: '' },
         ],
         itemStatusData: generateItemStatusData(productId, sn),
+        businessLogData: generateBusinessLogData(productId, sn),
       };
     }),
   ],

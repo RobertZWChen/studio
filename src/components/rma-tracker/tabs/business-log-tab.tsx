@@ -4,15 +4,14 @@ import { GroupBox } from "../group-box";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Button } from "@/components/ui/button";
+import type { Product } from "@/lib/rma-data";
 
-const logData = [
-    { time: "2024-07-22 10:05:00", operator: "Agent-Smith", operating: "Update Status", operatingUnit: "RMA-202407-001", manipulateObjects: "SN20240001", description: "Status changed to Case Closed" },
-    { time: "2024-07-21 15:30:12", operator: "Tech-02", operating: "Final Test", operatingUnit: "RMA-202407-001", manipulateObjects: "SN20240001", description: "All tests passed." },
-    { time: "2024-07-16 09:00:21", operator: "Tech-01", operating: "Start Repair", operatingUnit: "RMA-202407-001", manipulateObjects: "SN20240001", description: "Began diagnostics." },
-    { time: "2024-07-15 11:45:03", operator: "John Doe", operating: "Create RMA", operatingUnit: "RMA-202407-001", manipulateObjects: "", description: "RMA created for customer ACME Corp." },
-];
+interface BusinessLogTabProps {
+  selectedProduct: Product;
+}
 
-export function BusinessLogTab() {
+export function BusinessLogTab({ selectedProduct }: BusinessLogTabProps) {
+  const logData = selectedProduct.businessLogData;
   return (
     <ScrollArea className="h-full">
       <div className="p-4">
@@ -30,8 +29,8 @@ export function BusinessLogTab() {
                       </TableRow>
                   </TableHeader>
                   <TableBody>
-                      {logData.map((log, index) => (
-                          <TableRow key={index}>
+                      {logData.map((log) => (
+                          <TableRow key={log.id}>
                               <TableCell>{log.time}</TableCell>
                               <TableCell>
                                   <Button variant="link" className="p-0 text-primary">{log.operator}</Button>

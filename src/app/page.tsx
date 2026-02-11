@@ -59,7 +59,7 @@ export default function RmaTrackerPage() {
       case "Support Site":
         return <SupportSiteTab rmaData={data} selectedProduct={selectedProduct} />;
       case "Business Log":
-        return <BusinessLogTab />;
+        return <BusinessLogTab selectedProduct={selectedProduct} />;
       default:
         return null;
     }
