@@ -14,35 +14,39 @@ const logData = [
 
 export function BusinessLogTab() {
   return (
-    <GroupBox title="Business Log" contentClassName="p-0">
-        <ScrollArea className="h-[70vh] border-t">
-            <Table>
-                <TableHeader>
-                    <TableRow>
-                        <TableHead>Time</TableHead>
-                        <TableHead>Operator</TableHead>
-                        <TableHead>Operating</TableHead>
-                        <TableHead>Operating Unit</TableHead>
-                        <TableHead>Manipulate Objects</TableHead>
-                        <TableHead>Description</TableHead>
-                    </TableRow>
-                </TableHeader>
-                <TableBody>
-                    {logData.map((log, index) => (
-                        <TableRow key={index}>
-                            <TableCell>{log.time}</TableCell>
-                            <TableCell>
-                                <Button variant="link" className="p-0 text-primary">{log.operator}</Button>
-                            </TableCell>
-                            <TableCell>{log.operating}</TableCell>
-                            <TableCell>{log.operatingUnit}</TableCell>
-                            <TableCell>{log.manipulateObjects}</TableCell>
-                            <TableCell>{log.description}</TableCell>
-                        </TableRow>
-                    ))}
-                </TableBody>
-            </Table>
-        </ScrollArea>
-    </GroupBox>
+    <ScrollArea className="h-full">
+      <div className="p-4">
+        <GroupBox title="Business Log" contentClassName="p-0">
+            <div className="border-t">
+              <Table>
+                  <TableHeader>
+                      <TableRow>
+                          <TableHead>Time</TableHead>
+                          <TableHead>Operator</TableHead>
+                          <TableHead>Operating</TableHead>
+                          <TableHead>Operating Unit</TableHead>
+                          <TableHead>Manipulate Objects</TableHead>
+                          <TableHead>Description</TableHead>
+                      </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                      {logData.map((log, index) => (
+                          <TableRow key={index}>
+                              <TableCell>{log.time}</TableCell>
+                              <TableCell>
+                                  <Button variant="link" className="p-0 text-primary">{log.operator}</Button>
+                              </TableCell>
+                              <TableCell>{log.operating}</TableCell>
+                              <TableCell>{log.operatingUnit}</TableCell>
+                              <TableCell>{log.manipulateObjects}</TableCell>
+                              <TableCell>{log.description}</TableCell>
+                          </TableRow>
+                      ))}
+                  </TableBody>
+              </Table>
+            </div>
+        </GroupBox>
+      </div>
+    </ScrollArea>
   );
 }

@@ -12,39 +12,43 @@ const tableData = [
 
 export function SupportSiteTab() {
   return (
-    <GroupBox title="Support Site View" contentClassName="p-0">
-        <ScrollArea className="h-[70vh] border-t">
-            <Table>
-                <TableHeader>
-                    <TableRow>
-                        <TableHead>Item</TableHead>
-                        <TableHead>RMA No.</TableHead>
-                        <TableHead>Serial Number</TableHead>
-                        <TableHead>Product</TableHead>
-                        <TableHead>Receive Date</TableHead>
-                        <TableHead>Complete Date</TableHead>
-                        <TableHead>Repair Status</TableHead>
-                        <TableHead>Forwarder (IN / OUT)</TableHead>
-                        <TableHead>Tracking No. (IN / OUT)</TableHead>
-                    </TableRow>
-                </TableHeader>
-                <TableBody>
-                    {tableData.map((row) => (
-                        <TableRow key={row.item}>
-                            <TableCell>{row.item}</TableCell>
-                            <TableCell>{row.rmaNo}</TableCell>
-                            <TableCell>{row.serialNumber}</TableCell>
-                            <TableCell>{row.product}</TableCell>
-                            <TableCell>{row.receiveDate}</TableCell>
-                            <TableCell>{row.completeDate}</TableCell>
-                            <TableCell>{row.repairStatus}</TableCell>
-                            <TableCell>{row.forwarderIn} / {row.forwarderOut}</TableCell>
-                            <TableCell>{row.trackingNoIn} / {row.trackingNoOut}</TableCell>
-                        </TableRow>
-                    ))}
-                </TableBody>
-            </Table>
-        </ScrollArea>
-    </GroupBox>
+    <ScrollArea className="h-full">
+      <div className="p-4">
+        <GroupBox title="Support Site View" contentClassName="p-0">
+            <div className="border-t">
+              <Table>
+                  <TableHeader>
+                      <TableRow>
+                          <TableHead>Item</TableHead>
+                          <TableHead>RMA No.</TableHead>
+                          <TableHead>Serial Number</TableHead>
+                          <TableHead>Product</TableHead>
+                          <TableHead>Receive Date</TableHead>
+                          <TableHead>Complete Date</TableHead>
+                          <TableHead>Repair Status</TableHead>
+                          <TableHead>Forwarder (IN / OUT)</TableHead>
+                          <TableHead>Tracking No. (IN / OUT)</TableHead>
+                      </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                      {tableData.map((row) => (
+                          <TableRow key={row.item}>
+                              <TableCell>{row.item}</TableCell>
+                              <TableCell>{row.rmaNo}</TableCell>
+                              <TableCell>{row.serialNumber}</TableCell>
+                              <TableCell>{row.product}</TableCell>
+                              <TableCell>{row.receiveDate}</TableCell>
+                              <TableCell>{row.completeDate}</TableCell>
+                              <TableCell>{row.repairStatus}</TableCell>
+                              <TableCell>{row.forwarderIn} / {row.forwarderOut}</TableCell>
+                              <TableCell>{row.trackingNoIn} / {row.trackingNoOut}</TableCell>
+                          </TableRow>
+                      ))}
+                  </TableBody>
+              </Table>
+            </div>
+        </GroupBox>
+      </div>
+    </ScrollArea>
   );
 }
