@@ -215,14 +215,23 @@ const generateKboData = (productId: number, sn: string): KboItem[] => {
         { status: 'OPEN', reqType: 'WEB_REPLACE', charge: 'N', kboCharge: 'N', orderType: 'SYS', newPn: '13NR0D90L02011', newPnDesc: 'G634JY LCD ADHESIVE PAN', orgPn: '13NR0D90L02011', orgPnDesc: 'G634JY LCD ADHESIVE PAN', orgSn: sn, claimGroup: 'A31B32', claimCode: 'B02', biosKey: 'Y', csn: '', kpType: 'BIOS', cidOowMbRepair: '', orderFrom: '', group: 'B', cancelReason: 'Out of stock'},
     ];
   
-    return kboBaseData.map((item, i) => ({
-        ...item,
-        id: `${productId}-${i}`,
-        seqNo: `${i + 1}`,
-        newSn: i === 0 ? `NEWSN${productId}` : '',
-        kboNo: `CHEMUSA-2212-T90${208434 + productId + i}`,
-        orderId: `T90${208434 + productId + i}`,
-    }));
+    const items: KboItem[] = [];
+    for (let i = 0; i < 20; i++) {
+        const baseItem = kboBaseData[i % kboBaseData.length];
+        items.push({
+            ...baseItem,
+            id: `${productId}-${i}`,
+            seqNo: `${i + 1}`,
+            newSn: i % 3 === 0 ? `NEWSN${productId}-${i}` : '',
+            orgSn: i % 2 === 0 ? sn : `OLDSN-${productId}-${i}`,
+            kboNo: `CHEMUSA-2212-T90${208434 + productId + i}`,
+            orderId: `T90${208434 + productId + i}`,
+            status: i % 4 === 0 ? 'CANCELED' : baseItem.status,
+            group: i % 3 === 0 ? 'A' : i % 3 === 1 ? 'B' : 'C',
+            cancelReason: i % 4 === 0 ? 'Customer request' : baseItem.cancelReason
+        });
+    }
+    return items;
 };
   
 const generateRepairDetailData = (productId: number, sn: string): RepairDetailItem[] => {
@@ -231,23 +240,30 @@ const generateRepairDetailData = (productId: number, sn: string): RepairDetailIt
       { claimGroup: '[RLF901] Related Parts Code', claimCode: '[RLF901] Related Parts Code', problemGroup: '[PUB001] Related Parts', problemCode: '[PUB001] Related Parts', subReasonCode: '[R00-2] Replace new parts to solve the problem', actionGroup: '[R] Repair Operation', actionCode: '[R14] Add or replace new parts can solve the problem', orgPn: '13NR0D90L02011', newPn: '13NR0D90L02011', initialSN: '', engineer: 'Laney Chiu' },
     ];
   
-    return baseData.map((item, index) => ({
-      ...item,
-      id: `${productId}-${index}`,
-      seqNo: `${index + 1}`,
-      orgSn: sn,
-      newSn: index === 0 ? `NEWSN-RP-${productId}`: '',
-      loc: `LOC${productId}`,
-      memo: `Repair memo for ${sn}`,
-      action: 'KBO',
-      source: 'REPAIR',
-      createDate: `2025-09-${12 + index} 07:28:27`,
-      modifyDate: `2025-09-${12 + index} 07:29:50`,
-      ecnRcnNo: `ECN-${productId}`,
-      technician: `Tech ${index + 1}`,
-      equipmentNo: 'WISTRON',
-      atpErrorCode: '',
-    }));
+    const items: RepairDetailItem[] = [];
+    for (let i = 0; i < 20; i++) {
+        const baseItem = baseData[i % baseData.length];
+        const engineers = ['Huy Ngo', 'Laney Chiu', 'JimmyYan', 'Robert Chen', 'Jane Doe'];
+        items.push({
+            ...baseItem,
+            id: `${productId}-${i}`,
+            seqNo: `${i + 1}`,
+            orgSn: sn,
+            newSn: i % 2 === 0 ? `NEWSN-RP-${productId}-${i}`: '',
+            loc: `LOC${productId}-${i}`,
+            memo: `Repair memo for ${sn}, item ${i+1}`,
+            action: i % 3 === 0 ? 'KBO' : 'REPAIR',
+            source: 'REPAIR',
+            createDate: `2025-09-${(12 + i % 15) + 1} 07:28:27`,
+            modifyDate: `2025-09-${(12 + i % 15) + 1} 07:29:50`,
+            ecnRcnNo: `ECN-${productId}-${i}`,
+            technician: `Tech ${i + 1}`,
+            equipmentNo: i % 2 === 0 ? 'WISTRON' : 'PEGATRON',
+            atpErrorCode: i % 5 === 0 ? `E${100+i}` : '',
+            engineer: engineers[i % engineers.length]
+        });
+    }
+    return items;
 };
 
 const generateItemStatusData = (productId: number, sn: string): ItemStatus[] => {

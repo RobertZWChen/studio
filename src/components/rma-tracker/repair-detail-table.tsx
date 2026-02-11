@@ -14,8 +14,7 @@ interface RepairDetailTableProps {
 export function RepairDetailTable({ product }: RepairDetailTableProps) {
   return (
     <GroupBox title="Repair Detail List" contentClassName="p-0" collapsible={true}>
-      <ScrollArea className="w-full border-t">
-        <div className="max-h-72 overflow-auto">
+      <ScrollArea className="h-72 w-full border-t">
           <table className={cn("w-full caption-bottom text-sm min-w-[4000px] whitespace-nowrap")}>
             <TableHeader className="sticky top-0 z-10 bg-muted">
               <TableRow className="hover:bg-muted">
@@ -80,7 +79,6 @@ export function RepairDetailTable({ product }: RepairDetailTableProps) {
               ))}
             </TableBody>
           </table>
-        </div>
         <ScrollBar orientation="horizontal" />
       </ScrollArea>
     </GroupBox>
