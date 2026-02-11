@@ -8,6 +8,7 @@ import { format } from "date-fns";
 
 interface SupportSiteTabProps {
   rmaData: RmaData;
+  selectedProduct: Product;
 }
 
 const formatReceiveDate = (rmaData: RmaData) => {
@@ -42,7 +43,7 @@ const maskSn = (sn: string) => {
     return `*******${sn.substring(7)}`;
 }
 
-export function SupportSiteTab({ rmaData }: SupportSiteTabProps) {
+export function SupportSiteTab({ rmaData, selectedProduct }: SupportSiteTabProps) {
   const receiveDate = formatReceiveDate(rmaData);
 
   return (
@@ -65,28 +66,28 @@ export function SupportSiteTab({ rmaData }: SupportSiteTabProps) {
                       </TableRow>
                   </TableHeader>
                   <TableBody>
-                      {rmaData.products.map((product, index) => (
-                          <TableRow key={product.id}>
-                              <TableCell>{index + 1}</TableCell>
+                      {selectedProduct && (
+                          <TableRow key={selectedProduct.id}>
+                              <TableCell>1</TableCell>
                               <TableCell>{rmaData.rmaInfo.rmaNo}</TableCell>
-                              <TableCell>{maskSn(product.sn)}</TableCell>
+                              <TableCell>{maskSn(selectedProduct.sn)}</TableCell>
                               <TableCell>
                                   <div>[Gaming NB]</div>
-                                  <div>{product.model}</div>
+                                  <div>{selectedProduct.model}</div>
                               </TableCell>
                               <TableCell>{receiveDate}</TableCell>
-                              <TableCell>{formatCompleteDate(product)}</TableCell>
-                              <TableCell>{getRepairStatusText(product.status)}</TableCell>
+                              <TableCell>{formatCompleteDate(selectedProduct)}</TableCell>
+                              <TableCell>{getRepairStatusText(selectedProduct.status)}</TableCell>
                               <TableCell>
-                                <div>IN: {product.shipInInfo.forwarder}</div>
-                                {product.status === 'CLOSED' && <div>OUT: {product.shipOutInfo.forwarder}</div>}
+                                <div>IN: {selectedProduct.shipInInfo.forwarder}</div>
+                                {selectedProduct.status === 'CLOSED' && <div>OUT: {selectedProduct.shipOutInfo.forwarder}</div>}
                               </TableCell>
                               <TableCell>
-                                <div>IN: {product.shipInInfo.trackingNo}</div>
-                                {product.status === 'CLOSED' && <div>OUT: {product.shipOutInfo.trackingNo}</div>}
+                                <div>IN: {selectedProduct.shipInInfo.trackingNo}</div>
+                                {selectedProduct.status === 'CLOSED' && <div>OUT: {selectedProduct.shipOutInfo.trackingNo}</div>}
                               </TableCell>
                           </TableRow>
-                      ))}
+                      )}
                   </TableBody>
               </Table>
             </div>
