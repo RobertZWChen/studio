@@ -60,7 +60,7 @@ export function RmaStatusTab({ data, selectedProduct, onSelectProduct, onOpenMod
             <CollapseHandle isCollapsed={isSerialPanelCollapsed} onClick={() => setIsSerialPanelCollapsed(!isSerialPanelCollapsed)} />
             
             <main className="flex-1 overflow-y-auto p-4 scroll-smooth">
-                {/* Timeline Navigation - Clean background, sticky */}
+                {/* Timeline Navigation - Sticky and contained */}
                 <div className="sticky top-0 z-30 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 -mx-4 px-4 pb-4 pt-2 mb-4 border-b-2 border-black/10 shadow-sm">
                     <TimelineNav />
                 </div>
@@ -77,7 +77,7 @@ export function RmaStatusTab({ data, selectedProduct, onSelectProduct, onOpenMod
                     >
                         <h3 className="text-lg pl-2">RMA Info</h3>
                         <div className="flex items-center">
-                            {isInfoSectionOpen ? <ChevronUp className="h-5 w-5" /> : <ChevronDown className="h-5 w-5" />}
+                            {isInfoSectionOpen ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
                         </div>
                     </CollapsibleTrigger>
                     <CollapsibleContent>
