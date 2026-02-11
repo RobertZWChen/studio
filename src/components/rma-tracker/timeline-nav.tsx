@@ -1,6 +1,5 @@
 "use client";
 
-import { ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const steps = [
@@ -24,25 +23,30 @@ export function TimelineNav() {
   };
 
   return (
-    <div className="bg-card border-heavy rounded-lg p-3 shadow-sm overflow-x-auto mb-6">
-      <div className="flex items-center justify-between min-w-[900px] px-2">
+    <div className="w-full py-3 overflow-x-auto scrollbar-hide">
+      <div className="flex items-center justify-between min-w-[1000px] px-10">
         {steps.map((step, index) => (
           <div key={step.id} className="flex items-center flex-1 last:flex-none">
             <button
               onClick={() => handleScroll(step.id)}
-              className="flex flex-col items-center group transition-transform active:scale-95 shrink-0"
+              className="flex flex-col items-center group transition-all shrink-0 relative"
             >
-              <div className="h-6 w-6 rounded-full border-2 border-primary bg-background group-hover:bg-primary transition-colors flex items-center justify-center">
+              {/* The Circle */}
+              <div className="h-6 w-6 rounded-full border-2 border-primary bg-background group-hover:bg-primary transition-colors flex items-center justify-center z-10">
                 <div className="h-2 w-2 rounded-full bg-primary group-hover:bg-background" />
               </div>
-              <span className="text-[10px] font-bold mt-1 text-center whitespace-nowrap text-muted-foreground group-hover:text-primary">
+              
+              {/* The Label (Below the circle) */}
+              <span className="text-[10px] font-bold mt-2 text-center whitespace-nowrap text-muted-foreground group-hover:text-primary transition-colors uppercase tracking-tight">
                 {step.label}
               </span>
             </button>
+            
+            {/* The Connecting Line & Arrow */}
             {index < steps.length - 1 && (
-              <div className="flex-1 flex items-center justify-center px-1">
-                <div className="h-[2px] bg-muted w-full relative">
-                  <ChevronRight className="absolute -top-[9px] left-1/2 -translate-x-1/2 h-5 w-5 text-muted-foreground" />
+              <div className="flex-1 flex items-center justify-center px-1 -mt-6">
+                <div className="h-[2px] bg-primary/20 w-full relative flex items-center justify-end">
+                  <div className="w-0 h-0 border-t-[4px] border-t-transparent border-b-[4px] border-b-transparent border-l-[6px] border-l-primary/40" />
                 </div>
               </div>
             )}

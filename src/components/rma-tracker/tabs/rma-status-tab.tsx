@@ -60,8 +60,8 @@ export function RmaStatusTab({ data, selectedProduct, onSelectProduct, onOpenMod
             <CollapseHandle isCollapsed={isSerialPanelCollapsed} onClick={() => setIsSerialPanelCollapsed(!isSerialPanelCollapsed)} />
             
             <main className="flex-1 overflow-y-auto p-4 scroll-smooth">
-                {/* Timeline Navigation */}
-                <div className="sticky top-0 z-30 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 -mx-4 px-4 pb-2 pt-1 mb-4 border-b border-black/5">
+                {/* Timeline Navigation - Clean background, sticky */}
+                <div className="sticky top-0 z-30 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 -mx-4 px-4 pb-4 pt-2 mb-4 border-b-2 border-black/10 shadow-sm">
                     <TimelineNav />
                 </div>
 
@@ -69,7 +69,7 @@ export function RmaStatusTab({ data, selectedProduct, onSelectProduct, onOpenMod
                     id="section-rma-info"
                     open={isInfoSectionOpen} 
                     onOpenChange={setIsInfoSectionOpen} 
-                    className="border-heavy rounded-lg bg-card shadow mb-4 scroll-mt-28"
+                    className="border-heavy rounded-lg bg-card shadow mb-4 scroll-mt-32"
                 >
                     <CollapsibleTrigger 
                         className="flex w-full items-center justify-between bg-muted rounded-t-md border-b-2 border-black p-2 font-bold cursor-pointer" 
@@ -91,31 +91,31 @@ export function RmaStatusTab({ data, selectedProduct, onSelectProduct, onOpenMod
                 <EtaBlock product={selectedProduct} />
 
                 <div className="flex flex-col gap-4 mt-4">
-                    <div id="section-repair-info" className="scroll-mt-28">
+                    <div id="section-repair-info" className="scroll-mt-32">
                         <RepairInfoSection 
                             product={selectedProduct} 
                             onOpenModal={(title, content) => onOpenModal(title, textModalContent(content))} 
                         />
                     </div>
-                    <div id="section-claim-code" className="scroll-mt-28">
+                    <div id="section-claim-code" className="scroll-mt-32">
                         <ClaimCodeList product={selectedProduct} />
                     </div>
-                    <div id="section-ship-in" className="scroll-mt-28">
+                    <div id="section-ship-in" className="scroll-mt-32">
                         <ShipInInfo shippingInfo={selectedProduct.shipInInfo} />
                     </div>
-                    <div id="section-quotation" className="scroll-mt-28">
+                    <div id="section-quotation" className="scroll-mt-32">
                         <RepairQuotation product={selectedProduct} onOpenModal={onOpenModal} />
                     </div>
-                    <div id="section-kbo" className="scroll-mt-28">
+                    <div id="section-kbo" className="scroll-mt-32">
                         <KboTable product={selectedProduct} />
                     </div>
-                    <div id="section-repair-detail" className="scroll-mt-28">
+                    <div id="section-repair-detail" className="scroll-mt-32">
                         <RepairDetailTable product={selectedProduct} />
                     </div>
-                    <div id="section-final-test" className="scroll-mt-28">
+                    <div id="section-final-test" className="scroll-mt-32">
                         <FinalTest product={selectedProduct} />
                     </div>
-                    <div id="section-ship-out" className="scroll-mt-28">
+                    <div id="section-ship-out" className="scroll-mt-32">
                         <ShipOutInfo shippingInfo={selectedProduct.shipOutInfo} />
                     </div>
                 </div>
