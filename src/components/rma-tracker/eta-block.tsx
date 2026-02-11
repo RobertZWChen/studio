@@ -29,12 +29,14 @@ export function EtaBlock({ product }: EtaBlockProps) {
 
     return (
         <div className="border-heavy rounded-lg bg-card p-3 flex items-center justify-between flex-wrap gap-x-6 gap-y-3 mb-4">
-            <SummaryItem 
-                label="Estimate Repair Completion (ETA)" 
-                value={format(product.eta, 'yyyy-MM-dd')} 
-                icon={<CalendarDays className="h-6 w-6 text-primary"/>}
-                valueClassName="font-bold"
-            />
+            <div className="bg-primary/10 px-4 py-2 rounded-lg border border-primary/20 shadow-sm transition-all hover:bg-primary/15">
+                <SummaryItem 
+                    label="Estimate Repair Completion (ETA)" 
+                    value={format(product.eta, 'yyyy-MM-dd')} 
+                    icon={<CalendarDays className="h-6 w-6 text-primary"/>}
+                    valueClassName="font-bold text-lg text-primary"
+                />
+            </div>
              <SummaryItem 
                 label="Modify User" 
                 value={product.modifyUser}
