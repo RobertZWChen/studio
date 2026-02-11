@@ -1,3 +1,4 @@
+
 "use client";
 
 import { cn } from "@/lib/utils";
@@ -23,32 +24,37 @@ export function TimelineNav() {
   };
 
   return (
-    <div className="w-full py-2 px-2">
-      <div className="flex items-start w-full">
+    <div className="w-full py-2">
+      <div className="flex items-start w-full relative">
+        {/* Background connector line for consistent spacing */}
+        <div className="absolute top-[10px] left-[calc(50%/9)] right-[calc(50%/9)] h-[2px] bg-primary/20 z-0" />
+        
         {steps.map((step, index) => (
-          <div key={step.id} className={cn("flex flex-col items-center", index < steps.length - 1 ? "flex-1" : "flex-none")}>
-            <div className="flex items-center w-full">
-              {/* Step Circle */}
+          <div key={step.id} className="flex-1 flex flex-col items-center group relative z-10">
+            <div className="flex items-center w-full justify-center">
+              {/* Point Circle */}
               <button
                 onClick={() => handleScroll(step.id)}
-                className="group flex flex-col items-center shrink-0 relative focus:outline-none"
+                className="flex flex-col items-center shrink-0 relative focus:outline-none"
               >
-                <div className="h-5 w-5 rounded-full border-2 border-primary bg-background group-hover:bg-primary transition-colors flex items-center justify-center z-10 shadow-sm">
+                <div className="h-5 w-5 rounded-full border-2 border-primary bg-background group-hover:bg-primary transition-colors flex items-center justify-center shadow-sm">
                   <div className="h-1.5 w-1.5 rounded-full bg-primary group-hover:bg-background" />
                 </div>
               </button>
 
-              {/* Connecting Line & Arrow */}
+              {/* Arrow Indicator (only if not the last item) */}
               {index < steps.length - 1 && (
-                <div className="flex-1 h-[2px] bg-primary/30 mx-0 relative flex items-center justify-end">
-                   <div className="w-0 h-0 border-t-[3px] border-t-transparent border-b-[3px] border-b-transparent border-l-[5px] border-l-primary/50 translate-x-[2px]" />
-                </div>
+                 <div className="absolute left-[calc(50%+10px)] right-[calc(-50%+10px)] flex items-center justify-center top-[10px]">
+                    <div className="w-full h-[2px] bg-primary/40 flex items-center justify-end">
+                        <div className="w-0 h-0 border-t-[3px] border-t-transparent border-b-[3px] border-b-transparent border-l-[5px] border-l-primary/60" />
+                    </div>
+                 </div>
               )}
             </div>
 
-            {/* Label - Positioned below the circle */}
-            <div className="w-full flex justify-start -ml-2.5 mt-2">
-              <span className="text-[9px] font-bold text-center text-muted-foreground uppercase tracking-tighter leading-tight max-w-[60px] break-words">
+            {/* Label centered under circle */}
+            <div className="mt-2 px-1">
+              <span className="text-[9px] font-bold text-center text-muted-foreground uppercase tracking-tighter leading-tight block max-w-[65px] group-hover:text-primary transition-colors">
                 {step.label}
               </span>
             </div>

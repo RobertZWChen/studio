@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -59,64 +60,66 @@ export function RmaStatusTab({ data, selectedProduct, onSelectProduct, onOpenMod
             </aside>
             <CollapseHandle isCollapsed={isSerialPanelCollapsed} onClick={() => setIsSerialPanelCollapsed(!isSerialPanelCollapsed)} />
             
-            <main className="flex-1 overflow-y-auto p-4 scroll-smooth">
-                {/* Timeline Navigation - Sticky and contained */}
-                <div className="sticky top-0 z-30 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 -mx-4 px-4 pb-4 pt-2 mb-4 border-b-2 border-black/10 shadow-sm">
+            <main className="flex-1 overflow-y-auto scroll-smooth">
+                {/* Timeline Navigation - Fixed/Sticky at the absolute top of the scroll container */}
+                <div className="sticky top-0 z-30 bg-background border-b-2 border-black px-4 py-2 shadow-md">
                     <TimelineNav />
                 </div>
 
-                <Collapsible 
-                    id="section-rma-info"
-                    open={isInfoSectionOpen} 
-                    onOpenChange={setIsInfoSectionOpen} 
-                    className="border-heavy rounded-lg bg-card shadow mb-4 scroll-mt-32"
-                >
-                    <CollapsibleTrigger 
-                        className="flex w-full items-center justify-between bg-muted rounded-t-md border-b-2 border-black p-2 font-bold cursor-pointer" 
-                        onClick={() => setIsInfoSectionOpen((prev) => !prev)}
+                <div className="p-4">
+                    <Collapsible 
+                        id="section-rma-info"
+                        open={isInfoSectionOpen} 
+                        onOpenChange={setIsInfoSectionOpen} 
+                        className="border-heavy rounded-lg bg-card shadow mb-4 scroll-mt-32"
                     >
-                        <h3 className="text-lg pl-2">RMA Info</h3>
-                        <div className="flex items-center">
-                            {isInfoSectionOpen ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
-                        </div>
-                    </CollapsibleTrigger>
-                    <CollapsibleContent>
-                        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 p-4">
-                            <RmaInfoGroup rmaInfo={data.rmaInfo} onOpenModal={onOpenModal} />
-                            <CustomerInfoGroup customerInfo={data.customerInfo} />
-                        </div>
-                    </CollapsibleContent>
-                </Collapsible>
-                
-                <EtaBlock product={selectedProduct} />
+                        <CollapsibleTrigger 
+                            className="flex w-full items-center justify-between bg-muted rounded-t-md border-b-2 border-black p-2 font-bold cursor-pointer" 
+                            onClick={() => setIsInfoSectionOpen((prev) => !prev)}
+                        >
+                            <h3 className="text-lg pl-2">RMA Info</h3>
+                            <div className="flex items-center">
+                                {isInfoSectionOpen ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
+                            </div>
+                        </CollapsibleTrigger>
+                        <CollapsibleContent>
+                            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 p-4">
+                                <RmaInfoGroup rmaInfo={data.rmaInfo} onOpenModal={onOpenModal} />
+                                <CustomerInfoGroup customerInfo={data.customerInfo} />
+                            </div>
+                        </CollapsibleContent>
+                    </Collapsible>
+                    
+                    <EtaBlock product={selectedProduct} />
 
-                <div className="flex flex-col gap-4 mt-4">
-                    <div id="section-repair-info" className="scroll-mt-32">
-                        <RepairInfoSection 
-                            product={selectedProduct} 
-                            onOpenModal={(title, content) => onOpenModal(title, textModalContent(content))} 
-                        />
-                    </div>
-                    <div id="section-claim-code" className="scroll-mt-32">
-                        <ClaimCodeList product={selectedProduct} />
-                    </div>
-                    <div id="section-ship-in" className="scroll-mt-32">
-                        <ShipInInfo shippingInfo={selectedProduct.shipInInfo} />
-                    </div>
-                    <div id="section-quotation" className="scroll-mt-32">
-                        <RepairQuotation product={selectedProduct} onOpenModal={onOpenModal} />
-                    </div>
-                    <div id="section-kbo" className="scroll-mt-32">
-                        <KboTable product={selectedProduct} />
-                    </div>
-                    <div id="section-repair-detail" className="scroll-mt-32">
-                        <RepairDetailTable product={selectedProduct} />
-                    </div>
-                    <div id="section-final-test" className="scroll-mt-32">
-                        <FinalTest product={selectedProduct} />
-                    </div>
-                    <div id="section-ship-out" className="scroll-mt-32">
-                        <ShipOutInfo shippingInfo={selectedProduct.shipOutInfo} />
+                    <div className="flex flex-col gap-4 mt-4">
+                        <div id="section-repair-info" className="scroll-mt-32">
+                            <RepairInfoSection 
+                                product={selectedProduct} 
+                                onOpenModal={(title, content) => onOpenModal(title, textModalContent(content))} 
+                            />
+                        </div>
+                        <div id="section-claim-code" className="scroll-mt-32">
+                            <ClaimCodeList product={selectedProduct} />
+                        </div>
+                        <div id="section-ship-in" className="scroll-mt-32">
+                            <ShipInInfo shippingInfo={selectedProduct.shipInInfo} />
+                        </div>
+                        <div id="section-quotation" className="scroll-mt-32">
+                            <RepairQuotation product={selectedProduct} onOpenModal={onOpenModal} />
+                        </div>
+                        <div id="section-kbo" className="scroll-mt-32">
+                            <KboTable product={selectedProduct} />
+                        </div>
+                        <div id="section-repair-detail" className="scroll-mt-32">
+                            <RepairDetailTable product={selectedProduct} />
+                        </div>
+                        <div id="section-final-test" className="scroll-mt-32">
+                            <FinalTest product={selectedProduct} />
+                        </div>
+                        <div id="section-ship-out" className="scroll-mt-32">
+                            <ShipOutInfo shippingInfo={selectedProduct.shipOutInfo} />
+                        </div>
                     </div>
                 </div>
             </main>
