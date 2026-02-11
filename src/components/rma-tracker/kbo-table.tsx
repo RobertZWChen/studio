@@ -73,9 +73,9 @@ export function KboTable({ product }: KboTableProps) {
                       <div className="text-muted-foreground">{kbo.orgPnDesc}</div>
                   </TableCell>
                   <TableCell>{kbo.orgSn}</TableCell>
-                  <TableCell></TableCell> {/* Brand New/Org PN is empty */}
+                  <TableCell></TableCell>
                   <TableCell>{kbo.kboNo}</TableCell>
-                  <TableCell></TableCell> {/* ETD/ETA End is empty */}
+                  <TableCell></TableCell>
                   <TableCell>
                       <div>{kbo.claimGroup}</div>
                       <div className="text-muted-foreground">{kbo.claimCode}</div>
@@ -83,7 +83,7 @@ export function KboTable({ product }: KboTableProps) {
                   <TableCell>{kbo.biosKey}</TableCell>
                   <TableCell>{kbo.csn}</TableCell>
                   <TableCell>{kbo.kpType}</TableCell>
-                  <TableCell></TableCell> {/* Reusable is empty */}
+                  <TableCell></TableCell>
                   <TableCell>{kbo.cidOowMbRepair}</TableCell>
                   <TableCell>{kbo.orderFrom}</TableCell>
                   <TableCell>
