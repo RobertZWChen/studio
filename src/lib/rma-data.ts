@@ -1,3 +1,4 @@
+
 export interface RmaInfo {
   rmaNo: string;
   rmaCenter: string;
@@ -181,7 +182,7 @@ export interface BusinessLogItem {
 export interface Product {
   id: number;
   sn: string;
-  status: "CLOSED" | "FINALTEST" | "IN_REPAIR" | "PENDING";
+  status: string;
   productType: string;
   productSN: string;
   model: string;
@@ -275,18 +276,6 @@ const generateRepairDetailData = (productId: number, sn: string): RepairDetailIt
         });
     }
     return items;
-};
-
-const generateItemStatusData = (productId: number, sn: string): ItemStatus[] => {
-    const statuses = ['KEYIN', 'PRETEST', 'REPAIR', 'WAIT', 'REPAIR', 'FINALTEST', 'SHIP', 'CLOSED'];
-    return statuses.map((status, i) => ({
-      id: (productId -1) * statuses.length + i + 1,
-      sn: sn,
-      status: status,
-      repairResult: i === 2 ? 'Pretest To Repair' : i === 3 ? '[WB16] Wait for quotation review' : '',
-      entryDate: `2025-08-${28 + i} 14:28:32`,
-      entryUser: i % 2 === 0 ? 'JimmyYan' : 'Laney Chiu',
-    }));
 };
 
 const generateBusinessLogData = (productId: number, sn: string): BusinessLogItem[] => {
@@ -414,8 +403,40 @@ USBVT81285: Deleted RMA: Email Issue`,
   products: [
     ...Array.from({ length: 20 }, (_, i) => {
       const productId = i + 1;
-      const statuses: ("CLOSED" | "FINALTEST" | "IN_REPAIR" | "PENDING")[] = ["CLOSED", "FINALTEST", "IN_REPAIR", "PENDING"];
       const sn = i % 2 === 0 ? `N6NXCV018${100000 + i * 11}D` : `SCNRKD003${6950 + i}A`;
+      
+      const summaryStatuses: ("CLOSED" | "FINALTEST" | "IN_REPAIR" | "PENDING")[] = ["CLOSED", "FINALTEST", "IN_REPAIR", "PENDING"];
+      const summaryStatus = summaryStatuses[i % summaryStatuses.length];
+
+      const allItemStatusSteps = ['KEYIN', 'PRETEST', 'REPAIR', 'WAIT', 'REPAIR', 'FINALTEST', 'SHIP', 'CLOSED'];
+      
+      let sliceEndIndex = 0;
+      switch(summaryStatus) {
+        case 'PENDING':
+            sliceEndIndex = 1; // KEYIN
+            break;
+        case 'IN_REPAIR':
+            sliceEndIndex = 5; // to second REPAIR
+            break;
+        case 'FINALTEST':
+            sliceEndIndex = 6; // to FINALTEST
+            break;
+        case 'CLOSED':
+            sliceEndIndex = 8; // full list
+            break;
+      }
+      
+      const itemStatusHistory = allItemStatusSteps.slice(0, sliceEndIndex).map((status, j) => ({
+        id: (productId - 1) * allItemStatusSteps.length + j + 1,
+        sn: sn,
+        status: status,
+        repairResult: j === 2 ? 'Pretest To Repair' : j === 3 ? '[WB16] Wait for quotation review' : '',
+        entryDate: `2025-08-${28 + j} 14:28:32`,
+        entryUser: j % 2 === 0 ? 'JimmyYan' : 'Laney Chiu',
+      }));
+
+      const latestStatus = itemStatusHistory.length > 0 ? itemStatusHistory[itemStatusHistory.length - 1].status : 'PENDING';
+
       const problemDescriptions = [
         `WARRANTY STATUS: IW\nPRODUCT ISSUE: Device dropped - Screen bent with chips.`,
         `WARRANTY STATUS: OW\nPRODUCT ISSUE: Unit does not power on. Liquid damage suspected.`,
@@ -431,7 +452,7 @@ USBVT81285: Deleted RMA: Email Issue`,
       return {
         id: productId,
         sn: sn,
-        status: statuses[i % statuses.length],
+        status: latestStatus,
         productType: "GAMING NOTEBOOK (System)",
         productSN: sn,
         model: `G${614 + (i%5)}JIR-XS${96 - (i%5)}`,
@@ -497,7 +518,7 @@ USBVT81285: Deleted RMA: Email Issue`,
         finalTest: [
           { task: 'WTP', taskResult: i % 3 === 0 ? 'FAIL' : 'PASS', taskResultDescription: i % 3 === 0 ? 'WTP task FAILED at step 3.' : 'WTP task is DONE.', uploadDate: `2025-09-12 07:07:29`, systemCheck: 'Finished', bypassReason: '', action: '' },
         ],
-        itemStatusData: generateItemStatusData(productId, sn),
+        itemStatusData: itemStatusHistory,
         businessLogData: generateBusinessLogData(productId, sn),
       };
     }),
@@ -508,3 +529,5 @@ USBVT81285: Deleted RMA: Email Issue`,
   messageTransData,
   memoTransData,
 };
+
+    
