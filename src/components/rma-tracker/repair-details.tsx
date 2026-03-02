@@ -36,8 +36,6 @@ export function RepairInfoSection({ product, onOpenModal }: RepairInfoSectionPro
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="space-y-3">
                 <div className="space-y-1"><Label>Product Type</Label><Input disabled value={product.productType} /></div>
-                <div className="space-y-1"><Label>Product SN</Label><Input disabled value={product.productSN} /></div>
-                <div className="space-y-1"><Label>Model</Label><Input disabled value={product.model} /></div>
                 <div className="space-y-1"><Label>Part No</Label><Input disabled value={product.partNo} /></div>
                 <div className="space-y-1"><Label>Warranty</Label><Input disabled value={product.warranty} /></div>
             </div>
