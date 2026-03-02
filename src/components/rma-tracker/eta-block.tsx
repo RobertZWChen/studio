@@ -19,10 +19,11 @@ function SummaryItem({ label, value, icon, valueClassName }: { label: string; va
 
 interface EtaBlockProps {
   product: Product;
+  rmaNo: string;
   onOpenModal: (title: string, content: string) => void;
 }
 
-export function EtaBlock({ product, onOpenModal }: EtaBlockProps) {
+export function EtaBlock({ product, rmaNo, onOpenModal }: EtaBlockProps) {
     if (!product) {
         return null;
     }
@@ -33,12 +34,23 @@ export function EtaBlock({ product, onOpenModal }: EtaBlockProps) {
         <div className="border-heavy rounded-lg bg-card p-3 flex items-center justify-between flex-wrap gap-x-6 gap-y-3 mb-4">
             <div className="bg-primary/10 px-4 py-2 rounded-lg border border-primary/20 shadow-sm transition-all hover:bg-primary/15">
                 <SummaryItem 
-                    label="Estimate Repair Completion (ETA)" 
+                    label="Estimate Repair Completion (ETD)" 
                     value={format(product.eta, 'yyyy-MM-dd')} 
                     icon={<CalendarDays className="h-6 w-6 text-primary"/>}
                     valueClassName="font-bold text-lg text-primary"
                 />
             </div>
+            
+            <SummaryItem 
+                label="RMA" 
+                value={rmaNo}
+            />
+
+            <SummaryItem 
+                label="Serial No." 
+                value={product.sn}
+            />
+
              <SummaryItem 
                 label="Modify User" 
                 value={product.modifyUser}

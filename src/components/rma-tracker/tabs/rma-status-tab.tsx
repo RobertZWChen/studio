@@ -60,6 +60,7 @@ export function RmaStatusTab({ data, selectedProduct, onOpenModal, textModalCont
                 
                 <EtaBlock 
                     product={selectedProduct} 
+                    rmaNo={data.rmaInfo.rmaNo}
                     onOpenModal={(title, content) => onOpenModal(title, textModalContent(content), "sm:max-w-[960px]")}
                 />
 
