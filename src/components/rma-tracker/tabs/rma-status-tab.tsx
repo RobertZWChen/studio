@@ -60,7 +60,7 @@ export function RmaStatusTab({ data, selectedProduct, onOpenModal, textModalCont
                 
                 <EtaBlock 
                     product={selectedProduct} 
-                    onOpenModal={(title, content) => onOpenModal(title, textModalContent(content))}
+                    onOpenModal={(title, content) => onOpenModal(title, textModalContent(content), "sm:max-w-[960px]")}
                 />
 
                 <div className="flex flex-col gap-4 mt-4">

@@ -27,6 +27,8 @@ export function EtaBlock({ product, onOpenModal }: EtaBlockProps) {
         return null;
     }
 
+    const memoText = product.memo || "N/A";
+
     return (
         <div className="border-heavy rounded-lg bg-card p-3 flex items-center justify-between flex-wrap gap-x-6 gap-y-3 mb-4">
             <div className="bg-primary/10 px-4 py-2 rounded-lg border border-primary/20 shadow-sm transition-all hover:bg-primary/15">
@@ -51,10 +53,10 @@ export function EtaBlock({ product, onOpenModal }: EtaBlockProps) {
                 </Label>
                 <div 
                     id="sn-memo"
-                    onClick={() => onOpenModal("Memo", product.memo || "No memo available.")}
-                    className="flex h-10 w-full rounded-md border border-input bg-card px-3 py-2 text-sm ring-offset-background hover:bg-accent/10 cursor-pointer items-center text-muted-foreground"
+                    onClick={() => onOpenModal("Memo", memoText)}
+                    className="flex h-10 w-full rounded-md border border-input bg-card px-3 py-2 text-sm ring-offset-background hover:bg-accent/10 cursor-pointer items-center text-foreground truncate"
                 >
-                    *****
+                    {memoText}
                 </div>
             </div>
         </div>
