@@ -58,7 +58,10 @@ export function RmaStatusTab({ data, selectedProduct, onOpenModal, textModalCont
                     </CollapsibleContent>
                 </Collapsible>
                 
-                <EtaBlock product={selectedProduct} />
+                <EtaBlock 
+                    product={selectedProduct} 
+                    onOpenModal={(title, content) => onOpenModal(title, textModalContent(content))}
+                />
 
                 <div className="flex flex-col gap-4 mt-4">
                     <div id="section-repair-info" className="scroll-mt-32">

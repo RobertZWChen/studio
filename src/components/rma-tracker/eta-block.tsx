@@ -2,7 +2,6 @@
 
 import type { Product } from "@/lib/rma-data";
 import { format } from 'date-fns';
-import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { CalendarDays, FileText } from "lucide-react";
 
@@ -20,9 +19,10 @@ function SummaryItem({ label, value, icon, valueClassName }: { label: string; va
 
 interface EtaBlockProps {
   product: Product;
+  onOpenModal: (title: string, content: string) => void;
 }
 
-export function EtaBlock({ product }: EtaBlockProps) {
+export function EtaBlock({ product, onOpenModal }: EtaBlockProps) {
     if (!product) {
         return null;
     }
@@ -46,8 +46,16 @@ export function EtaBlock({ product }: EtaBlockProps) {
                 value={product.modifyDate}
             />
             <div className="flex items-center gap-2 flex-1 min-w-[200px]">
-                <Label htmlFor="sn-memo" className="flex items-center gap-1.5 shrink-0"><FileText className="h-5 w-5 text-primary"/> Memo</Label>
-                <Input id="sn-memo" defaultValue={product.memo} placeholder="Memo for this SN"/>
+                <Label htmlFor="sn-memo" className="flex items-center gap-1.5 shrink-0">
+                    <FileText className="h-5 w-5 text-primary"/> Memo
+                </Label>
+                <div 
+                    id="sn-memo"
+                    onClick={() => onOpenModal("Memo", product.memo || "No memo available.")}
+                    className="flex h-10 w-full rounded-md border border-input bg-card px-3 py-2 text-sm ring-offset-background hover:bg-accent/10 cursor-pointer items-center text-muted-foreground"
+                >
+                    *****
+                </div>
             </div>
         </div>
     )
