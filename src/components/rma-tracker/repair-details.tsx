@@ -14,10 +14,10 @@ interface RepairInfoSectionProps {
 
 const ReadOnlyTextarea = ({ label, value, onClick, className }: { label: string, value: string, onClick: () => void, className?: string }) => (
     <div className={cn("space-y-1", className)}>
-        <Label>{label}</Label>
+        <Label className="font-bold text-black">{label}</Label>
         <div 
             onClick={onClick}
-            className="w-full h-24 p-2 rounded-md border-2 border-accent text-foreground bg-card hover:bg-accent/10 cursor-pointer overflow-hidden"
+            className="w-full h-24 p-2 rounded-md border border-muted text-foreground bg-card hover:bg-muted/30 cursor-pointer overflow-hidden"
         >
             <p className="text-sm line-clamp-5 whitespace-pre-wrap">{value}</p>
         </div>
@@ -26,12 +26,12 @@ const ReadOnlyTextarea = ({ label, value, onClick, className }: { label: string,
 
 const ClickableInput = ({ label, value, onClick, disabled }: { label: string, value: string, onClick: () => void, disabled?: boolean }) => (
     <div className="space-y-1">
-        <Label>{label}</Label>
+        <Label className="font-bold text-black">{label}</Label>
         <div 
             onClick={!disabled ? onClick : undefined}
             className={cn(
                 "flex h-10 w-full rounded-md border bg-card px-3 py-2 text-sm ring-offset-background truncate items-center",
-                !disabled ? "cursor-pointer hover:bg-accent/10 border-2 border-accent text-foreground" : "border-input bg-secondary opacity-70 cursor-not-allowed text-muted-foreground"
+                !disabled ? "cursor-pointer hover:bg-muted/30 border-muted text-foreground" : "border-muted bg-secondary opacity-70 cursor-not-allowed text-muted-foreground"
             )}
         >
             {value}
@@ -55,8 +55,8 @@ export function RepairInfoSection({ product, onOpenModal }: RepairInfoSectionPro
         <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-4">
             {/* Row 1: Serial No, CID */}
             <div className="space-y-1">
-                <Label>Serial No</Label>
-                <Input disabled value={product.sn} />
+                <Label className="font-bold text-black">Serial No</Label>
+                <Input disabled value={product.sn} className="border-muted" />
             </div>
 
             <div className="flex items-center space-x-2 pt-6">
@@ -66,24 +66,24 @@ export function RepairInfoSection({ product, onOpenModal }: RepairInfoSectionPro
                     disabled
                     className="h-5 w-5 border-2 data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground"
                 />
-                <Label htmlFor="cid-checkbox" className="text-base font-bold cursor-pointer">CID</Label>
+                <Label htmlFor="cid-checkbox" className="text-base font-bold text-black cursor-pointer">CID</Label>
             </div>
 
             {/* Row 2: Product Type, CID Reason Code */}
             <div className="space-y-1">
-                <Label>Product Type</Label>
-                <Input disabled value={product.productType} />
+                <Label className="font-bold text-black">Product Type</Label>
+                <Input disabled value={product.productType} className="border-muted" />
             </div>
 
             <div className="space-y-1">
-                <Label>CID Reason Code</Label>
-                <Input disabled value={isCidActive ? (product.cidReasonCode || '') : ''} />
+                <Label className="font-bold text-black">CID Reason Code</Label>
+                <Input disabled value={isCidActive ? (product.cidReasonCode || '') : ''} className="border-muted" />
             </div>
 
             {/* Row 3: Part No, CID Reason Memo */}
             <div className="space-y-1">
-                <Label>Part No</Label>
-                <Input disabled value={product.partNo} />
+                <Label className="font-bold text-black">Part No</Label>
+                <Input disabled value={product.partNo} className="border-muted" />
             </div>
 
             <ClickableInput 
@@ -95,13 +95,13 @@ export function RepairInfoSection({ product, onOpenModal }: RepairInfoSectionPro
 
             {/* Row 4: Warranty, CID No Charge Reason */}
             <div className="space-y-1">
-                <Label>Warranty</Label>
-                <Input disabled value={product.warranty} />
+                <Label className="font-bold text-black">Warranty</Label>
+                <Input disabled value={product.warranty} className="border-muted" />
             </div>
 
             <div className="space-y-1">
-                <Label>CID No Charge Reason</Label>
-                <Input disabled value={isCidActive ? (product.cidNoChargeReason || '') : ''} />
+                <Label className="font-bold text-black">CID No Charge Reason</Label>
+                <Input disabled value={isCidActive ? (product.cidNoChargeReason || '') : ''} className="border-muted" />
             </div>
 
             {/* Remaining Fields */}

@@ -12,7 +12,7 @@ interface ShipInInfoProps {
 
 const ReadOnlyField = ({ label, value }: { label: string; value?: string }) => (
   <div className="space-y-1">
-    <Label>{label}</Label>
+    <Label className="font-bold text-black">{label}</Label>
     <Input 
       readOnly 
       value={value || ''} 
@@ -39,7 +39,7 @@ export function ShipInInfo({ shippingInfo }: ShipInInfoProps) {
         <ReadOnlyField label="Full Addr" value={shippingInfo.fullAddr} />
         
         <div className="space-y-1">
-          <Label>On site distance</Label>
+          <Label className="font-bold text-black">On site distance</Label>
           <Select defaultValue={shippingInfo.onSiteDistance || ""}>
             <SelectTrigger className="bg-card border-muted h-10 w-full text-left">
               <SelectValue placeholder=" " />

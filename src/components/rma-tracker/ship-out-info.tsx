@@ -11,7 +11,7 @@ interface ShipOutInfoProps {
 
 const ReadOnlyField = ({ label, value }: { label: string; value?: string }) => (
   <div className="space-y-1">
-    <Label>{label}</Label>
+    <Label className="font-bold text-black">{label}</Label>
     <Input 
       readOnly 
       value={value || ''} 

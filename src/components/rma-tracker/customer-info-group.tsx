@@ -18,74 +18,74 @@ export function CustomerInfoGroup({ customerInfo }: CustomerInfoGroupProps) {
         {/* Row 1: Contact, First Name */}
         <div className="grid grid-cols-2 gap-4">
           <div className="space-y-1">
-            <Label>Contact</Label>
-             <Input defaultValue={customerInfo.contact} />
+            <Label className="font-bold text-black">Contact</Label>
+             <Input defaultValue={customerInfo.contact} className="border-muted bg-card" />
           </div>
           <div className="space-y-1">
-            <Label>First Name</Label>
-            <Input value={customerInfo.firstName} disabled />
+            <Label className="font-bold text-black">First Name</Label>
+            <Input value={customerInfo.firstName} disabled className="border-muted" />
           </div>
         </div>
 
         {/* Row 2: Last Name, Member */}
         <div className="grid grid-cols-2 gap-4">
           <div className="space-y-1">
-            <Label>Last Name</Label>
-            <Input value={customerInfo.lastName} disabled />
+            <Label className="font-bold text-black">Last Name</Label>
+            <Input value={customerInfo.lastName} disabled className="border-muted" />
           </div>
           <div className="space-y-1">
-            <Label>Member</Label>
-            <Input value={customerInfo.member} disabled />
+            <Label className="font-bold text-black">Member</Label>
+            <Input value={customerInfo.member} disabled className="border-muted" />
           </div>
         </div>
 
         {/* Row 3: Company Name, Phone (Lean) */}
         <div className="grid grid-cols-2 gap-4">
           <div className="space-y-1">
-            <Label>Company Name</Label>
-            <Input value={customerInfo.companyName} disabled />
+            <Label className="font-bold text-black">Company Name</Label>
+            <Input value={customerInfo.companyName} disabled className="border-muted" />
           </div>
           <div className="space-y-1">
-            <Label>Phone (Lean)</Label>
-            <Input defaultValue={customerInfo.phoneLean} />
+            <Label className="font-bold text-black">Phone (Lean)</Label>
+            <Input defaultValue={customerInfo.phoneLean} className="border-muted bg-card" />
           </div>
         </div>
 
         {/* Row 4: Mobile (Lean), Email */}
         <div className="grid grid-cols-2 gap-4">
           <div className="space-y-1">
-            <Label>Mobile (Lean)</Label>
-            <Input value={customerInfo.mobileLean} disabled />
+            <Label className="font-bold text-black">Mobile (Lean)</Label>
+            <Input value={customerInfo.mobileLean} disabled className="border-muted" />
           </div>
           <div className="space-y-1">
-            <Label>Email</Label>
-            <Input defaultValue={customerInfo.email} />
+            <Label className="font-bold text-black">Email</Label>
+            <Input defaultValue={customerInfo.email} className="border-muted bg-card" />
           </div>
         </div>
 
         {/* Row 5: Privacy policy clause */}
         <div className="space-y-2">
-            <Label>Privacy policy clause</Label>
+            <Label className="font-bold text-black">Privacy policy clause</Label>
             <RadioGroup defaultValue={customerInfo.privacyPolicyClause} className="flex items-center gap-6">
                 <div className="flex items-center space-x-2">
                     <RadioGroupItem value="Y" id="privacy-y" />
-                    <Label htmlFor="privacy-y" className="font-normal">Y</Label>
+                    <Label htmlFor="privacy-y" className="font-normal text-black">Y</Label>
                 </div>
                 <div className="flex items-center space-x-2">
                     <RadioGroupItem value="N" id="privacy-n" />
-                    <Label htmlFor="privacy-n" className="font-normal">N</Label>
+                    <Label htmlFor="privacy-n" className="font-normal text-black">N</Label>
                 </div>
             </RadioGroup>
         </div>
 
         {/* Row 6: Customer Memo */}
         <div className="space-y-1">
-            <Label>Customer Memo</Label>
+            <Label className="font-bold text-black">Customer Memo</Label>
             <Textarea 
                 value={customerInfo.customerMemo} 
                 readOnly 
                 disabled
-                className="h-20" 
+                className="h-20 border-muted" 
             />
         </div>
       </div>

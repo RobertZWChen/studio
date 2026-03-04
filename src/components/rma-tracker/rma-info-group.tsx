@@ -16,8 +16,12 @@ interface RmaInfoGroupProps {
 
 const InfoField = ({ label, value, disabled = false }: { label: string; value?: string | number, disabled?: boolean }) => (
   <div className="space-y-1">
-    <Label>{label}</Label>
-    <Input disabled={disabled} defaultValue={value?.toString() || ''} />
+    <Label className="font-bold text-black">{label}</Label>
+    <Input 
+      disabled={disabled} 
+      defaultValue={value?.toString() || ''} 
+      className="border-muted bg-card"
+    />
   </div>
 );
 

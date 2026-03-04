@@ -10,7 +10,7 @@ function SummaryItem({ label, value, icon, valueClassName }: { label: string; va
         <div className="flex items-center gap-2">
             {icon}
             <div className="text-sm">
-                <p className="font-bold text-primary">{label}</p>
+                <p className="font-bold text-black">{label}</p>
                 <p className={valueClassName}>{value || 'N/A'}</p>
             </div>
         </div>
@@ -60,13 +60,13 @@ export function EtaBlock({ product, rmaNo, onOpenModal }: EtaBlockProps) {
                 value={product.modifyDate}
             />
             <div className="flex items-center gap-2 flex-1 min-w-[200px]">
-                <Label htmlFor="sn-memo" className="flex items-center gap-1.5 shrink-0">
+                <Label htmlFor="sn-memo" className="flex items-center gap-1.5 shrink-0 font-bold text-black">
                     <FileText className="h-5 w-5 text-primary"/> Memo
                 </Label>
                 <div 
                     id="sn-memo"
                     onClick={() => onOpenModal("Memo", memoDisplayValue)}
-                    className="flex h-10 w-full rounded-md border border-input bg-card px-3 py-2 text-sm ring-offset-background hover:bg-accent/10 cursor-pointer items-center text-foreground truncate"
+                    className="flex h-10 w-full rounded-md border border-muted bg-card px-3 py-2 text-sm ring-offset-background hover:bg-muted/30 cursor-pointer items-center text-foreground truncate"
                 >
                     {memoDisplayValue}
                 </div>
