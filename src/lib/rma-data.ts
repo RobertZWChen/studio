@@ -373,7 +373,7 @@ USBVT81285: Deleted RMA: Email Issue`,
           zip: '87507',
           address: '45 Los Pinos Rd #13 SANTA FE NM 87507, USA',
           fullAddr: '45 Los Pinos Rd #13 SANTA FE NM 87507, USA,USA',
-          onSiteDistance: i === 0 ? '' : 'Zone 1',
+          onSiteDistance: '', // Start empty for no default
         },
         shipOutInfo: {
           shippingTypeDesc: 'Mail Out',
