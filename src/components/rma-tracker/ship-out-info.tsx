@@ -15,8 +15,9 @@ const ReadOnlyField = ({ label, value }: { label: string; value?: string }) => (
     <Label className="font-bold text-black">{label}</Label>
     <Input 
       readOnly 
+      disabled
       value={value || ''} 
-      className="text-left bg-card h-10 border-muted focus-visible:ring-0 focus-visible:ring-offset-0 text-black" 
+      className="text-left h-10 border-muted focus-visible:ring-0 focus-visible:ring-offset-0 text-black" 
     />
   </div>
 );
