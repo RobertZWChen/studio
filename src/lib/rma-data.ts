@@ -198,6 +198,9 @@ export interface Product {
   accessory: string;
   chargeFee: number;
   cid: boolean;
+  cidReasonCode?: string;
+  cidReasonMemo?: string;
+  cidNoChargeReason?: string;
   shipInInfo: ShippingInfo;
   shipOutInfo: ShippingInfo;
   kboData: KboItem[];
@@ -341,6 +344,7 @@ USBVT81285: Deleted RMA: Email Issue`,
         "No accessories provided"
       ];
       const newPartNo = `90NR0II5-M00${100 + i}`;
+      const isCid = i % 3 === 0;
 
       return {
         id: productId,
@@ -359,7 +363,10 @@ USBVT81285: Deleted RMA: Email Issue`,
         repairSolution: repairSolutions[i % repairSolutions.length],
         accessory: accessoryValues[i % accessoryValues.length],
         chargeFee: 500.00 + (productId * 25.5),
-        cid: i % 3 === 0,
+        cid: isCid,
+        cidReasonCode: isCid ? `CID-RC-${productId}` : "",
+        cidReasonMemo: isCid ? `Full CID reason memo for product ${productId}. This provides additional context on the physical damage observed.` : "",
+        cidNoChargeReason: isCid ? "Management approval for first-time exception" : "",
         shipInInfo: {
           shippingTypeDesc: 'Mail in/Out',
           forwarder: 'FEDEX_US',

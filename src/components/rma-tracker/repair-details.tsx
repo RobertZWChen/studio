@@ -52,7 +52,9 @@ export function RepairInfoSection({ product, onOpenModal }: RepairInfoSectionPro
                   <Label>Warranty</Label>
                   <Input disabled value={product.warranty} />
                 </div>
-                <div className="flex items-center space-x-2 pt-2">
+                
+                {/* CID Section */}
+                <div className="flex items-center space-x-2 pt-2 pb-1">
                   <Checkbox 
                     id="cid-checkbox" 
                     defaultChecked={product.cid} 
@@ -60,7 +62,22 @@ export function RepairInfoSection({ product, onOpenModal }: RepairInfoSectionPro
                   />
                   <Label htmlFor="cid-checkbox" className="text-base font-bold cursor-pointer">CID</Label>
                 </div>
+
+                <div className="space-y-1">
+                  <Label>CID Reason Code</Label>
+                  <Input disabled value={product.cid ? (product.cidReasonCode || '') : ''} />
+                </div>
+                <ReadOnlyTextarea 
+                    label="CID Reason Memo"
+                    value={product.cid ? (product.cidReasonMemo || '') : ''}
+                    onClick={() => product.cid && onOpenModal("CID Reason Memo", product.cidReasonMemo || '')}
+                />
+                <div className="space-y-1">
+                  <Label>CID No Charge Reason</Label>
+                  <Input disabled value={product.cid ? (product.cidNoChargeReason || '') : ''} />
+                </div>
             </div>
+
             <div className="flex flex-col gap-4">
                 <ReadOnlyTextarea 
                     label="Problem Description"
