@@ -42,14 +42,13 @@ export function ShipInInfo({ shippingInfo }: ShipInInfoProps) {
           <Label>On site distance</Label>
           <Select defaultValue={shippingInfo.onSiteDistance || ""}>
             <SelectTrigger className="bg-card border-muted h-10 w-full text-left">
-              <SelectValue placeholder="Select distance..." />
+              <SelectValue placeholder=" " />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="0-10">0 - 10 km</SelectItem>
-              <SelectItem value="10-30">10 - 30 km</SelectItem>
-              <SelectItem value="30-50">30 - 50 km</SelectItem>
-              <SelectItem value="50-100">50 - 100 km</SelectItem>
-              <SelectItem value="100+">100+ km</SelectItem>
+              <SelectItem value="Zone 1">Zone 1</SelectItem>
+              <SelectItem value="Zone 2">Zone 2</SelectItem>
+              <SelectItem value="Zone 3">Zone 3</SelectItem>
+              <SelectItem value="Zone 4">Zone 4</SelectItem>
             </SelectContent>
           </Select>
         </div>
