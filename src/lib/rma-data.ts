@@ -228,10 +228,20 @@ const quotationTransData: QuotationTrans[] = [
 
 const messageTransData: MessageTrans[] = [
   { id: 1, createDate: "2025-08-22 16:34:40", messageType: "EMAIL_en-US_RECEIVE", createUser: "System", transResult: "SUCCESS", autoManual: "AUTO", resend: "N", transferRmaCenter: "", memo: "Receive confirmation sent" },
+  { id: 2, createDate: "2025-09-04 05:32:30", messageType: "Quotation mail by Notify", createUser: "Brenda Chao", transResult: "SUCCESS", autoManual: "MANUAL", resend: "", transferRmaCenter: "", memo: "" },
+  { id: 3, createDate: "2025-09-12 07:31:45", messageType: "EMAIL_en-US_SHIP2", createUser: "Huy Ngo", transResult: "SUCCESS", autoManual: "AUTO", resend: "", transferRmaCenter: "", memo: "" },
 ];
 
 const memoTransData: HeaderMemoTrans[] = [
   { id: 1, memoType: "General", sourceSeq: 1, modifyDate: "2025-08-22 16:34:40", modifyUser: "Raheim R.", memo: "Customer requested expedited shipping if possible." },
+  { id: 2, memoType: "Problem Description", sourceSeq: 1, modifyDate: "2025-08-29 07:28:06", modifyUser: "JimmyYan", memo: "WARRANTY STATUS:IW PRODUCT ISSUE: Device dropped-Screen bent with chips." },
+  { id: 3, memoType: "Repair Solution", sourceSeq: 1, modifyDate: "2025-09-12 07:28:06", modifyUser: "Huy Ngo", memo: "1. Tech name: Tech 2.2 Tech Diagnosis Steps: CID case bent, replace LCD, LCD cover, LCD bezel." },
+  { id: 4, memoType: "repair report note", sourceSeq: 1, modifyDate: "2025-09-12 07:30:03", modifyUser: "Huy Ngo", memo: "Device dropped (CID). Replaced LCD-LCD cover and bezel. Keyboard. All function tests passed." },
+  { id: 5, memoType: "repair report note", sourceSeq: 1, modifyDate: "2025-11-10 00:36:42", modifyUser: "陳予文", memo: "Device dropped (CID). Replaced LCD-LCD cover and bezel. Keyboard. All function tests passed." },
+  { id: 6, memoType: "repair report note", sourceSeq: 1, modifyDate: "2025-12-08 13:33:59", modifyUser: "陳予文", memo: "Device dropped (CID). Replaced LCD-LCD cover and bezel. Keyboard. All function tests passed." },
+  { id: 7, memoType: "repair report note", sourceSeq: 1, modifyDate: "2025-12-30 17:06:42", modifyUser: "陳予文", memo: "Device dropped (CID). Replaced LCD-LCD cover and bezel. Keyboard. All function tests passed." },
+  { id: 8, memoType: "repair report note", sourceSeq: 1, modifyDate: "2026-01-25 21:12:26", modifyUser: "陳予文", memo: "Device dropped (CID). Replaced LCD-LCD cover and bezel. Keyboard. All function tests passed." },
+  { id: 9, memoType: "repair report note", sourceSeq: 1, modifyDate: "2026-01-30 15:23:49", modifyUser: "陳予文", memo: "Device dropped (CID). Replaced LCD-LCD cover and bezel. Keyboard. All function tests passed." },
 ];
 
 export const rmaData: RmaData = {
@@ -349,6 +359,7 @@ USBVT81285: Deleted RMA: Email Issue`,
         partNo: `90NR0IG5-M000S${i}`,
         warranty: `IW (2026-05-${21 + (i % 5)})`,
         eta: new Date(`2026-01-${1 + i}`),
+        modifyUser: i % 2 === 0 ? "Robert Chen" : "Jane Doe",
         modifyUser: i % 2 === 0 ? "Robert Chen" : "Jane Doe",
         modifyDate: `2025-11-${1 + i}`,
         memo: "*****",

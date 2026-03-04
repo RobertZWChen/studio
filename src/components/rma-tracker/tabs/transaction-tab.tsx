@@ -42,7 +42,6 @@ export function TransactionTab({ rmaData }: TransactionTabProps) {
         <div className="flex-1 min-w-0 overflow-hidden flex flex-col">
             <ScrollArea className="flex-1 w-full">
                 <div className="p-4 space-y-4 w-full min-w-0">
-                    {/* Header Status - Updated to match Claim Code List style */}
                     <GroupBox title="Header Status" contentClassName="p-0" collapsible={true}>
                         <ScrollArea className="h-60 w-full">
                             <Table className="table-fixed w-full border-collapse min-w-[1200px]">
@@ -89,7 +88,6 @@ export function TransactionTab({ rmaData }: TransactionTabProps) {
                         </ScrollArea>
                     </GroupBox>
 
-                    {/* Item Status */}
                     <GroupBox title="Item Status" contentClassName="p-0" collapsible={true}>
                         <ScrollArea className="h-60 w-full">
                             <Table className="table-fixed w-full border-collapse min-w-[1200px]">
@@ -133,7 +131,7 @@ export function TransactionTab({ rmaData }: TransactionTabProps) {
                     </GroupBox>
 
                     <GroupBox title="Quotation Trans" contentClassName="p-0" collapsible={true}>
-                        <ScrollArea className="h-48 w-full">
+                        <ScrollArea className="h-60 w-full">
                             <Table className="table-fixed w-full border-collapse min-w-[1000px]">
                                 <TableHeader className="bg-muted sticky top-0 z-10">
                                     <TableRow className="border-b border-black hover:bg-muted">
@@ -159,7 +157,7 @@ export function TransactionTab({ rmaData }: TransactionTabProps) {
                     </GroupBox>
 
                     <GroupBox title="Message Trans" contentClassName="p-0" collapsible={true}>
-                        <ScrollArea className="h-48 w-full">
+                        <ScrollArea className="h-60 w-full">
                             <Table className="table-fixed w-full border-collapse min-w-[1200px]">
                                 <TableHeader className="bg-muted sticky top-0 z-10">
                                     <TableRow className="border-b border-black hover:bg-muted">
@@ -169,6 +167,7 @@ export function TransactionTab({ rmaData }: TransactionTabProps) {
                                         <TableHead className="text-left font-bold h-10 px-2 text-xs text-black">Trans Result</TableHead>
                                         <TableHead className="text-left font-bold h-10 px-2 text-xs text-black">Auto/Manual</TableHead>
                                         <TableHead className="text-left font-bold h-10 px-2 text-xs text-black">Resend</TableHead>
+                                        <TableHead className="text-left font-bold h-10 px-2 text-xs text-black">Transfer Rma Center</TableHead>
                                         <TableHead className="text-left font-bold h-10 px-2 text-xs text-black">Memo</TableHead>
                                     </TableRow>
                                 </TableHeader>
@@ -181,6 +180,7 @@ export function TransactionTab({ rmaData }: TransactionTabProps) {
                                             <TableCell className="p-2 text-xs text-black truncate">{row.transResult}</TableCell>
                                             <TableCell className="p-2 text-xs text-black truncate">{row.autoManual}</TableCell>
                                             <TableCell className="p-2 text-xs text-black truncate">{row.resend}</TableCell>
+                                            <TableCell className="p-2 text-xs text-black truncate">{row.transferRmaCenter}</TableCell>
                                             <TableCell className="p-2 text-xs text-black truncate">{row.memo}</TableCell>
                                         </TableRow>
                                     ))}
@@ -191,11 +191,12 @@ export function TransactionTab({ rmaData }: TransactionTabProps) {
                     </GroupBox>
 
                     <GroupBox title="Memo Trans" contentClassName="p-0" collapsible={true}>
-                        <ScrollArea className="h-48 w-full">
+                        <ScrollArea className="h-60 w-full">
                             <Table className="table-fixed w-full border-collapse min-w-[1000px]">
                                 <TableHeader className="bg-muted sticky top-0 z-10">
                                     <TableRow className="border-b border-black hover:bg-muted">
                                         <TableHead className="text-left font-bold h-10 px-2 text-xs text-black">Memo Type</TableHead>
+                                        <TableHead className="text-left font-bold h-10 px-2 text-xs text-black">Source Seq</TableHead>
                                         <TableHead className="text-left font-bold h-10 px-2 text-xs text-black">Modify Date</TableHead>
                                         <TableHead className="text-left font-bold h-10 px-2 text-xs text-black">Modify User</TableHead>
                                         <TableHead className="text-left font-bold h-10 px-2 text-xs text-black">Memo</TableHead>
@@ -205,6 +206,7 @@ export function TransactionTab({ rmaData }: TransactionTabProps) {
                                     {memoTransData.map((row) => (
                                         <TableRow key={row.id} className="border-b border-muted-foreground/20 hover:bg-muted/30">
                                             <TableCell className="p-2 text-xs text-black truncate">{row.memoType}</TableCell>
+                                            <TableCell className="p-2 text-xs text-black truncate">{row.sourceSeq}</TableCell>
                                             <TableCell className="p-2 text-xs text-black truncate">{row.modifyDate}</TableCell>
                                             <TableCell className="p-2 text-xs text-black truncate">{row.modifyUser}</TableCell>
                                             <TableCell className="p-2 text-xs text-black truncate">{row.memo}</TableCell>
