@@ -1,4 +1,3 @@
-
 export interface RmaInfo {
   rmaNo: string;
   rmaCenter: string;
@@ -36,11 +35,13 @@ export interface RmaInfo {
 
 export interface CustomerInfo {
   contact: string;
-  contactName: string;
+  firstName: string;
+  lastName: string;
+  member: string;
+  companyName: string;
   phoneLean: string;
   mobileLean: string;
   email: string;
-  faxLean: string;
   privacyPolicyClause: "Y" | "N";
   customerMemo: string;
 }
@@ -393,11 +394,13 @@ export const rmaData: RmaData = {
   },
   customerInfo: {
     contact: "Brayan Chavez",
-    contactName: "Brayan Chavez",
+    firstName: "Brayan",
+    lastName: "Chavez",
+    member: "REGULAR",
+    companyName: "ASUS US",
     phoneLean: "5052040948",
-    mobileLean: "",
+    mobileLean: "5059990000",
     email: "brayanchavez69351416@icloud.com",
-    faxLean: "",
     privacyPolicyClause: "Y",
     customerMemo: `2026-05-21
 USBVT81285: Deleted RMA: Email Issue`,
