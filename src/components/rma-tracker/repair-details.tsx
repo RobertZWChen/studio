@@ -1,6 +1,7 @@
 
 "use client";
 
+import { useState } from "react";
 import type { Product } from "@/lib/rma-data";
 import { GroupBox } from "@/components/rma-tracker/group-box";
 import { Input } from "@/components/ui/input";
@@ -41,6 +42,8 @@ const ClickableInput = ({ label, value, onClick, disabled }: { label: string, va
 );
 
 export function RepairInfoSection({ product, onOpenModal }: RepairInfoSectionProps) {
+  const [isCidActive, setIsCidActive] = useState(product.cid);
+
   if (!product) {
     return (
       <div className="border-heavy rounded-lg bg-card p-4 flex items-center justify-center h-full text-black">
@@ -49,80 +52,97 @@ export function RepairInfoSection({ product, onOpenModal }: RepairInfoSectionPro
     );
   }
 
-  const isCidActive = product.cid;
-
   return (
     <GroupBox title="Repair Info" className="h-full text-black" collapsible={true}>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-4">
-            {/* Row 1: Serial No, CID */}
-            <div className="space-y-1">
-                <Label className="font-bold text-black">Serial No</Label>
-                <Input disabled value={product.sn} className="border-muted text-black" />
-            </div>
+        <div className="space-y-6">
+            {/* TOP GROUP: 3-column grid */}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-4">
+                {/* 1) Serial No */}
+                <div className="space-y-1">
+                    <Label className="font-bold text-black">Serial No</Label>
+                    <Input disabled value={product.sn} className="border-muted text-black" />
+                </div>
 
-            <div className="flex items-center space-x-2">
-                <Checkbox 
-                    id="cid-checkbox" 
-                    checked={product.cid} 
-                    disabled
-                    className="h-5 w-5 border-2 data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground"
+                {/* 2) Product Type */}
+                <div className="space-y-1">
+                    <Label className="font-bold text-black">Product Type</Label>
+                    <Input disabled value={product.productType} className="border-muted text-black" />
+                </div>
+
+                {/* 3) Part No */}
+                <div className="space-y-1">
+                    <Label className="font-bold text-black">Part No</Label>
+                    <Input disabled value={product.partNo} className="border-muted text-black" />
+                </div>
+
+                {/* 4) Warranty */}
+                <div className="space-y-1">
+                    <Label className="font-bold text-black">Warranty</Label>
+                    <Input disabled value={product.warranty} className="border-muted text-black" />
+                </div>
+
+                {/* 5) CID */}
+                <div className="flex items-center space-x-2 pt-5">
+                    <Checkbox 
+                        id="cid-checkbox" 
+                        checked={isCidActive} 
+                        onCheckedChange={(checked) => setIsCidActive(!!checked)}
+                        className="h-5 w-5 border-2 data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground"
+                    />
+                    <Label htmlFor="cid-checkbox" className="text-base font-bold text-black cursor-pointer">CID</Label>
+                </div>
+
+                {/* 6) CID Reason Code */}
+                <div className="space-y-1">
+                    <Label className="font-bold text-black">CID Reason Code</Label>
+                    <Input 
+                        disabled={!isCidActive} 
+                        value={isCidActive ? (product.cidReasonCode || '') : ''} 
+                        className="border-muted text-black"
+                        readOnly={!isCidActive}
+                    />
+                </div>
+
+                {/* 7) CID Reason Memo */}
+                <ClickableInput 
+                    label="CID Reason Memo"
+                    value={isCidActive ? (product.cidReasonMemo || '') : ''}
+                    disabled={!isCidActive}
+                    onClick={() => onOpenModal("CID Reason Memo", product.cidReasonMemo || '')}
                 />
-                <Label htmlFor="cid-checkbox" className="text-base font-bold text-black cursor-pointer">CID</Label>
+
+                {/* 8) CID No Charge Reason */}
+                <div className="space-y-1">
+                    <Label className="font-bold text-black">CID No Charge Reason</Label>
+                    <Input 
+                        disabled={!isCidActive} 
+                        value={isCidActive ? (product.cidNoChargeReason || '') : ''} 
+                        className="border-muted text-black"
+                        readOnly={!isCidActive}
+                    />
+                </div>
             </div>
 
-            {/* Row 2: Product Type, CID Reason Code */}
-            <div className="space-y-1">
-                <Label className="font-bold text-black">Product Type</Label>
-                <Input disabled value={product.productType} className="border-muted text-black" />
+            {/* BOTTOM GROUP: 3-column row */}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-4">
+                <ReadOnlyTextarea 
+                    label="Problem Description"
+                    value={product.problemDescription}
+                    onClick={() => onOpenModal("Problem Description", product.problemDescription)}
+                />
+
+                <ReadOnlyTextarea 
+                    label="Repair Solution"
+                    value={product.repairSolution}
+                    onClick={() => onOpenModal("Repair Solution", product.repairSolution)}
+                />
+
+                <ReadOnlyTextarea 
+                    label="Accessory"
+                    value={product.accessory}
+                    onClick={() => onOpenModal("Accessory", product.accessory)}
+                />
             </div>
-
-            <div className="space-y-1">
-                <Label className="font-bold text-black">CID Reason Code</Label>
-                <Input disabled value={isCidActive ? (product.cidReasonCode || '') : ''} className="border-muted text-black" />
-            </div>
-
-            {/* Row 3: Part No, CID Reason Memo */}
-            <div className="space-y-1">
-                <Label className="font-bold text-black">Part No</Label>
-                <Input disabled value={product.partNo} className="border-muted text-black" />
-            </div>
-
-            <ClickableInput 
-                label="CID Reason Memo"
-                value={isCidActive ? (product.cidReasonMemo || '') : ''}
-                disabled={!isCidActive}
-                onClick={() => onOpenModal("CID Reason Memo", product.cidReasonMemo || '')}
-            />
-
-            {/* Row 4: Warranty, CID No Charge Reason */}
-            <div className="space-y-1">
-                <Label className="font-bold text-black">Warranty</Label>
-                <Input disabled value={product.warranty} className="border-muted text-black" />
-            </div>
-
-            <div className="space-y-1">
-                <Label className="font-bold text-black">CID No Charge Reason</Label>
-                <Input disabled value={isCidActive ? (product.cidNoChargeReason || '') : ''} className="border-muted text-black" />
-            </div>
-
-            {/* Remaining Fields */}
-            <ReadOnlyTextarea 
-                label="Problem Description"
-                value={product.problemDescription}
-                onClick={() => onOpenModal("Problem Description", product.problemDescription)}
-            />
-
-            <ReadOnlyTextarea 
-                label="Repair Solution"
-                value={product.repairSolution}
-                onClick={() => onOpenModal("Repair Solution", product.repairSolution)}
-            />
-
-            <ReadOnlyTextarea 
-                label="Accessory"
-                value={product.accessory}
-                onClick={() => onOpenModal("Accessory", product.accessory)}
-            />
         </div>
     </GroupBox>
   );
