@@ -4,6 +4,7 @@ import type { Product } from "@/lib/rma-data";
 import { GroupBox } from "@/components/rma-tracker/group-box";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import { Input } from "@/components/ui/input";
 
 interface ClaimCodeListProps {
   product: Product;
@@ -29,14 +30,30 @@ export function ClaimCodeList({ product }: ClaimCodeListProps) {
           <TableBody>
             {product.claimCodeList.map((claim) => (
               <TableRow key={claim.id} className="border-b border-muted-foreground/20 hover:bg-muted/30">
-                <TableCell className="text-center p-2 break-words align-top text-xs border-none">{claim.seqNo}</TableCell>
-                <TableCell className="text-center p-2 break-words align-top text-xs border-none">{claim.claimType}</TableCell>
-                <TableCell className="text-center p-2 break-words align-top text-xs border-none">{claim.claimGroup}</TableCell>
-                <TableCell className="text-center p-2 break-words align-top text-xs border-none">{claim.claimCode}</TableCell>
-                <TableCell className="text-center p-2 break-words align-top text-xs border-none">{claim.frequency}</TableCell>
-                <TableCell className="text-center p-2 break-words align-top text-xs border-none">{claim.connectivity}</TableCell>
-                <TableCell className="text-center p-2 break-words align-top text-xs border-none">{claim.scenario}</TableCell>
-                <TableCell className="text-center p-2 break-words align-top text-xs border-none">{claim.callCase}</TableCell>
+                <TableCell className="p-1 border-none">
+                  <Input readOnly value={claim.seqNo} className="text-center bg-card h-8 border-muted" title={claim.seqNo} />
+                </TableCell>
+                <TableCell className="p-1 border-none">
+                  <Input readOnly value={claim.claimType} className="text-center bg-card h-8 border-muted" title={claim.claimType} />
+                </TableCell>
+                <TableCell className="p-1 border-none">
+                  <Input readOnly value={claim.claimGroup} className="text-center bg-card h-8 border-muted" title={claim.claimGroup} />
+                </TableCell>
+                <TableCell className="p-1 border-none">
+                  <Input readOnly value={claim.claimCode} className="text-center bg-card h-8 border-muted" title={claim.claimCode} />
+                </TableCell>
+                <TableCell className="p-1 border-none">
+                  <Input readOnly value={claim.frequency} className="text-center bg-card h-8 border-muted" title={claim.frequency} />
+                </TableCell>
+                <TableCell className="p-1 border-none">
+                  <Input readOnly value={claim.connectivity} className="text-center bg-card h-8 border-muted" title={claim.connectivity} />
+                </TableCell>
+                <TableCell className="p-1 border-none">
+                  <Input readOnly value={claim.scenario} className="text-center bg-card h-8 border-muted" title={claim.scenario} />
+                </TableCell>
+                <TableCell className="p-1 border-none">
+                  <Input readOnly value={claim.callCase} className="text-center bg-card h-8 border-muted" title={claim.callCase} />
+                </TableCell>
               </TableRow>
             ))}
             {product.claimCodeList.length === 0 && (
