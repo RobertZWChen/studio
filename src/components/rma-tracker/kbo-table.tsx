@@ -42,26 +42,26 @@ export function KboTable({ product }: KboTableProps) {
             <TableBody>
               {product.kboData.map((kbo) => (
                 <TableRow key={kbo.id} className="border-b border-muted-foreground/20 hover:bg-muted/30">
-                  <TableCell className="text-left p-2">{kbo.repairDetailSeq}</TableCell>
-                  <TableCell className="text-left p-2">{kbo.kboSeq}</TableCell>
-                  <TableCell className="text-left p-2">{kbo.requestType}</TableCell>
-                  <TableCell className="text-left p-2">{kbo.kboStatus}</TableCell>
-                  <TableCell className="text-left p-2">{kbo.kboAction}</TableCell>
-                  <TableCell className="text-left p-2">{kbo.kboCharge}</TableCell>
-                  <TableCell className="text-left p-2">{kbo.orderType}</TableCell>
-                  <TableCell className="text-left p-2">{kbo.partGroup}</TableCell>
-                  <TableCell className="text-left p-2">{kbo.brandOrgSn}</TableCell>
-                  <TableCell className="text-left p-2">{kbo.orgPn}</TableCell>
-                  <TableCell className="text-left p-2">{kbo.orgPnDesc}</TableCell>
-                  <TableCell className="text-left p-2">{kbo.brandNewSn}</TableCell>
-                  <TableCell className="text-left p-2">{kbo.newPn}</TableCell>
-                  <TableCell className="text-left p-2">{kbo.newPnDesc}</TableCell>
-                  <TableCell className="text-left p-2">{kbo.applyDate}</TableCell>
-                  <TableCell className="text-left p-2">{kbo.allocatedDate}</TableCell>
-                  <TableCell className="text-left p-2">{kbo.bookDate}</TableCell>
-                  <TableCell className="text-left p-2">{kbo.readyDate}</TableCell>
-                  <TableCell className="text-left p-2">{kbo.kboNo}</TableCell>
-                  <TableCell className="text-left p-2">{kbo.ecd}</TableCell>
+                  <TableCell className="text-center p-2">{kbo.repairDetailSeq}</TableCell>
+                  <TableCell className="text-center p-2">{kbo.kboSeq}</TableCell>
+                  <TableCell className="text-center p-2">{kbo.requestType}</TableCell>
+                  <TableCell className="text-center p-2">{kbo.kboStatus}</TableCell>
+                  <TableCell className="text-center p-2">{kbo.kboAction}</TableCell>
+                  <TableCell className="text-center p-2">{kbo.kboCharge}</TableCell>
+                  <TableCell className="text-center p-2">{kbo.orderType}</TableCell>
+                  <TableCell className="text-center p-2">{kbo.partGroup}</TableCell>
+                  <TableCell className="text-center p-2">{kbo.brandOrgSn}</TableCell>
+                  <TableCell className="text-center p-2">{kbo.orgPn}</TableCell>
+                  <TableCell className="text-center p-2">{kbo.orgPnDesc}</TableCell>
+                  <TableCell className="text-center p-2">{kbo.brandNewSn}</TableCell>
+                  <TableCell className="text-center p-2">{kbo.newPn}</TableCell>
+                  <TableCell className="text-center p-2">{kbo.newPnDesc}</TableCell>
+                  <TableCell className="text-center p-2">{kbo.applyDate}</TableCell>
+                  <TableCell className="text-center p-2">{kbo.allocatedDate}</TableCell>
+                  <TableCell className="text-center p-2">{kbo.bookDate}</TableCell>
+                  <TableCell className="text-center p-2">{kbo.readyDate}</TableCell>
+                  <TableCell className="text-center p-2">{kbo.kboNo}</TableCell>
+                  <TableCell className="text-center p-2">{kbo.ecd}</TableCell>
                 </TableRow>
               ))}
             </TableBody>
