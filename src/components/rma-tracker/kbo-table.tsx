@@ -52,64 +52,64 @@ export function KboTable({ product }: KboTableProps) {
             {product.kboData.map((kbo) => (
               <TableRow key={kbo.id} className="border-b border-muted-foreground/20 hover:bg-muted/30">
                 <TableCell className="p-1 border-none">
-                  <Input readOnly value={kbo.repairDetailSeq} className="text-center bg-card h-8" />
+                  <Input readOnly value={kbo.repairDetailSeq} className="text-center bg-card h-8 border-sky-200" />
                 </TableCell>
                 <TableCell className="p-1 border-none">
-                  <Input readOnly value={kbo.kboSeq} className="text-center bg-card h-8" />
+                  <Input readOnly value={kbo.kboSeq} className="text-center bg-card h-8 border-sky-200" />
                 </TableCell>
                 <TableCell className="p-1 border-none">
-                  <Input readOnly value={kbo.requestType} className="text-center bg-card h-8" />
+                  <Input readOnly value={kbo.requestType} className="text-center bg-card h-8 border-sky-200" />
                 </TableCell>
                 <TableCell className="p-1 border-none">
-                  <Input readOnly value={kbo.kboStatus} className="text-center bg-card h-8" />
+                  <Input readOnly value={kbo.kboStatus} className="text-center bg-card h-8 border-sky-200" />
                 </TableCell>
                 <TableCell className="p-1 border-none">
-                  <Input readOnly value={kbo.kboAction} className="text-center bg-card h-8" />
+                  <Input readOnly value={kbo.kboAction} className="text-center bg-card h-8 border-sky-200" />
                 </TableCell>
                 <TableCell className="p-1 border-none">
-                  <Input readOnly value={kbo.kboCharge} className="text-center bg-card h-8" />
+                  <Input readOnly value={kbo.kboCharge} className="text-center bg-card h-8 border-sky-200" />
                 </TableCell>
                 <TableCell className="p-1 border-none">
-                  <Input readOnly value={kbo.orderType} className="text-center bg-card h-8" />
+                  <Input readOnly value={kbo.orderType} className="text-center bg-card h-8 border-sky-200" />
                 </TableCell>
                 <TableCell className="p-1 border-none">
-                  <Input readOnly value={kbo.partGroup} className="text-center bg-card h-8" />
+                  <Input readOnly value={kbo.partGroup} className="text-center bg-card h-8 border-sky-200" />
                 </TableCell>
                 <TableCell className="p-1 border-none">
-                  <Input readOnly value={kbo.brandOrgSn} className="text-center bg-card h-8" />
+                  <Input readOnly value={kbo.brandOrgSn} className="text-center bg-card h-8 border-sky-200" />
                 </TableCell>
                 <TableCell className="p-1 border-none">
-                  <Input readOnly value={kbo.orgPn} className="text-center bg-card h-8" />
+                  <Input readOnly value={kbo.orgPn} className="text-center bg-card h-8 border-sky-200" />
                 </TableCell>
                 <TableCell className="p-1 border-none">
-                  <Input readOnly value={kbo.orgPnDesc} className="text-center bg-card h-8" />
+                  <Input readOnly value={kbo.orgPnDesc} className="text-center bg-card h-8 border-sky-200" />
                 </TableCell>
                 <TableCell className="p-1 border-none">
-                  <Input readOnly value={kbo.brandNewSn} className="text-center bg-card h-8" />
+                  <Input readOnly value={kbo.brandNewSn} className="text-center bg-card h-8 border-sky-200" />
                 </TableCell>
                 <TableCell className="p-1 border-none">
-                  <Input readOnly value={kbo.newPn} className="text-center bg-card h-8" />
+                  <Input readOnly value={kbo.newPn} className="text-center bg-card h-8 border-sky-200" />
                 </TableCell>
                 <TableCell className="p-1 border-none">
-                  <Input readOnly value={kbo.newPnDesc} className="text-center bg-card h-8" />
+                  <Input readOnly value={kbo.newPnDesc} className="text-center bg-card h-8 border-sky-200" />
                 </TableCell>
                 <TableCell className="p-1 border-none">
-                  <Input readOnly value={kbo.applyDate} className="text-center bg-card h-8" />
+                  <Input readOnly value={kbo.applyDate} className="text-center bg-card h-8 border-sky-200" />
                 </TableCell>
                 <TableCell className="p-1 border-none">
-                  <Input readOnly value={kbo.allocatedDate} className="text-center bg-card h-8" />
+                  <Input readOnly value={kbo.allocatedDate} className="text-center bg-card h-8 border-sky-200" />
                 </TableCell>
                 <TableCell className="p-1 border-none">
-                  <Input readOnly value={kbo.bookDate} className="text-center bg-card h-8" />
+                  <Input readOnly value={kbo.bookDate} className="text-center bg-card h-8 border-sky-200" />
                 </TableCell>
                 <TableCell className="p-1 border-none">
-                  <Input readOnly value={kbo.readyDate} className="text-center bg-card h-8" />
+                  <Input readOnly value={kbo.readyDate} className="text-center bg-card h-8 border-sky-200" />
                 </TableCell>
                 <TableCell className="p-1 border-none">
-                  <Input readOnly value={kbo.kboNo} className="text-center bg-card h-8" />
+                  <Input readOnly value={kbo.kboNo} className="text-center bg-card h-8 border-sky-200" />
                 </TableCell>
                 <TableCell className="p-1 border-none">
-                  <Input readOnly value={kbo.ecd} className="text-center bg-card h-8" />
+                  <Input readOnly value={kbo.ecd} className="text-center bg-card h-8 border-sky-200" />
                 </TableCell>
               </TableRow>
             ))}
