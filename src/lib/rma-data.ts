@@ -394,8 +394,8 @@ export const rmaData: RmaData = {
   },
   customerInfo: {
     contact: "Brayan Chavez",
-    firstName: "Brayan",
-    lastName: "Chavez",
+    firstName: "Brayan Chavez",
+    lastName: "",
     member: "REGULAR",
     companyName: "ASUS US",
     phoneLean: "5052040948",
