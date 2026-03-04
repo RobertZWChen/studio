@@ -88,30 +88,24 @@ export interface KboItem {
 
 export interface RepairDetailItem {
   id: string;
-  seqNo: string;
-  claimGroup: string;
+  repairDetailSeq: string;
+  kboSeq: string;
   claimCode: string;
   problemGroup: string;
   problemCode: string;
-  subReasonCode: string;
   actionGroup: string;
   actionCode: string;
+  actionSubReasonCode: string;
   orgSn: string;
-  orgPn: string;
+  orgPartSn: string;
+  orgPartDesc: string;
   newSn: string;
-  newPn: string;
-  initialSN: string;
-  loc: string;
-  memo: string;
-  action: string;
-  source: string;
-  engineer: string;
-  createDate: string;
+  newPartSn: string;
+  newPartDesc: string;
+  exceptionCode: string;
+  exceptionSubReasonCode: string;
+  repairEng: string;
   modifyDate: string;
-  ecnRcnNo: string;
-  technician: string;
-  equipmentNo: string;
-  atpErrorCode: string;
 }
 
 export interface ClaimCodeItem {
@@ -370,7 +364,7 @@ USBVT81285: Deleted RMA: Email Issue`,
           zip: '87507',
           address: '45 Los Pinos Rd #13 SANTA FE NM 87507, USA',
           fullAddr: '45 Los Pinos Rd #13 SANTA FE NM 87507, USA,USA',
-          onSiteDistance: '', // Start empty for no default
+          onSiteDistance: '',
         },
         shipOutInfo: {
           shippingTypeDesc: 'Mail Out',
@@ -457,32 +451,28 @@ function generateKboData(productId: number, sn: string): KboItem[] {
 };
   
 function generateRepairDetailData(productId: number, sn: string): RepairDetailItem[] {
-    const baseData = [
-      { claimGroup: '[MBP1005] External mechanism parts and appearance problem', claimCode: '[MBP1005] Comments/poems on Keycap from user\'s side', problemGroup: '[PVL0006] Scratch, Crack, Dent, Bump, Dim...', problemCode: '[PVL0006-2] Internal broken/leakage in the cover/case', subReasonCode: '[R00-1] Replace new parts to solve the problem', actionGroup: '[R] Repair Operation', actionCode: '[R14] Add or replace new parts can solve the problem', orgPn: '18010-16023300', newPn: '18010-16023300', initialSN: sn, engineer: 'Huy Ngo' },
-      { claimGroup: '[RLF901] Related Parts Code', claimCode: '[RLF901] Related Parts Code', problemGroup: '[PUB001] Related Parts', problemCode: '[PUB001] Related Parts', subReasonCode: '[R00-2] Replace new parts to solve the problem', actionGroup: '[R] Repair Operation', actionCode: '[R14] Add or replace new parts can solve the problem', orgPn: '13NR0D90L02011', newPn: '13NR0D90L02011', initialSN: '', engineer: 'Laney Chiu' },
-    ];
-  
     const items: RepairDetailItem[] = [];
     for (let i = 0; i < 20; i++) {
-        const baseItem = baseData[i % baseData.length];
-        const engineers = ['Huy Ngo', 'Laney Chiu', 'JimmyYan', 'Robert Chen', 'Jane Doe'];
         items.push({
-            ...baseItem,
             id: `${productId}-${i}`,
-            seqNo: `${i + 1}`,
-            orgSn: sn,
-            newSn: i % 2 === 0 ? `NEWSN-RP-${productId}-${i}`: '',
-            loc: `LOC${productId}-${i}`,
-            memo: `Repair memo for ${sn}, item ${i+1}`,
-            action: i % 3 === 0 ? 'KBO' : 'REPAIR',
-            source: 'REPAIR',
-            createDate: `2025-09-${(12 + i % 15) + 1} 07:28:27`,
-            modifyDate: `2025-09-${(12 + i % 15) + 1} 07:29:50`,
-            ecnRcnNo: `ECN-${productId}-${i}`,
-            technician: `Tech ${i + 1}`,
-            equipmentNo: i % 2 === 0 ? 'WISTRON' : 'PEGATRON',
-            atpErrorCode: i % 5 === 0 ? `E${100+i}` : '',
-            engineer: engineers[i % engineers.length]
+            repairDetailSeq: '2',
+            kboSeq: '',
+            claimCode: 'Cosmetic parts or Keycap has (Scratch, Crack, Dent, Bump, Dirty, Paint peeling off) or Loose / missing screws',
+            problemGroup: 'Mechanical Error',
+            problemCode: 'Panel Broken/leakage in the inner layer',
+            actionGroup: 'Repair OK',
+            actionCode: 'Add or replace new parts can solve the problem',
+            actionSubReasonCode: 'Replace new parts to solve the problem',
+            orgSn: '18010-1606020064BJ036TM',
+            orgPartSn: '18010-16040200',
+            orgPartDesc: "LCD 16.0' WQXGA WV EDP 240HZ",
+            newSn: '',
+            newPartSn: '18010-16023300',
+            newPartDesc: "LCD 16.0' WQXGA WV EDP 240HZ",
+            exceptionCode: '',
+            exceptionSubReasonCode: '',
+            repairEng: 'Huy Ngo',
+            modifyDate: '2025/9/11'
         });
     }
     return items;
