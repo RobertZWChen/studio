@@ -333,6 +333,9 @@ USBVT81285: Deleted RMA: Email Issue`,
       const newPartNo = `90NR0II5-M00${100 + i}`;
       const isCid = i % 3 === 0;
 
+      // Special case for demonstrate scrolling: product index 1 has 10 claim items
+      const claimCount = i === 1 ? 10 : (i === 0 ? 1 : 5);
+
       return {
         id: productId,
         sn: sn,
@@ -377,28 +380,16 @@ USBVT81285: Deleted RMA: Email Issue`,
           country: 'US',
           zip: '87507',
         },
-        claimCodeList: i === 0 ? [
-          {
-            id: '1-1',
-            seqNo: '1',
-            claimType: 'Customer',
-            claimGroup: 'External mechanism parts and appearance problem',
-            claimCode: 'Cosmetic parts or Keycap has (Scratch, Crack, Dent, Bump, Dirty, Paint peeling off) or Loose / missing screws',
-            frequency: 'Always',
-            connectivity: 'N/A',
-            scenario: 'During General Use',
-            callCase: 'N2508024898-0001'
-          }
-        ] : Array.from({ length: 5 }, (__, j) => ({
+        claimCodeList: Array.from({ length: claimCount }, (__, j) => ({
           id: `${productId}-${j + 1}`,
           seqNo: `${j + 1}`,
-          claimType: 'Hardware',
-          claimGroup: `CG0${(j % 3) + 1}`,
-          claimCode: `[CODE-${productId}-${j + 1}] Generic cosmetic or functional issue description.`,
-          frequency: 'Sometimes',
+          claimType: i === 0 && j === 0 ? 'Customer' : 'Hardware',
+          claimGroup: i === 0 && j === 0 ? 'External mechanism parts and appearance problem' : `CG0${(j % 3) + 1}`,
+          claimCode: i === 0 && j === 0 ? 'Cosmetic parts or Keycap has (Scratch, Crack, Dent, Bump, Dirty, Paint peeling off) or Loose / missing screws' : `[CODE-${productId}-${j + 1}] Generic cosmetic or functional issue description.`,
+          frequency: 'Always',
           connectivity: 'N/A',
           scenario: 'During General Use',
-          callCase: `N250802${4000 + productId}-${j}`
+          callCase: i === 0 && j === 0 ? 'N2508024898-0001' : `N250802${4000 + productId}-${j}`
         })),
         quotation: {
           quotationInvoice: `REP-USBVT81287-${productId}`,
@@ -529,11 +520,6 @@ function generateBusinessLogData(productId: number, sn: string): BusinessLogItem
     });
     return logs;
 };
-
-export interface HeaderStatus { id: number; status: string; tranMemo: string; entryDate: string; entryUser: string; }
-export interface QuotationTrans { id: number; createDate: string; status: string; createUser: string; memo: string; }
-export interface MessageTrans { id: number; createDate: string; messageType: string; createUser: string; transResult: string; autoManual: string; resend: string; transferRmaCenter: string; memo: string; }
-export interface HeaderMemoTrans { id: number; memoType: string; sourceSeq: number; modifyDate: string; modifyUser: string; memo: string; }
 
 export interface RmaData {
   rmaInfo: RmaInfo;
