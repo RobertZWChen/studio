@@ -10,13 +10,13 @@ interface ShipOutInfoProps {
   shippingInfo: ShippingInfo;
 }
 
-const ReadOnlyField = ({ label, value }: { label: string; value?: string }) => (
+const Field = ({ label, value, readOnly = false }: { label: string; value?: string; readOnly?: boolean }) => (
   <div className="space-y-1">
     <Label className="font-bold text-black">{label}</Label>
     <Input 
-      readOnly 
-      disabled
-      value={value || ''} 
+      readOnly={readOnly} 
+      disabled={readOnly}
+      defaultValue={value || ''} 
       className="text-left h-10 border-muted focus-visible:ring-0 focus-visible:ring-offset-0 text-black" 
     />
   </div>
@@ -26,18 +26,18 @@ export function ShipOutInfo({ shippingInfo }: ShipOutInfoProps) {
   return (
     <GroupBox title="Ship Out Info" collapsible={true} className="text-black">
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-4">
-        <ReadOnlyField label="First Name" value={shippingInfo.firstName} />
-        <ReadOnlyField label="Shipping Type Desc" value={shippingInfo.shippingTypeDesc} />
-        <ReadOnlyField label="Shipout Forwarder" value={shippingInfo.shipoutForwarder} />
-        <ReadOnlyField label="Shipout Tracking No" value={shippingInfo.shipoutTrackingNo} />
-        <ReadOnlyField label="Pick Up Date / Time" value={shippingInfo.pickupDateTime} />
-        <ReadOnlyField label="Delivered Date / Time" value={shippingInfo.deliveredDateTime} />
-        <ReadOnlyField label="City (Lean)" value={shippingInfo.city} />
-        <ReadOnlyField label="State (Lean)" value={shippingInfo.state} />
-        <ReadOnlyField label="Country (Region)(Lean)" value={shippingInfo.country} />
-        <ReadOnlyField label="Zip (Lean)" value={shippingInfo.zip} />
-        <ReadOnlyField label="Address (Lean)" value={shippingInfo.address} />
-        <ReadOnlyField label="Full Addr" value={shippingInfo.fullAddr} />
+        <Field label="First Name" value={shippingInfo.firstName} />
+        <Field label="Shipping Type Desc" value={shippingInfo.shippingTypeDesc} />
+        <Field label="Shipout Forwarder" value={shippingInfo.shipoutForwarder} />
+        <Field label="Shipout Tracking No" value={shippingInfo.shipoutTrackingNo} />
+        <Field label="Pick Up Date / Time" value={shippingInfo.pickupDateTime} />
+        <Field label="Delivered Date / Time" value={shippingInfo.deliveredDateTime} />
+        <Field label="City (Lean)" value={shippingInfo.city} />
+        <Field label="State (Lean)" value={shippingInfo.state} />
+        <Field label="Country (Region)(Lean)" value={shippingInfo.country} />
+        <Field label="Zip (Lean)" value={shippingInfo.zip} />
+        <Field label="Address (Lean)" value={shippingInfo.address} readOnly={true} />
+        <Field label="Full Addr" value={shippingInfo.fullAddr} readOnly={true} />
       </div>
     </GroupBox>
   );
