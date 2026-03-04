@@ -1,3 +1,4 @@
+
 "use client";
 
 import type { RmaInfo } from "@/lib/rma-data";
@@ -26,10 +27,7 @@ export function OtherDetailsModal({ rmaInfo }: OtherDetailsModalProps) {
           <DatePickerField label="Closed Date" dateVal={rmaInfo.closedDate} disabled />
           <div className="space-y-1"><Label>Transfer RMA number</Label><Input value={rmaInfo.transferRmaNumber} disabled /></div>
           
-          <div className="space-y-1"><Label>Dest Port</Label><Input value={rmaInfo.destPort} disabled /></div>
-          <div className="space-y-1"><Label>Transaction ID</Label><Input value={rmaInfo.transactionID} disabled /></div>
-          
-          <div className="space-y-1"><Label>SH Transaction ID</Label><Input value={rmaInfo.shTransactionID} disabled /></div>
+          <div className="space-y-1"><Label>Charge Fee</Label><Input value={rmaInfo.chargeFee?.toFixed(2)} disabled /></div>
           <div className="flex items-end pb-1">
             <div className="flex items-center space-x-2">
                 <Checkbox id="cid" defaultChecked={rmaInfo.cid} disabled />

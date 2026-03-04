@@ -19,6 +19,7 @@ export interface RmaInfo {
   applyQty?: number;
   transferRmaNumber?: string;
   transactionID?: string;
+  chargeFee?: number;
   cid?: boolean;
   serviceType?: string;
   fedexNo?: string;
@@ -208,7 +209,7 @@ export interface Product {
 export interface HeaderStatus { id: number; status: string; tranMemo: string; entryDate: string; entryUser: string; }
 export interface QuotationTrans { id: number; createDate: string; status: string; createUser: string; memo: string; }
 export interface MessageTrans { id: number; createDate: string; messageType: string; createUser: string; transResult: string; autoManual: string; resend: string; transferRmaCenter: string; memo: string; }
-export interface MemoTrans { id: number; memoType: string; sourceSeq: number; modifyDate: string; modifyUser: string; memo: string; }
+export interface HeaderMemoTrans { id: number; memoType: string; sourceSeq: number; modifyDate: string; modifyUser: string; memo: string; }
 
 export interface RmaData {
   rmaInfo: RmaInfo;
@@ -218,7 +219,7 @@ export interface RmaData {
   itemStatusData: ItemStatus[];
   quotationTransData: QuotationTrans[];
   messageTransData: MessageTrans[];
-  memoTransData: MemoTrans[];
+  memoTransData: HeaderMemoTrans[];
 }
 
 const generateKboData = (productId: number, sn: string): KboItem[] => {
@@ -347,7 +348,7 @@ const messageTransData: MessageTrans[] = [
   { id: 3, createDate: '2025-09-12 07:31:45', messageType: 'EMAIL_en-US_SHIP2', createUser: 'Huy Ngo', transResult: 'SUCCESS', autoManual: 'AUTO', resend: '', transferRmaCenter: '', memo: '45 Los Pinos Rd #13 SANTA FE NM 87507, USA brayanchavez69351416@icloud.com' },
 ];
 
-const memoTransData: MemoTrans[] = [
+const memoTransData: HeaderMemoTrans[] = [
   { id: 1, memoType: 'Customer Memo', sourceSeq: 1, modifyDate: '2025-08-22 07:34:40', modifyUser: 'Raheim R.', memo: '2026-05-21 USBVT81285:Deleted RMA: Email Issue Would like to Utilize ADP? Not Eligible' },
   { id: 2, memoType: 'Problem Description', sourceSeq: 1, modifyDate: '2025-08-29 07:28:06', modifyUser: 'JimmyYan', memo: 'WARRANTY STATUS:IW PRODUCT ISSUE: Device dropped-Screen bent with chips.' },
   { id: 3, memoType: 'Repair Solution', sourceSeq: 1, modifyDate: '2025-09-12 07:28:06', modifyUser: 'Huy Ngo', memo: '1. Tech name: Tech 2 2. Tech Diagnosis Steps: CID: case bent, replace LCD, LCD cover, LCD bezel. CID: ...' },
@@ -376,6 +377,7 @@ export const rmaData: RmaData = {
     applyQty: 1,
     transferRmaNumber: "TR-RMA-555",
     transactionID: "TID-XYZ",
+    chargeFee: 653.64,
     cid: true,
     serviceType: "FEDEX_GROUND",
     fedexNo: "791905862250",
@@ -529,5 +531,3 @@ USBVT81285: Deleted RMA: Email Issue`,
   messageTransData,
   memoTransData,
 };
-
-    
