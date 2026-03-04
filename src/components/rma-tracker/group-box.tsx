@@ -18,7 +18,7 @@ interface GroupBoxProps {
 export function GroupBox({ title, children, className, contentClassName, collapsible = false, defaultOpen = true }: GroupBoxProps) {
   const [isOpen, setIsOpen] = useState(defaultOpen);
 
-  const headerStyles = "relative w-full bg-muted py-2 font-bold rounded-t-md text-black border-b-2 border-black text-center text-lg";
+  const headerStyles = "relative w-full bg-muted py-2 font-bold rounded-t-md text-black border-b border-black text-center text-lg";
 
   if (!collapsible) {
     return (

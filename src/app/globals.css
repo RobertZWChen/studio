@@ -74,6 +74,13 @@ body {
     @apply font-bold;
   }
   .border-heavy {
-    @apply border-2 border-black;
+    @apply border border-black;
+  }
+}
+
+@layer utilities {
+  .border-b-thin {
+    border-bottom-width: 1px;
+    border-bottom-color: black;
   }
 }
