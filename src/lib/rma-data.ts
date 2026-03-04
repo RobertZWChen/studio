@@ -18,7 +18,6 @@ export interface RmaInfo {
   applyQty?: number;
   transferRmaNumber?: string;
   transactionID?: string;
-  chargeFee?: number;
   cid?: boolean;
   serviceType?: string;
   fedexNo?: string;
@@ -196,6 +195,7 @@ export interface Product {
   memo: string;
   problemDescription: string;
   repairSolution: string;
+  chargeFee: number;
   shipInInfo: ShippingInfo;
   shipOutInfo: ShippingInfo;
   kboData: KboItem[];
@@ -378,8 +378,6 @@ export const rmaData: RmaData = {
     applyQty: 1,
     transferRmaNumber: "TR-RMA-555",
     transactionID: "TID-XYZ",
-    chargeFee: 653.64,
-    cid: true,
     serviceType: "FEDEX_GROUND",
     fedexNo: "791905862250",
     fedexUrl: "https://www.fedex.com/fedextrack/?trknbr=791905862250",
@@ -469,6 +467,7 @@ USBVT81285: Deleted RMA: Email Issue`,
         memo: i % 3 === 0 ? `Memo for SN ${sn}` : "",
         problemDescription: problemDescriptions[i % problemDescriptions.length],
         repairSolution: repairSolutions[i % repairSolutions.length],
+        chargeFee: 500.00 + (productId * 25.5),
         shipInInfo: {
           shippingTypeDesc: 'Mail in/Out',
           forwarder: 'FEDEX_US',

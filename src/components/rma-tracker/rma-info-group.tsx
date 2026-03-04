@@ -1,6 +1,6 @@
 "use client";
 
-import type { RmaInfo } from "@/lib/rma-data";
+import type { RmaInfo, Product } from "@/lib/rma-data";
 import { GroupBox } from "@/components/rma-tracker/group-box";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -10,6 +10,7 @@ import { format } from "date-fns";
 
 interface RmaInfoGroupProps {
   rmaInfo: RmaInfo;
+  selectedProduct: Product;
   onOpenModal: (title: string, content: React.ReactNode, className?: string) => void;
 }
 
@@ -20,7 +21,7 @@ const InfoField = ({ label, value, disabled = false }: { label: string; value?: 
   </div>
 );
 
-export function RmaInfoGroup({ rmaInfo, onOpenModal }: RmaInfoGroupProps) {
+export function RmaInfoGroup({ rmaInfo, selectedProduct, onOpenModal }: RmaInfoGroupProps) {
   return (
     <GroupBox title="RMA Info" className="h-full">
       <div className="grid grid-cols-2 gap-x-6 gap-y-4">
@@ -45,7 +46,7 @@ export function RmaInfoGroup({ rmaInfo, onOpenModal }: RmaInfoGroupProps) {
         </div>
       </div>
       <div className="mt-4">
-        <Button onClick={() => onOpenModal("Details", <OtherDetailsModal rmaInfo={rmaInfo} />, "sm:max-w-[960px]")} className="w-full">Details</Button>
+        <Button onClick={() => onOpenModal("Details", <OtherDetailsModal rmaInfo={rmaInfo} chargeFee={selectedProduct.chargeFee} />, "sm:max-w-[960px]")} className="w-full">Details</Button>
       </div>
     </GroupBox>
   );

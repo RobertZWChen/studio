@@ -52,7 +52,11 @@ export function RmaStatusTab({ data, selectedProduct, onOpenModal, textModalCont
                     </CollapsibleTrigger>
                     <CollapsibleContent>
                         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 p-4">
-                            <RmaInfoGroup rmaInfo={data.rmaInfo} onOpenModal={onOpenModal} />
+                            <RmaInfoGroup 
+                              rmaInfo={data.rmaInfo} 
+                              selectedProduct={selectedProduct}
+                              onOpenModal={onOpenModal} 
+                            />
                             <CustomerInfoGroup customerInfo={data.customerInfo} />
                         </div>
                     </CollapsibleContent>

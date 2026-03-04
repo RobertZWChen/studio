@@ -1,4 +1,3 @@
-
 "use client";
 
 import type { RmaInfo } from "@/lib/rma-data";
@@ -12,9 +11,10 @@ import React from "react";
 
 interface OtherDetailsModalProps {
   rmaInfo: RmaInfo;
+  chargeFee?: number;
 }
 
-export function OtherDetailsModal({ rmaInfo }: OtherDetailsModalProps) {
+export function OtherDetailsModal({ rmaInfo, chargeFee }: OtherDetailsModalProps) {
   return (
     <div className="space-y-4 p-1">
       {/* RMA Info Section */}
@@ -26,7 +26,7 @@ export function OtherDetailsModal({ rmaInfo }: OtherDetailsModalProps) {
           <DatePickerField label="Closed Date" dateVal={rmaInfo.closedDate} disabled />
           <div className="space-y-1"><Label>Transfer RMA number</Label><Input value={rmaInfo.transferRmaNumber} disabled /></div>
           
-          <div className="space-y-1"><Label>Charge Fee</Label><Input value={rmaInfo.chargeFee?.toFixed(2)} disabled /></div>
+          <div className="space-y-1"><Label>Charge Fee</Label><Input value={chargeFee?.toFixed(2) || '0.00'} disabled /></div>
         </div>
       </GroupBox>
 
