@@ -14,13 +14,24 @@ export function TransactionTab({ rmaData, selectedProduct }: TransactionTabProps
     const { quotationTransData, messageTransData, memoTransData } = rmaData;
     const { itemStatusData } = selectedProduct;
 
+    const headerStatusRows = [
+        { seqNo: "1", applyNo: "7856360", rmaNo: "USBVT81287", headerStatus: "PENDING", tranMemo: "repair-rest", createDate: "2025-08-22 07:34:40", creator: "Raheim R." },
+        { seqNo: "2", applyNo: "7856360", rmaNo: "USBVT81287", headerStatus: "APPLY", tranMemo: "repair-rest", createDate: "2025-08-22 07:34:40", creator: "Raheim R." },
+        { seqNo: "3", applyNo: "7856360", rmaNo: "USBVT81287", headerStatus: "ACCEPT", tranMemo: "repair-rest", createDate: "2025-08-22 07:34:40", creator: "Raheim R." },
+        { seqNo: "4", applyNo: "7856360", rmaNo: "USBVT81287", headerStatus: "RECEIVE", tranMemo: "", createDate: "2025-08-29 07:26:15", creator: "JimmyYan" },
+        { seqNo: "5", applyNo: "7856360", rmaNo: "USBVT81287", headerStatus: "KEYIN", tranMemo: "", createDate: "2025-08-29 07:28:06", creator: "JimmyYan" },
+        { seqNo: "6", applyNo: "7856360", rmaNo: "USBVT81287", headerStatus: "REPAIR", tranMemo: "repair-web submitToRepair", createDate: "2025-08-29 07:28:32", creator: "JimmyYan" },
+        { seqNo: "7", applyNo: "7856360", rmaNo: "USBVT81287", headerStatus: "SHIP", tranMemo: "", createDate: "2025-09-12 07:29:56", creator: "Huy Ngo" },
+        { seqNo: "8", applyNo: "7856360", rmaNo: "USBVT81287", headerStatus: "CLOSED", tranMemo: "", createDate: "2025-09-12 07:31:44", creator: "Huy Ngo" },
+    ];
+
   return (
     <ScrollArea className="h-full">
       <div className="p-4 space-y-4">
         <GroupBox title="Header Status" contentClassName="p-0" collapsible={true}>
-            <div className="border-t">
+            <ScrollArea className="h-60 border-t">
               <Table className="table-fixed w-full border-collapse">
-                <TableHeader className="bg-muted">
+                <TableHeader className="bg-muted sticky top-0 z-10">
                   <TableRow className="border-b-2 border-black hover:bg-muted">
                     <TableHead className="text-center font-bold h-10 px-1 text-xs text-black">Seq No</TableHead>
                     <TableHead className="text-center font-bold h-10 px-1 text-xs text-black">Apply No</TableHead>
@@ -32,18 +43,20 @@ export function TransactionTab({ rmaData, selectedProduct }: TransactionTabProps
                   </TableRow>
                 </TableHeader>
                 <TableBody>
-                  <TableRow className="border-b border-muted-foreground/20 hover:bg-muted/30">
-                    <TableCell className="text-center p-2 text-xs text-black">1</TableCell>
-                    <TableCell className="text-center p-2 text-xs text-black">7856360</TableCell>
-                    <TableCell className="text-center p-2 text-xs text-black">USBVT81287</TableCell>
-                    <TableCell className="text-center p-2 text-xs text-black font-bold">PENDING</TableCell>
-                    <TableCell className="text-center p-2 text-xs text-black">repair-rest</TableCell>
-                    <TableCell className="text-center p-2 text-xs text-black">2025-08-22 07:34:40</TableCell>
-                    <TableCell className="text-center p-2 text-xs text-black">Raheim R.</TableCell>
-                  </TableRow>
+                    {headerStatusRows.map((row) => (
+                        <TableRow key={row.seqNo} className="border-b border-muted-foreground/20 hover:bg-muted/30">
+                            <TableCell className="text-center p-2 text-xs text-black">{row.seqNo}</TableCell>
+                            <TableCell className="text-center p-2 text-xs text-black">{row.applyNo}</TableCell>
+                            <TableCell className="text-center p-2 text-xs text-black">{row.rmaNo}</TableCell>
+                            <TableCell className="text-center p-2 text-xs text-black font-bold">{row.headerStatus}</TableCell>
+                            <TableCell className="text-center p-2 text-xs text-black">{row.tranMemo}</TableCell>
+                            <TableCell className="text-center p-2 text-xs text-black">{row.createDate}</TableCell>
+                            <TableCell className="text-center p-2 text-xs text-black">{row.creator}</TableCell>
+                        </TableRow>
+                    ))}
                 </TableBody>
               </Table>
-            </div>
+            </ScrollArea>
         </GroupBox>
 
         <GroupBox title="Item Status" contentClassName="p-0" collapsible={true}>
