@@ -53,7 +53,7 @@ export function RepairInfoSection({ product, onOpenModal }: RepairInfoSectionPro
 
   return (
     <GroupBox title="Repair Info" className="h-full text-black" collapsible={true}>
-        <div className="grid grid-cols-1 gap-y-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-4">
             {/* Row 1: Serial No, CID */}
             <div className="space-y-1">
                 <Label className="font-bold text-black">Serial No</Label>

@@ -24,7 +24,7 @@ const ReadOnlyField = ({ label, value }: { label: string; value?: string }) => (
 export function ShipOutInfo({ shippingInfo }: ShipOutInfoProps) {
   return (
     <GroupBox title="Ship Out Info" collapsible={true} className="text-black">
-      <div className="grid grid-cols-1 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-4">
         <ReadOnlyField label="First Name" value={shippingInfo.firstName} />
         <ReadOnlyField label="Shipping Type Desc" value={shippingInfo.shippingTypeDesc} />
         <ReadOnlyField label="Shipout Forwarder" value={shippingInfo.shipoutForwarder} />
