@@ -2,8 +2,9 @@
 
 import { GroupBox } from "../group-box";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { ScrollArea } from "@/components/ui/scroll-area";
+import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area";
 import type { RmaData } from "@/lib/rma-data";
+import { cn } from "@/lib/utils";
 
 interface TransactionTabProps {
   rmaData: RmaData;
@@ -37,18 +38,12 @@ export function TransactionTab({ rmaData }: TransactionTabProps) {
         { rmaNo: "USBVT81287", sn: "SCNRKD00036950A", status: "CLOSED", memo: "O-CID;", date: "2025-09-12 07:31:44", creator: "Huy Ngo" },
     ];
 
-    const ValueCell = ({ children }: { children: React.ReactNode }) => (
-        <div className="whitespace-nowrap overflow-x-auto overflow-y-hidden max-w-full text-center scrollbar-hide">
-            {children}
-        </div>
-    );
-
     return (
         <ScrollArea className="h-full">
             <div className="p-4 space-y-4">
                 <GroupBox title="Header Status" contentClassName="p-0" collapsible={true}>
                     <ScrollArea className="h-60 border-t">
-                        <Table className="table-fixed w-full border-collapse">
+                        <Table className="table-fixed w-full border-collapse min-w-[1200px]">
                             <TableHeader className="bg-muted sticky top-0 z-10 shadow-sm">
                                 <TableRow className="border-b-2 border-black hover:bg-muted">
                                     <TableHead className="text-center font-bold h-10 px-1 text-xs text-black">Seq No</TableHead>
@@ -63,23 +58,24 @@ export function TransactionTab({ rmaData }: TransactionTabProps) {
                             <TableBody>
                                 {headerStatusRows.map((row) => (
                                     <TableRow key={row.seqNo} className="border-b border-muted-foreground/20 hover:bg-muted/30">
-                                        <TableCell className="p-2 text-xs text-black"><ValueCell>{row.seqNo}</ValueCell></TableCell>
-                                        <TableCell className="p-2 text-xs text-black"><ValueCell>{row.applyNo}</ValueCell></TableCell>
-                                        <TableCell className="p-2 text-xs text-black"><ValueCell>{row.rmaNo}</ValueCell></TableCell>
-                                        <TableCell className="p-2 text-xs text-black font-bold"><ValueCell>{row.headerStatus}</ValueCell></TableCell>
-                                        <TableCell className="p-2 text-xs text-black"><ValueCell>{row.tranMemo}</ValueCell></TableCell>
-                                        <TableCell className="p-2 text-xs text-black"><ValueCell>{row.createDate}</ValueCell></TableCell>
-                                        <TableCell className="p-2 text-xs text-black"><ValueCell>{row.creator}</ValueCell></TableCell>
+                                        <TableCell className="p-2 text-xs text-black text-center truncate">{row.seqNo}</TableCell>
+                                        <TableCell className="p-2 text-xs text-black text-center truncate">{row.applyNo}</TableCell>
+                                        <TableCell className="p-2 text-xs text-black text-center truncate">{row.rmaNo}</TableCell>
+                                        <TableCell className="p-2 text-xs text-black text-center font-bold truncate">{row.headerStatus}</TableCell>
+                                        <TableCell className="p-2 text-xs text-black text-center truncate">{row.tranMemo}</TableCell>
+                                        <TableCell className="p-2 text-xs text-black text-center truncate">{row.createDate}</TableCell>
+                                        <TableCell className="p-2 text-xs text-black text-center truncate">{row.creator}</TableCell>
                                     </TableRow>
                                 ))}
                             </TableBody>
                         </Table>
+                        <ScrollBar orientation="horizontal" />
                     </ScrollArea>
                 </GroupBox>
 
                 <GroupBox title="Item Status" contentClassName="p-0" collapsible={true}>
                     <ScrollArea className="h-60 border-t">
-                        <Table className="table-fixed w-full border-collapse">
+                        <Table className="table-fixed w-full border-collapse min-w-[1000px]">
                             <TableHeader className="bg-muted sticky top-0 z-10 shadow-sm">
                                 <TableRow className="border-b-2 border-black hover:bg-muted">
                                     <TableHead className="text-center font-bold h-10 px-1 text-xs text-black">RMA No</TableHead>
@@ -93,22 +89,23 @@ export function TransactionTab({ rmaData }: TransactionTabProps) {
                             <TableBody>
                                 {itemStatusRows.map((row, index) => (
                                     <TableRow key={index} className="border-b border-muted-foreground/20 hover:bg-muted/30">
-                                        <TableCell className="p-2 text-xs text-black"><ValueCell>{row.rmaNo}</ValueCell></TableCell>
-                                        <TableCell className="p-2 text-xs text-black"><ValueCell>{row.sn}</ValueCell></TableCell>
-                                        <TableCell className="p-2 text-xs text-black font-bold"><ValueCell>{row.status}</ValueCell></TableCell>
-                                        <TableCell className="p-2 text-xs text-black"><ValueCell>{row.memo}</ValueCell></TableCell>
-                                        <TableCell className="p-2 text-xs text-black"><ValueCell>{row.date}</ValueCell></TableCell>
-                                        <TableCell className="p-2 text-xs text-black"><ValueCell>{row.creator}</ValueCell></TableCell>
+                                        <TableCell className="p-2 text-xs text-black text-center truncate">{row.rmaNo}</TableCell>
+                                        <TableCell className="p-2 text-xs text-black text-center truncate">{row.sn}</TableCell>
+                                        <TableCell className="p-2 text-xs text-black text-center font-bold truncate">{row.status}</TableCell>
+                                        <TableCell className="p-2 text-xs text-black text-center truncate">{row.memo}</TableCell>
+                                        <TableCell className="p-2 text-xs text-black text-center truncate">{row.date}</TableCell>
+                                        <TableCell className="p-2 text-xs text-black text-center truncate">{row.creator}</TableCell>
                                     </TableRow>
                                 ))}
                             </TableBody>
                         </Table>
+                        <ScrollBar orientation="horizontal" />
                     </ScrollArea>
                 </GroupBox>
 
                 <GroupBox title="Quotation Trans" contentClassName="p-0" collapsible={true}>
                     <ScrollArea className="h-60 border-t">
-                        <Table className="table-fixed w-full border-collapse">
+                        <Table className="table-fixed w-full border-collapse min-w-[800px]">
                             <TableHeader className="bg-muted sticky top-0 z-10 shadow-sm">
                                 <TableRow className="border-b-2 border-black hover:bg-muted">
                                     <TableHead className="text-center font-bold h-10 px-1 text-xs text-black">Create Date</TableHead>
@@ -120,20 +117,21 @@ export function TransactionTab({ rmaData }: TransactionTabProps) {
                             <TableBody>
                                 {quotationTransData.map(row => (
                                     <TableRow key={row.id} className="border-b border-muted-foreground/20 hover:bg-muted/30">
-                                        <TableCell className="p-2 text-xs text-black"><ValueCell>{row.createDate}</ValueCell></TableCell>
-                                        <TableCell className="p-2 text-xs text-black"><ValueCell>{row.status}</ValueCell></TableCell>
-                                        <TableCell className="p-2 text-xs text-black"><ValueCell>{row.createUser}</ValueCell></TableCell>
-                                        <TableCell className="p-2 text-xs text-black"><ValueCell>{row.memo}</ValueCell></TableCell>
+                                        <TableCell className="p-2 text-xs text-black text-center truncate">{row.createDate}</TableCell>
+                                        <TableCell className="p-2 text-xs text-black text-center truncate">{row.status}</TableCell>
+                                        <TableCell className="p-2 text-xs text-black text-center truncate">{row.createUser}</TableCell>
+                                        <TableCell className="p-2 text-xs text-black text-center truncate">{row.memo}</TableCell>
                                     </TableRow>
                                 ))}
                             </TableBody>
                         </Table>
+                        <ScrollBar orientation="horizontal" />
                     </ScrollArea>
                 </GroupBox>
 
                 <GroupBox title="Message Trans" contentClassName="p-0" collapsible={true}>
                     <ScrollArea className="h-60 border-t">
-                        <Table className="table-fixed w-full border-collapse">
+                        <Table className="table-fixed w-full border-collapse min-w-[1400px]">
                             <TableHeader className="bg-muted sticky top-0 z-10 shadow-sm">
                                 <TableRow className="border-b-2 border-black hover:bg-muted">
                                     <TableHead className="text-center font-bold h-10 px-1 text-xs text-black">Create Date</TableHead>
@@ -149,24 +147,25 @@ export function TransactionTab({ rmaData }: TransactionTabProps) {
                             <TableBody>
                                 {messageTransData.map((row) => (
                                     <TableRow key={row.id} className="border-b border-muted-foreground/20 hover:bg-muted/30">
-                                        <TableCell className="p-2 text-xs text-black"><ValueCell>{row.createDate}</ValueCell></TableCell>
-                                        <TableCell className="p-2 text-xs text-black"><ValueCell>{row.messageType}</ValueCell></TableCell>
-                                        <TableCell className="p-2 text-xs text-black"><ValueCell>{row.createUser}</ValueCell></TableCell>
-                                        <TableCell className="p-2 text-xs text-black"><ValueCell>{row.transResult}</ValueCell></TableCell>
-                                        <TableCell className="p-2 text-xs text-black"><ValueCell>{row.autoManual}</ValueCell></TableCell>
-                                        <TableCell className="p-2 text-xs text-black"><ValueCell>{row.resend}</ValueCell></TableCell>
-                                        <TableCell className="p-2 text-xs text-black"><ValueCell>{row.transferRmaCenter}</ValueCell></TableCell>
-                                        <TableCell className="p-2 text-xs text-black"><ValueCell>{row.memo}</ValueCell></TableCell>
+                                        <TableCell className="p-2 text-xs text-black text-center truncate">{row.createDate}</TableCell>
+                                        <TableCell className="p-2 text-xs text-black text-center truncate">{row.messageType}</TableCell>
+                                        <TableCell className="p-2 text-xs text-black text-center truncate">{row.createUser}</TableCell>
+                                        <TableCell className="p-2 text-xs text-black text-center truncate">{row.transResult}</TableCell>
+                                        <TableCell className="p-2 text-xs text-black text-center truncate">{row.autoManual}</TableCell>
+                                        <TableCell className="p-2 text-xs text-black text-center truncate">{row.resend}</TableCell>
+                                        <TableCell className="p-2 text-xs text-black text-center truncate">{row.transferRmaCenter}</TableCell>
+                                        <TableCell className="p-2 text-xs text-black text-center truncate">{row.memo}</TableCell>
                                     </TableRow>
                                 ))}
                             </TableBody>
                         </Table>
+                        <ScrollBar orientation="horizontal" />
                     </ScrollArea>
                 </GroupBox>
 
                 <GroupBox title="Memo Trans" contentClassName="p-0" collapsible={true}>
                     <ScrollArea className="h-60 border-t">
-                        <Table className="table-fixed w-full border-collapse">
+                        <Table className="table-fixed w-full border-collapse min-w-[1000px]">
                             <TableHeader className="bg-muted sticky top-0 z-10 shadow-sm">
                                 <TableRow className="border-b-2 border-black hover:bg-muted">
                                     <TableHead className="text-center font-bold h-10 px-1 text-xs text-black">Memo Type</TableHead>
@@ -179,15 +178,16 @@ export function TransactionTab({ rmaData }: TransactionTabProps) {
                             <TableBody>
                                 {memoTransData.map((row) => (
                                     <TableRow key={row.id} className="border-b border-muted-foreground/20 hover:bg-muted/30">
-                                        <TableCell className="p-2 text-xs text-black"><ValueCell>{row.memoType}</ValueCell></TableCell>
-                                        <TableCell className="p-2 text-xs text-black"><ValueCell>{row.sourceSeq}</ValueCell></TableCell>
-                                        <TableCell className="p-2 text-xs text-black"><ValueCell>{row.modifyDate}</ValueCell></TableCell>
-                                        <TableCell className="p-2 text-xs text-black"><ValueCell>{row.modifyUser}</ValueCell></TableCell>
-                                        <TableCell className="p-2 text-xs text-black"><ValueCell>{row.memo}</ValueCell></TableCell>
+                                        <TableCell className="p-2 text-xs text-black text-center truncate">{row.memoType}</TableCell>
+                                        <TableCell className="p-2 text-xs text-black text-center truncate">{row.sourceSeq}</TableCell>
+                                        <TableCell className="p-2 text-xs text-black text-center truncate">{row.modifyDate}</TableCell>
+                                        <TableCell className="p-2 text-xs text-black text-center truncate">{row.modifyUser}</TableCell>
+                                        <TableCell className="p-2 text-xs text-black text-center truncate">{row.memo}</TableCell>
                                     </TableRow>
                                 ))}
                             </TableBody>
                         </Table>
+                        <ScrollBar orientation="horizontal" />
                     </ScrollArea>
                 </GroupBox>
             </div>
