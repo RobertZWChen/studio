@@ -50,25 +50,25 @@ export function RepairQuotation({ product, onOpenModal }: RepairQuotationProps) 
       collapsible={true}
     >
       <ScrollArea className="w-full">
-        <Table className="min-w-[800px] whitespace-nowrap">
-          <TableHeader>
-            <TableRow>
-              <TableHead>Quotation Invoice</TableHead>
-              <TableHead>Invoice Date</TableHead>
-              <TableHead>Item Total (Pre-Tax)</TableHead>
-              <TableHead>E-Waste Fee</TableHead>
-              <TableHead>Sales Tax</TableHead>
-              <TableHead>Balance Due (USD)</TableHead>
+        <Table className="table-fixed w-full border-collapse border-b border-muted-foreground/20">
+          <TableHeader className="bg-muted">
+            <TableRow className="border-b-2 border-black hover:bg-muted">
+              <TableHead className="text-center font-bold h-10 px-1 text-xs">Quotation Invoice</TableHead>
+              <TableHead className="text-center font-bold h-10 px-1 text-xs">Invoice Date</TableHead>
+              <TableHead className="text-center font-bold h-10 px-1 text-xs">Item Total (Pre-Tax)</TableHead>
+              <TableHead className="text-center font-bold h-10 px-1 text-xs">E-Waste Fee</TableHead>
+              <TableHead className="text-center font-bold h-10 px-1 text-xs">Sales Tax</TableHead>
+              <TableHead className="text-center font-bold h-10 px-1 text-xs">Balance Due (USD)</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
-            <TableRow>
-              <TableCell>{quotation.quotationInvoice}</TableCell>
-              <TableCell>{quotation.quotationInvoiceDate}</TableCell>
-              <TableCell>{quotation.itemTotal.toFixed(2)}</TableCell>
-              <TableCell>{quotation.eWasteFee.toFixed(2)}</TableCell>
-              <TableCell>{quotation.salesTax.toFixed(2)}</TableCell>
-              <TableCell>{quotation.balanceDue.toFixed(2)} USD</TableCell>
+            <TableRow className="border-b border-muted-foreground/20 hover:bg-muted/30">
+              <TableCell className="text-left p-2 break-words align-top text-xs">{quotation.quotationInvoice}</TableCell>
+              <TableCell className="text-left p-2 break-words align-top text-xs">{quotation.quotationInvoiceDate}</TableCell>
+              <TableCell className="text-left p-2 break-words align-top text-xs">{quotation.itemTotal.toFixed(2)}</TableCell>
+              <TableCell className="text-left p-2 break-words align-top text-xs">{quotation.eWasteFee.toFixed(2)}</TableCell>
+              <TableCell className="text-left p-2 break-words align-top text-xs">{quotation.salesTax.toFixed(2)}</TableCell>
+              <TableCell className="text-left p-2 break-words align-top text-xs">{quotation.balanceDue.toFixed(2)} USD</TableCell>
             </TableRow>
           </TableBody>
         </Table>
