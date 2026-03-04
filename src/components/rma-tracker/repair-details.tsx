@@ -4,6 +4,7 @@ import type { Product } from "@/lib/rma-data";
 import { GroupBox } from "@/components/rma-tracker/group-box";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Checkbox } from "@/components/ui/checkbox";
 
 interface RepairInfoSectionProps {
   product: Product;
@@ -50,6 +51,14 @@ export function RepairInfoSection({ product, onOpenModal }: RepairInfoSectionPro
                 <div className="space-y-1">
                   <Label>Warranty</Label>
                   <Input disabled value={product.warranty} />
+                </div>
+                <div className="flex items-center space-x-2 pt-2">
+                  <Checkbox 
+                    id="cid-checkbox" 
+                    defaultChecked={product.cid} 
+                    className="h-5 w-5 border-2 data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground"
+                  />
+                  <Label htmlFor="cid-checkbox" className="text-base font-bold cursor-pointer">CID</Label>
                 </div>
             </div>
             <div className="flex flex-col gap-4">
