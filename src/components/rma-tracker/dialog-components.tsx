@@ -1,4 +1,3 @@
-
 "use client";
 
 import { cn } from "@/lib/utils";
@@ -40,7 +39,14 @@ export function InfoLinkButton({ label, value }: { label: string, value?: string
 }
 
 export function DatePickerField({ label, dateVal, showTime = false, disabled = false, isClosedDate = false }: { label:string, dateVal?: Date, showTime?: boolean, disabled?: boolean, isClosedDate?: boolean }) {
-    const [date, setDate] = React.useState<Date | undefined>(dateVal);
+    // Ensure initial date is always a valid Date object or undefined, never a string or invalid Date
+    const initialDate = React.useMemo(() => {
+        if (!dateVal) return undefined;
+        const d = new Date(dateVal);
+        return isNaN(d.getTime()) ? undefined : d;
+    }, [dateVal]);
+
+    const [date, setDate] = React.useState<Date | undefined>(initialDate);
     const [isOpen, setIsOpen] = React.useState(false);
     const dateFormat = showTime ? "yyyy-MM-dd HH:mm:ss" : "yyyy-MM-dd";
 

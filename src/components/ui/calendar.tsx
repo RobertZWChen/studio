@@ -1,4 +1,3 @@
-
 "use client"
 
 import * as React from "react"
@@ -16,10 +15,14 @@ export type CalendarProps = React.ComponentProps<typeof DayPicker> & {
 function CustomNavigation({ variant }: { variant?: "default" | "closed-date" }) {
   const { onMonthChange, month } = useDayPicker();
   
-  const handlePrevYear = () => onMonthChange?.(subYears(month, 1));
-  const handlePrevMonth = () => onMonthChange?.(subMonths(month, 1));
-  const handleNextMonth = () => onMonthChange?.(addMonths(month, 1));
-  const handleNextYear = () => onMonthChange?.(addYears(month, 1));
+  // Safety check: ensure month is a valid Date before formatting or manipulating
+  const isValidDate = month instanceof Date && !isNaN(month.getTime());
+  const displayMonth = isValidDate ? month : new Date();
+
+  const handlePrevYear = () => onMonthChange?.(subYears(displayMonth, 1));
+  const handlePrevMonth = () => onMonthChange?.(subMonths(displayMonth, 1));
+  const handleNextMonth = () => onMonthChange?.(addMonths(displayMonth, 1));
+  const handleNextYear = () => onMonthChange?.(addYears(displayMonth, 1));
 
   if (variant === "closed-date") {
     return (
@@ -42,7 +45,7 @@ function CustomNavigation({ variant }: { variant?: "default" | "closed-date" }) 
         </div>
         
         <div className="text-sm font-bold text-black">
-          {format(month, "MMM  yyyy")}
+          {format(displayMonth, "MMM  yyyy")}
         </div>
 
         <div className="flex items-center space-x-1">
