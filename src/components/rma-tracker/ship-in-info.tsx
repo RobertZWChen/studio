@@ -48,11 +48,12 @@ export function ShipInInfo({ shippingInfo }: ShipInInfoProps) {
         {/* Row 7: Dropdown for On site distance */}
         <div className="space-y-1">
           <Label>On site distance</Label>
-          <Select defaultValue={shippingInfo.onSiteDistance || "Zone 1"}>
+          <Select defaultValue={shippingInfo.onSiteDistance || ""}>
             <SelectTrigger className="bg-card">
-              <SelectValue placeholder="Select Zone" />
+              <SelectValue placeholder=" " />
             </SelectTrigger>
             <SelectContent>
+              <SelectItem value="none"> </SelectItem>
               <SelectItem value="Zone 1">Zone 1</SelectItem>
               <SelectItem value="Zone 2">Zone 2</SelectItem>
               <SelectItem value="Zone 3">Zone 3</SelectItem>
