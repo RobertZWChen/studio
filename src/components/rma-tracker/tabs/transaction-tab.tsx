@@ -39,7 +39,7 @@ export function TransactionTab({ rmaData }: TransactionTabProps) {
 
     return (
         <ScrollArea className="h-full w-full">
-            <div className="p-4 space-y-4">
+            <div className="p-4 space-y-4 w-full min-w-0">
                 <GroupBox title="Header Status" contentClassName="p-0" collapsible={true}>
                     <ScrollArea className="h-60 w-full border-t">
                         <Table className="table-fixed w-full border-collapse min-w-[1200px]">
