@@ -38,158 +38,161 @@ export function TransactionTab({ rmaData }: TransactionTabProps) {
     ];
 
     return (
-        <ScrollArea className="h-full w-full">
-            <div className="p-4 space-y-4 w-full min-w-0">
-                <GroupBox title="Header Status" contentClassName="p-0" collapsible={true}>
-                    <ScrollArea className="h-60 w-full border-t">
-                        <Table className="table-fixed w-full border-collapse min-w-[1200px]">
-                            <TableHeader className="bg-muted sticky top-0 z-10 shadow-sm">
-                                <TableRow className="border-b-2 border-black hover:bg-muted">
-                                    <TableHead className="text-center font-bold h-10 px-1 text-xs text-black">Seq No</TableHead>
-                                    <TableHead className="text-center font-bold h-10 px-1 text-xs text-black">Apply No</TableHead>
-                                    <TableHead className="text-center font-bold h-10 px-1 text-xs text-black">RMA No</TableHead>
-                                    <TableHead className="text-center font-bold h-10 px-1 text-xs text-black">Header Status</TableHead>
-                                    <TableHead className="text-center font-bold h-10 px-1 text-xs text-black">Tran Memo</TableHead>
-                                    <TableHead className="text-center font-bold h-10 px-1 text-xs text-black">Create Date</TableHead>
-                                    <TableHead className="text-center font-bold h-10 px-1 text-xs text-black">Creator</TableHead>
-                                </TableRow>
-                            </TableHeader>
-                            <TableBody>
-                                {headerStatusRows.map((row) => (
-                                    <TableRow key={row.seqNo} className="border-b border-muted-foreground/20 hover:bg-muted/30">
-                                        <TableCell className="p-2 text-xs text-black text-center truncate">{row.seqNo}</TableCell>
-                                        <TableCell className="p-2 text-xs text-black text-center truncate">{row.applyNo}</TableCell>
-                                        <TableCell className="p-2 text-xs text-black text-center truncate">{row.rmaNo}</TableCell>
-                                        <TableCell className="p-2 text-xs text-black text-center font-bold truncate">{row.headerStatus}</TableCell>
-                                        <TableCell className="p-2 text-xs text-black text-center truncate">{row.tranMemo}</TableCell>
-                                        <TableCell className="p-2 text-xs text-black text-center truncate">{row.createDate}</TableCell>
-                                        <TableCell className="p-2 text-xs text-black text-center truncate">{row.creator}</TableCell>
+        <div className="h-full w-full flex flex-col min-w-0 overflow-hidden">
+            <ScrollArea className="flex-1 w-full">
+                <div className="p-4 space-y-4 w-full min-w-0">
+                    <GroupBox title="Header Status" contentClassName="p-0" collapsible={true}>
+                        <ScrollArea className="h-60 w-full border-t">
+                            <Table className="table-fixed w-full border-collapse min-w-[1200px]">
+                                <TableHeader className="bg-muted sticky top-0 z-10 shadow-sm">
+                                    <TableRow className="border-b-2 border-black hover:bg-muted">
+                                        <TableHead className="text-center font-bold h-10 px-1 text-xs text-black">Seq No</TableHead>
+                                        <TableHead className="text-center font-bold h-10 px-1 text-xs text-black">Apply No</TableHead>
+                                        <TableHead className="text-center font-bold h-10 px-1 text-xs text-black">RMA No</TableHead>
+                                        <TableHead className="text-center font-bold h-10 px-1 text-xs text-black">Header Status</TableHead>
+                                        <TableHead className="text-center font-bold h-10 px-1 text-xs text-black">Tran Memo</TableHead>
+                                        <TableHead className="text-center font-bold h-10 px-1 text-xs text-black">Create Date</TableHead>
+                                        <TableHead className="text-center font-bold h-10 px-1 text-xs text-black">Creator</TableHead>
                                     </TableRow>
-                                ))}
-                            </TableBody>
-                        </Table>
-                        <ScrollBar orientation="horizontal" />
-                    </ScrollArea>
-                </GroupBox>
+                                </TableHeader>
+                                <TableBody>
+                                    {headerStatusRows.map((row) => (
+                                        <TableRow key={row.seqNo} className="border-b border-muted-foreground/20 hover:bg-muted/30">
+                                            <TableCell className="p-2 text-xs text-black text-center truncate">{row.seqNo}</TableCell>
+                                            <TableCell className="p-2 text-xs text-black text-center truncate">{row.applyNo}</TableCell>
+                                            <TableCell className="p-2 text-xs text-black text-center truncate">{row.rmaNo}</TableCell>
+                                            <TableCell className="p-2 text-xs text-black text-center font-bold truncate">{row.headerStatus}</TableCell>
+                                            <TableCell className="p-2 text-xs text-black text-center truncate">{row.tranMemo}</TableCell>
+                                            <TableCell className="p-2 text-xs text-black text-center truncate">{row.createDate}</TableCell>
+                                            <TableCell className="p-2 text-xs text-black text-center truncate">{row.creator}</TableCell>
+                                        </TableRow>
+                                    ))}
+                                </TableBody>
+                            </Table>
+                            <ScrollBar orientation="horizontal" />
+                        </ScrollArea>
+                    </GroupBox>
 
-                <GroupBox title="Item Status" contentClassName="p-0" collapsible={true}>
-                    <ScrollArea className="h-60 w-full border-t">
-                        <Table className="table-fixed w-full border-collapse min-w-[1000px]">
-                            <TableHeader className="bg-muted sticky top-0 z-10 shadow-sm">
-                                <TableRow className="border-b-2 border-black hover:bg-muted">
-                                    <TableHead className="text-center font-bold h-10 px-1 text-xs text-black">RMA No</TableHead>
-                                    <TableHead className="text-center font-bold h-10 px-1 text-xs text-black">Product SN</TableHead>
-                                    <TableHead className="text-center font-bold h-10 px-1 text-xs text-black">Item Status</TableHead>
-                                    <TableHead className="text-center font-bold h-10 px-1 text-xs text-black">Repair Result/Memo</TableHead>
-                                    <TableHead className="text-center font-bold h-10 px-1 text-xs text-black">Create Date</TableHead>
-                                    <TableHead className="text-center font-bold h-10 px-1 text-xs text-black">Creator</TableHead>
-                                </TableRow>
-                            </TableHeader>
-                            <TableBody>
-                                {itemStatusRows.map((row, index) => (
-                                    <TableRow key={index} className="border-b border-muted-foreground/20 hover:bg-muted/30">
-                                        <TableCell className="p-2 text-xs text-black text-center truncate">{row.rmaNo}</TableCell>
-                                        <TableCell className="p-2 text-xs text-black text-center truncate">{row.sn}</TableCell>
-                                        <TableCell className="p-2 text-xs text-black text-center font-bold truncate">{row.status}</TableCell>
-                                        <TableCell className="p-2 text-xs text-black text-center truncate">{row.memo}</TableCell>
-                                        <TableCell className="p-2 text-xs text-black text-center truncate">{row.date}</TableCell>
-                                        <TableCell className="p-2 text-xs text-black text-center truncate">{row.creator}</TableCell>
+                    <GroupBox title="Item Status" contentClassName="p-0" collapsible={true}>
+                        <ScrollArea className="h-60 w-full border-t">
+                            <Table className="table-fixed w-full border-collapse min-w-[1000px]">
+                                <TableHeader className="bg-muted sticky top-0 z-10 shadow-sm">
+                                    <TableRow className="border-b-2 border-black hover:bg-muted">
+                                        <TableHead className="text-center font-bold h-10 px-1 text-xs text-black">RMA No</TableHead>
+                                        <TableHead className="text-center font-bold h-10 px-1 text-xs text-black">Product SN</TableHead>
+                                        <TableHead className="text-center font-bold h-10 px-1 text-xs text-black">Item Status</TableHead>
+                                        <TableHead className="text-center font-bold h-10 px-1 text-xs text-black">Repair Result/Memo</TableHead>
+                                        <TableHead className="text-center font-bold h-10 px-1 text-xs text-black">Create Date</TableHead>
+                                        <TableHead className="text-center font-bold h-10 px-1 text-xs text-black">Creator</TableHead>
                                     </TableRow>
-                                ))}
-                            </TableBody>
-                        </Table>
-                        <ScrollBar orientation="horizontal" />
-                    </ScrollArea>
-                </GroupBox>
+                                </TableHeader>
+                                <TableBody>
+                                    {itemStatusRows.map((row, index) => (
+                                        <TableRow key={index} className="border-b border-muted-foreground/20 hover:bg-muted/30">
+                                            <TableCell className="p-2 text-xs text-black text-center truncate">{row.rmaNo}</TableCell>
+                                            <TableCell className="p-2 text-xs text-black text-center truncate">{row.sn}</TableCell>
+                                            <TableCell className="p-2 text-xs text-black text-center font-bold truncate">{row.status}</TableCell>
+                                            <TableCell className="p-2 text-xs text-black text-center truncate">{row.memo}</TableCell>
+                                            <TableCell className="p-2 text-xs text-black text-center truncate">{row.date}</TableCell>
+                                            <TableCell className="p-2 text-xs text-black text-center truncate">{row.creator}</TableCell>
+                                        </TableRow>
+                                    ))}
+                                </TableBody>
+                            </Table>
+                            <ScrollBar orientation="horizontal" />
+                        </ScrollArea>
+                    </GroupBox>
 
-                <GroupBox title="Quotation Trans" contentClassName="p-0" collapsible={true}>
-                    <ScrollArea className="h-60 w-full border-t">
-                        <Table className="table-fixed w-full border-collapse min-w-[800px]">
-                            <TableHeader className="bg-muted sticky top-0 z-10 shadow-sm">
-                                <TableRow className="border-b-2 border-black hover:bg-muted">
-                                    <TableHead className="text-center font-bold h-10 px-1 text-xs text-black">Create Date</TableHead>
-                                    <TableHead className="text-center font-bold h-10 px-1 text-xs text-black">Status</TableHead>
-                                    <TableHead className="text-center font-bold h-10 px-1 text-xs text-black">Create User</TableHead>
-                                    <TableHead className="text-center font-bold h-10 px-1 text-xs text-black">Memo</TableHead>
-                                </TableRow>
-                            </TableHeader>
-                            <TableBody>
-                                {quotationTransData.map(row => (
-                                    <TableRow key={row.id} className="border-b border-muted-foreground/20 hover:bg-muted/30">
-                                        <TableCell className="p-2 text-xs text-black text-center truncate">{row.createDate}</TableCell>
-                                        <TableCell className="p-2 text-xs text-black text-center truncate">{row.status}</TableCell>
-                                        <TableCell className="p-2 text-xs text-black text-center truncate">{row.createUser}</TableCell>
-                                        <TableCell className="p-2 text-xs text-black text-center truncate">{row.memo}</TableCell>
+                    <GroupBox title="Quotation Trans" contentClassName="p-0" collapsible={true}>
+                        <ScrollArea className="h-60 w-full border-t">
+                            <Table className="table-fixed w-full border-collapse min-w-[800px]">
+                                <TableHeader className="bg-muted sticky top-0 z-10 shadow-sm">
+                                    <TableRow className="border-b-2 border-black hover:bg-muted">
+                                        <TableHead className="text-center font-bold h-10 px-1 text-xs text-black">Create Date</TableHead>
+                                        <TableHead className="text-center font-bold h-10 px-1 text-xs text-black">Status</TableHead>
+                                        <TableHead className="text-center font-bold h-10 px-1 text-xs text-black">Create User</TableHead>
+                                        <TableHead className="text-center font-bold h-10 px-1 text-xs text-black">Memo</TableHead>
                                     </TableRow>
-                                ))}
-                            </TableBody>
-                        </Table>
-                        <ScrollBar orientation="horizontal" />
-                    </ScrollArea>
-                </GroupBox>
+                                </TableHeader>
+                                <TableBody>
+                                    {quotationTransData.map(row => (
+                                        <TableRow key={row.id} className="border-b border-muted-foreground/20 hover:bg-muted/30">
+                                            <TableCell className="p-2 text-xs text-black text-center truncate">{row.createDate}</TableCell>
+                                            <TableCell className="p-2 text-xs text-black text-center truncate">{row.status}</TableCell>
+                                            <TableCell className="p-2 text-xs text-black text-center truncate">{row.createUser}</TableCell>
+                                            <TableCell className="p-2 text-xs text-black text-center truncate">{row.memo}</TableCell>
+                                        </TableRow>
+                                    ))}
+                                </TableBody>
+                            </Table>
+                            <ScrollBar orientation="horizontal" />
+                        </ScrollArea>
+                    </GroupBox>
 
-                <GroupBox title="Message Trans" contentClassName="p-0" collapsible={true}>
-                    <ScrollArea className="h-60 w-full border-t">
-                        <Table className="table-fixed w-full border-collapse min-w-[1400px]">
-                            <TableHeader className="bg-muted sticky top-0 z-10 shadow-sm">
-                                <TableRow className="border-b-2 border-black hover:bg-muted">
-                                    <TableHead className="text-center font-bold h-10 px-1 text-xs text-black">Create Date</TableHead>
-                                    <TableHead className="text-center font-bold h-10 px-1 text-xs text-black">Message Type</TableHead>
-                                    <TableHead className="text-center font-bold h-10 px-1 text-xs text-black">Create User</TableHead>
-                                    <TableHead className="text-center font-bold h-10 px-1 text-xs text-black">Trans Result</TableHead>
-                                    <TableHead className="text-center font-bold h-10 px-1 text-xs text-black">Auto/Manual</TableHead>
-                                    <TableHead className="text-center font-bold h-10 px-1 text-xs text-black">Resend</TableHead>
-                                    <TableHead className="text-center font-bold h-10 px-1 text-xs text-black">Transfer Rma Center</TableHead>
-                                    <TableHead className="text-center font-bold h-10 px-1 text-xs text-black">Memo</TableHead>
-                                </TableRow>
-                            </TableHeader>
-                            <TableBody>
-                                {messageTransData.map((row) => (
-                                    <TableRow key={row.id} className="border-b border-muted-foreground/20 hover:bg-muted/30">
-                                        <TableCell className="p-2 text-xs text-black text-center truncate">{row.createDate}</TableCell>
-                                        <TableCell className="p-2 text-xs text-black text-center truncate">{row.messageType}</TableCell>
-                                        <TableCell className="p-2 text-xs text-black text-center truncate">{row.createUser}</TableCell>
-                                        <TableCell className="p-2 text-xs text-black text-center truncate">{row.transResult}</TableCell>
-                                        <TableCell className="p-2 text-xs text-black text-center truncate">{row.autoManual}</TableCell>
-                                        <TableCell className="p-2 text-xs text-black text-center truncate">{row.resend}</TableCell>
-                                        <TableCell className="p-2 text-xs text-black text-center truncate">{row.transferRmaCenter}</TableCell>
-                                        <TableCell className="p-2 text-xs text-black text-center truncate">{row.memo}</TableCell>
+                    <GroupBox title="Message Trans" contentClassName="p-0" collapsible={true}>
+                        <ScrollArea className="h-60 w-full border-t">
+                            <Table className="table-fixed w-full border-collapse min-w-[1400px]">
+                                <TableHeader className="bg-muted sticky top-0 z-10 shadow-sm">
+                                    <TableRow className="border-b-2 border-black hover:bg-muted">
+                                        <TableHead className="text-center font-bold h-10 px-1 text-xs text-black">Create Date</TableHead>
+                                        <TableHead className="text-center font-bold h-10 px-1 text-xs text-black">Message Type</TableHead>
+                                        <TableHead className="text-center font-bold h-10 px-1 text-xs text-black">Create User</TableHead>
+                                        <TableHead className="text-center font-bold h-10 px-1 text-xs text-black">Trans Result</TableHead>
+                                        <TableHead className="text-center font-bold h-10 px-1 text-xs text-black">Auto/Manual</TableHead>
+                                        <TableHead className="text-center font-bold h-10 px-1 text-xs text-black">Resend</TableHead>
+                                        <TableHead className="text-center font-bold h-10 px-1 text-xs text-black">Transfer Rma Center</TableHead>
+                                        <TableHead className="text-center font-bold h-10 px-1 text-xs text-black">Memo</TableHead>
                                     </TableRow>
-                                ))}
-                            </TableBody>
-                        </Table>
-                        <ScrollBar orientation="horizontal" />
-                    </ScrollArea>
-                </GroupBox>
+                                </TableHeader>
+                                <TableBody>
+                                    {messageTransData.map((row) => (
+                                        <TableRow key={row.id} className="border-b border-muted-foreground/20 hover:bg-muted/30">
+                                            <TableCell className="p-2 text-xs text-black text-center truncate">{row.createDate}</TableCell>
+                                            <TableCell className="p-2 text-xs text-black text-center truncate">{row.messageType}</TableCell>
+                                            <TableCell className="p-2 text-xs text-black text-center truncate">{row.createUser}</TableCell>
+                                            <TableCell className="p-2 text-xs text-black text-center truncate">{row.transResult}</TableCell>
+                                            <TableCell className="p-2 text-xs text-black text-center truncate">{row.autoManual}</TableCell>
+                                            <TableCell className="p-2 text-xs text-black text-center truncate">{row.resend}</TableCell>
+                                            <TableCell className="p-2 text-xs text-black text-center truncate">{row.transferRmaCenter}</TableCell>
+                                            <TableCell className="p-2 text-xs text-black text-center truncate">{row.memo}</TableCell>
+                                        </TableRow>
+                                    ))}
+                                </TableBody>
+                            </Table>
+                            <ScrollBar orientation="horizontal" />
+                        </ScrollArea>
+                    </GroupBox>
 
-                <GroupBox title="Memo Trans" contentClassName="p-0" collapsible={true}>
-                    <ScrollArea className="h-60 w-full border-t">
-                        <Table className="table-fixed w-full border-collapse min-w-[1000px]">
-                            <TableHeader className="bg-muted sticky top-0 z-10 shadow-sm">
-                                <TableRow className="border-b-2 border-black hover:bg-muted">
-                                    <TableHead className="text-center font-bold h-10 px-1 text-xs text-black">Memo Type</TableHead>
-                                    <TableHead className="text-center font-bold h-10 px-1 text-xs text-black">Source Seq</TableHead>
-                                    <TableHead className="text-center font-bold h-10 px-1 text-xs text-black">Modify Date</TableHead>
-                                    <TableHead className="text-center font-bold h-10 px-1 text-xs text-black">Modify User</TableHead>
-                                    <TableHead className="text-center font-bold h-10 px-1 text-xs text-black">Memo</TableHead>
-                                </TableRow>
-                            </TableHeader>
-                            <TableBody>
-                                {memoTransData.map((row) => (
-                                    <TableRow key={row.id} className="border-b border-muted-foreground/20 hover:bg-muted/30">
-                                        <TableCell className="p-2 text-xs text-black text-center truncate">{row.memoType}</TableCell>
-                                        <TableCell className="p-2 text-xs text-black text-center truncate">{row.sourceSeq}</TableCell>
-                                        <TableCell className="p-2 text-xs text-black text-center truncate">{row.modifyDate}</TableCell>
-                                        <TableCell className="p-2 text-xs text-black text-center truncate">{row.modifyUser}</TableCell>
-                                        <TableCell className="p-2 text-xs text-black text-center truncate">{row.memo}</TableCell>
+                    <GroupBox title="Memo Trans" contentClassName="p-0" collapsible={true}>
+                        <ScrollArea className="h-60 w-full border-t">
+                            <Table className="table-fixed w-full border-collapse min-w-[1000px]">
+                                <TableHeader className="bg-muted sticky top-0 z-10 shadow-sm">
+                                    <TableRow className="border-b-2 border-black hover:bg-muted">
+                                        <TableHead className="text-center font-bold h-10 px-1 text-xs text-black">Memo Type</TableHead>
+                                        <TableHead className="text-center font-bold h-10 px-1 text-xs text-black">Source Seq</TableHead>
+                                        <TableHead className="text-center font-bold h-10 px-1 text-xs text-black">Modify Date</TableHead>
+                                        <TableHead className="text-center font-bold h-10 px-1 text-xs text-black">Modify User</TableHead>
+                                        <TableHead className="text-center font-bold h-10 px-1 text-xs text-black">Memo</TableHead>
                                     </TableRow>
-                                ))}
-                            </TableBody>
-                        </Table>
-                        <ScrollBar orientation="horizontal" />
-                    </ScrollArea>
-                </GroupBox>
-            </div>
-        </ScrollArea>
+                                </TableHeader>
+                                <TableBody>
+                                    {memoTransData.map((row) => (
+                                        <TableRow key={row.id} className="border-b border-muted-foreground/20 hover:bg-muted/30">
+                                            <TableCell className="p-2 text-xs text-black text-center truncate">{row.memoType}</TableCell>
+                                            <TableCell className="p-2 text-xs text-black text-center truncate">{row.sourceSeq}</TableCell>
+                                            <TableCell className="p-2 text-xs text-black text-center truncate">{row.modifyDate}</TableCell>
+                                            <TableCell className="p-2 text-xs text-black text-center truncate">{row.modifyUser}</TableCell>
+                                            <TableCell className="p-2 text-xs text-black text-center truncate">{row.memo}</TableCell>
+                                        </TableRow>
+                                    ))}
+                                </TableBody>
+                            </Table>
+                            <ScrollBar orientation="horizontal" />
+                        </ScrollArea>
+                    </GroupBox>
+                </div>
+                <ScrollBar orientation="vertical" />
+            </ScrollArea>
+        </div>
     );
 }
