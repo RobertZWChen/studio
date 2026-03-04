@@ -60,6 +60,10 @@ export interface ShippingInfo {
   mailInOut?: string;
   fullAddr?: string;
   onSiteDistance?: string;
+  // Specific fields for requested Ship Out Info
+  shipoutMethod?: string;
+  shipoutForwarder?: string;
+  shipoutTrackingNo?: string;
 }
 
 export interface KboItem {
@@ -368,17 +372,22 @@ USBVT81285: Deleted RMA: Email Issue`,
           onSiteDistance: '',
         },
         shipOutInfo: {
-          shippingTypeDesc: 'Mail Out',
-          mailInOut: 'Mail Out',
-          forwarder: 'FEDEX_US',
+          shipoutMethod: "Brayan Chavez",
+          shipoutForwarder: "Mail In/Out",
+          shipoutTrackingNo: "FEDEX_US",
+          pickupDateTime: "884310251916",
+          deliveredDateTime: "2025-09-13 05:01:00",
+          city: "2025-09-16 06:26:00",
+          state: "SANTA FE",
+          country: "NM",
+          zip: "US",
+          address: "87507",
+          fullAddr: "45 Los Pinos Rd #13 SANTA FE NM 87507, USA",
+          onSiteDistance: "45 Los Pinos Rd #13 SANTA FE NM 87507, USA,USA",
+          // Fallbacks for compatibility
+          shippingTypeDesc: "Mail Out",
+          forwarder: "FEDEX_US",
           trackingNo: `8843102519${16 + i}`,
-          pickupDateTime: `2025-09-${13 + (i%3)} 05:01:00`,
-          deliveredDateTime: `2025-09-${16 + (i%3)} 06:26:00`,
-          address: '45 Los Pinos Rd #13\nSANTA FE NM 87507, USA',
-          city: 'SANTA FE',
-          state: 'NM',
-          country: 'US',
-          zip: '87507',
         },
         claimCodeList: Array.from({ length: claimCount }, (__, j) => ({
           id: `${productId}-${j + 1}`,
