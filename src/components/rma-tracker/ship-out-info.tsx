@@ -1,3 +1,4 @@
+
 "use client";
 
 import type { ShippingInfo } from "@/lib/rma-data";
@@ -15,15 +16,15 @@ const ReadOnlyField = ({ label, value }: { label: string; value?: string }) => (
     <Input 
       readOnly 
       value={value || ''} 
-      className="text-left bg-card h-10 border-muted focus-visible:ring-0 focus-visible:ring-offset-0" 
+      className="text-left bg-card h-10 border-muted focus-visible:ring-0 focus-visible:ring-offset-0 text-black" 
     />
   </div>
 );
 
 export function ShipOutInfo({ shippingInfo }: ShipOutInfoProps) {
   return (
-    <GroupBox title="Ship Out Info" collapsible={true}>
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <GroupBox title="Ship Out Info" collapsible={true} className="text-black">
+      <div className="grid grid-cols-1 gap-4">
         <ReadOnlyField label="First Name" value={shippingInfo.firstName} />
         <ReadOnlyField label="Shipping Type Desc" value={shippingInfo.shippingTypeDesc} />
         <ReadOnlyField label="Shipout Forwarder" value={shippingInfo.shipoutForwarder} />

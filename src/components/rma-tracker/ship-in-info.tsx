@@ -1,3 +1,4 @@
+
 "use client";
 
 import type { ShippingInfo } from "@/lib/rma-data";
@@ -16,15 +17,15 @@ const ReadOnlyField = ({ label, value }: { label: string; value?: string }) => (
     <Input 
       readOnly 
       value={value || ''} 
-      className="text-left bg-card h-10 border-muted focus-visible:ring-0 focus-visible:ring-offset-0" 
+      className="text-left bg-card h-10 border-muted focus-visible:ring-0 focus-visible:ring-offset-0 text-black" 
     />
   </div>
 );
 
 export function ShipInInfo({ shippingInfo }: ShipInInfoProps) {
   return (
-    <GroupBox title="Ship In Info" collapsible={true}>
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <GroupBox title="Ship In Info" collapsible={true} className="text-black">
+      <div className="grid grid-cols-1 gap-4">
         <ReadOnlyField label="First Name" value={shippingInfo.firstName} />
         <ReadOnlyField label="Shipping Type Desc" value={shippingInfo.shippingTypeDesc} />
         <ReadOnlyField label="Shipout Forwarder" value={shippingInfo.forwarder} />
@@ -41,7 +42,7 @@ export function ShipInInfo({ shippingInfo }: ShipInInfoProps) {
         <div className="space-y-1">
           <Label className="font-bold text-black">On site distance</Label>
           <Select defaultValue={shippingInfo.onSiteDistance || ""}>
-            <SelectTrigger className="bg-card border-muted h-10 w-full text-left">
+            <SelectTrigger className="bg-card border-muted h-10 w-full text-left text-black">
               <SelectValue placeholder=" " />
             </SelectTrigger>
             <SelectContent>

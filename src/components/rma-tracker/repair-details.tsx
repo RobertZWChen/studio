@@ -1,3 +1,4 @@
+
 "use client";
 
 import type { Product } from "@/lib/rma-data";
@@ -17,7 +18,7 @@ const ReadOnlyTextarea = ({ label, value, onClick, className }: { label: string,
         <Label className="font-bold text-black">{label}</Label>
         <div 
             onClick={onClick}
-            className="w-full h-24 p-2 rounded-md border border-muted text-foreground bg-card hover:bg-muted/30 cursor-pointer overflow-hidden"
+            className="w-full h-24 p-2 rounded-md border border-muted text-black bg-card hover:bg-muted/30 cursor-pointer overflow-hidden"
         >
             <p className="text-sm line-clamp-5 whitespace-pre-wrap">{value}</p>
         </div>
@@ -31,7 +32,7 @@ const ClickableInput = ({ label, value, onClick, disabled }: { label: string, va
             onClick={!disabled ? onClick : undefined}
             className={cn(
                 "flex h-10 w-full rounded-md border bg-card px-3 py-2 text-sm ring-offset-background truncate items-center",
-                !disabled ? "cursor-pointer hover:bg-muted/30 border-muted text-foreground" : "border-muted bg-secondary opacity-70 cursor-not-allowed text-muted-foreground"
+                !disabled ? "cursor-pointer hover:bg-muted/30 border-muted text-black" : "border-muted bg-secondary opacity-70 cursor-not-allowed text-muted-foreground"
             )}
         >
             {value}
@@ -42,7 +43,7 @@ const ClickableInput = ({ label, value, onClick, disabled }: { label: string, va
 export function RepairInfoSection({ product, onOpenModal }: RepairInfoSectionProps) {
   if (!product) {
     return (
-      <div className="border-heavy rounded-lg bg-card p-4 flex items-center justify-center h-full">
+      <div className="border-heavy rounded-lg bg-card p-4 flex items-center justify-center h-full text-black">
         <p>Select a Serial Number to see details.</p>
       </div>
     );
@@ -51,15 +52,15 @@ export function RepairInfoSection({ product, onOpenModal }: RepairInfoSectionPro
   const isCidActive = product.cid;
 
   return (
-    <GroupBox title="Repair Info" className="h-full" collapsible={true}>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-4">
+    <GroupBox title="Repair Info" className="h-full text-black" collapsible={true}>
+        <div className="grid grid-cols-1 gap-y-4">
             {/* Row 1: Serial No, CID */}
             <div className="space-y-1">
                 <Label className="font-bold text-black">Serial No</Label>
-                <Input disabled value={product.sn} className="border-muted" />
+                <Input disabled value={product.sn} className="border-muted text-black" />
             </div>
 
-            <div className="flex items-center space-x-2 pt-6">
+            <div className="flex items-center space-x-2">
                 <Checkbox 
                     id="cid-checkbox" 
                     checked={product.cid} 
@@ -72,18 +73,18 @@ export function RepairInfoSection({ product, onOpenModal }: RepairInfoSectionPro
             {/* Row 2: Product Type, CID Reason Code */}
             <div className="space-y-1">
                 <Label className="font-bold text-black">Product Type</Label>
-                <Input disabled value={product.productType} className="border-muted" />
+                <Input disabled value={product.productType} className="border-muted text-black" />
             </div>
 
             <div className="space-y-1">
                 <Label className="font-bold text-black">CID Reason Code</Label>
-                <Input disabled value={isCidActive ? (product.cidReasonCode || '') : ''} className="border-muted" />
+                <Input disabled value={isCidActive ? (product.cidReasonCode || '') : ''} className="border-muted text-black" />
             </div>
 
             {/* Row 3: Part No, CID Reason Memo */}
             <div className="space-y-1">
                 <Label className="font-bold text-black">Part No</Label>
-                <Input disabled value={product.partNo} className="border-muted" />
+                <Input disabled value={product.partNo} className="border-muted text-black" />
             </div>
 
             <ClickableInput 
@@ -96,12 +97,12 @@ export function RepairInfoSection({ product, onOpenModal }: RepairInfoSectionPro
             {/* Row 4: Warranty, CID No Charge Reason */}
             <div className="space-y-1">
                 <Label className="font-bold text-black">Warranty</Label>
-                <Input disabled value={product.warranty} className="border-muted" />
+                <Input disabled value={product.warranty} className="border-muted text-black" />
             </div>
 
             <div className="space-y-1">
                 <Label className="font-bold text-black">CID No Charge Reason</Label>
-                <Input disabled value={isCidActive ? (product.cidNoChargeReason || '') : ''} className="border-muted" />
+                <Input disabled value={isCidActive ? (product.cidNoChargeReason || '') : ''} className="border-muted text-black" />
             </div>
 
             {/* Remaining Fields */}
@@ -109,21 +110,18 @@ export function RepairInfoSection({ product, onOpenModal }: RepairInfoSectionPro
                 label="Problem Description"
                 value={product.problemDescription}
                 onClick={() => onOpenModal("Problem Description", product.problemDescription)}
-                className="md:col-span-1"
             />
 
             <ReadOnlyTextarea 
                 label="Repair Solution"
                 value={product.repairSolution}
                 onClick={() => onOpenModal("Repair Solution", product.repairSolution)}
-                className="md:col-span-1"
             />
 
             <ReadOnlyTextarea 
                 label="Accessory"
                 value={product.accessory}
                 onClick={() => onOpenModal("Accessory", product.accessory)}
-                className="md:col-span-1"
             />
         </div>
     </GroupBox>
