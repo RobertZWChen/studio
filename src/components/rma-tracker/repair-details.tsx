@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import type { Product } from "@/lib/rma-data";
 import { GroupBox } from "@/components/rma-tracker/group-box";
 import { Input } from "@/components/ui/input";
@@ -43,6 +43,15 @@ const ClickableInput = ({ label, value, onClick, disabled }: { label: string, va
 
 export function RepairInfoSection({ product, onOpenModal }: RepairInfoSectionProps) {
   const [isCidActive, setIsCidActive] = useState(product.cid);
+  const [reasonCode, setReasonCode] = useState(product.cidReasonCode || '');
+  const [noChargeReason, setNoChargeReason] = useState(product.cidNoChargeReason || '');
+
+  // Sync internal state when the selected product changes
+  useEffect(() => {
+    setIsCidActive(product.cid);
+    setReasonCode(product.cidReasonCode || '');
+    setNoChargeReason(product.cidNoChargeReason || '');
+  }, [product]);
 
   if (!product) {
     return (
@@ -60,25 +69,25 @@ export function RepairInfoSection({ product, onOpenModal }: RepairInfoSectionPro
                 {/* 1) Serial No */}
                 <div className="space-y-1">
                     <Label className="font-bold text-black">Serial No</Label>
-                    <Input disabled value={product.sn} className="border-muted text-black" />
+                    <Input readOnly disabled value={product.sn} className="border-muted text-black" />
                 </div>
 
                 {/* 2) Product Type */}
                 <div className="space-y-1">
                     <Label className="font-bold text-black">Product Type</Label>
-                    <Input disabled value={product.productType} className="border-muted text-black" />
+                    <Input readOnly disabled value={product.productType} className="border-muted text-black" />
                 </div>
 
                 {/* 3) Part No */}
                 <div className="space-y-1">
                     <Label className="font-bold text-black">Part No</Label>
-                    <Input disabled value={product.partNo} className="border-muted text-black" />
+                    <Input readOnly disabled value={product.partNo} className="border-muted text-black" />
                 </div>
 
                 {/* 4) Warranty */}
                 <div className="space-y-1">
                     <Label className="font-bold text-black">Warranty</Label>
-                    <Input disabled value={product.warranty} className="border-muted text-black" />
+                    <Input readOnly disabled value={product.warranty} className="border-muted text-black" />
                 </div>
 
                 {/* 5) CID */}
@@ -97,7 +106,8 @@ export function RepairInfoSection({ product, onOpenModal }: RepairInfoSectionPro
                     <Label className="font-bold text-black">CID Reason Code</Label>
                     <Input 
                         disabled={!isCidActive} 
-                        value={isCidActive ? (product.cidReasonCode || '') : ''} 
+                        value={reasonCode} 
+                        onChange={(e) => setReasonCode(e.target.value)}
                         className="border-muted text-black"
                         readOnly={!isCidActive}
                     />
@@ -116,7 +126,8 @@ export function RepairInfoSection({ product, onOpenModal }: RepairInfoSectionPro
                     <Label className="font-bold text-black">CID No Charge Reason</Label>
                     <Input 
                         disabled={!isCidActive} 
-                        value={isCidActive ? (product.cidNoChargeReason || '') : ''} 
+                        value={noChargeReason} 
+                        onChange={(e) => setNoChargeReason(e.target.value)}
                         className="border-muted text-black"
                         readOnly={!isCidActive}
                     />
