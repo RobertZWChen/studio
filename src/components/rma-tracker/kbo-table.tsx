@@ -5,14 +5,6 @@ import { GroupBox } from "@/components/rma-tracker/group-box";
 import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { cn } from "@/lib/utils";
-import { Button } from "@/components/ui/button";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import { ChevronDown } from "lucide-react";
 
 interface KboTableProps {
   product: Product;
@@ -22,84 +14,54 @@ export function KboTable({ product }: KboTableProps) {
   return (
     <GroupBox title="KBO" contentClassName="p-0" collapsible={true}>
       <ScrollArea className="h-72 w-full border-t">
-          <table className={cn("w-full caption-bottom text-sm min-w-[3000px] whitespace-nowrap")}>
+          <table className={cn("w-full caption-bottom text-sm min-w-[2800px] whitespace-nowrap")}>
             <TableHeader className="sticky top-0 z-10 bg-muted">
-              <TableRow className="hover:bg-muted">
-                <TableHead>Group</TableHead>
-                <TableHead>Seq No</TableHead>
-                <TableHead>Cancel Reason</TableHead>
-                <TableHead>Status</TableHead>
-                <TableHead>Req Type</TableHead>
-                <TableHead>Charge</TableHead>
-                <TableHead>KBO Charge</TableHead>
-                <TableHead>Order Type</TableHead>
-                <TableHead>New PN / Desc</TableHead>
-                <TableHead>New SN</TableHead>
-                <TableHead>Org PN / Desc</TableHead>
-                <TableHead>Org SN</TableHead>
-                <TableHead>Brand New/Org PN</TableHead>
-                <TableHead>KBO No / Order ID</TableHead>
-                <TableHead>ETD/ETA End</TableHead>
-                <TableHead>Claim Group / Code</TableHead>
-                <TableHead>BIOS Key</TableHead>
-                <TableHead>CSN</TableHead>
-                <TableHead>KP Type</TableHead>
-                <TableHead>Reusable</TableHead>
-                <TableHead>CID/OOW MB Repair</TableHead>
-                <TableHead>Order From</TableHead>
-                <TableHead>Action</TableHead>
+              <TableRow className="hover:bg-muted border-b-2 border-black">
+                <TableHead className="text-center font-bold">Repair Detail Seq</TableHead>
+                <TableHead className="text-center font-bold">KBO Seq</TableHead>
+                <TableHead className="text-center font-bold">Request Type</TableHead>
+                <TableHead className="text-center font-bold">KBO Status</TableHead>
+                <TableHead className="text-center font-bold">KBO Action</TableHead>
+                <TableHead className="text-center font-bold">KBO Charge</TableHead>
+                <TableHead className="text-center font-bold">Order Type</TableHead>
+                <TableHead className="text-center font-bold">Part Group</TableHead>
+                <TableHead className="text-center font-bold">Brand Org SN</TableHead>
+                <TableHead className="text-center font-bold">Org PN</TableHead>
+                <TableHead className="text-center font-bold">Org PN Desc</TableHead>
+                <TableHead className="text-center font-bold">Brand New SN</TableHead>
+                <TableHead className="text-center font-bold">New PN</TableHead>
+                <TableHead className="text-center font-bold">New PN Desc</TableHead>
+                <TableHead className="text-center font-bold">Apply Date</TableHead>
+                <TableHead className="text-center font-bold">Allocated Date</TableHead>
+                <TableHead className="text-center font-bold">Book Date</TableHead>
+                <TableHead className="text-center font-bold">Ready Date</TableHead>
+                <TableHead className="text-center font-bold">KBO No</TableHead>
+                <TableHead className="text-center font-bold">ECD</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {product.kboData.map((kbo) => (
-                <TableRow key={kbo.id}>
-                  <TableCell>{kbo.group}</TableCell>
-                  <TableCell>{kbo.seqNo}</TableCell>
-                  <TableCell>{kbo.cancelReason}</TableCell>
-                  <TableCell>
-                      <Button variant="link" className="p-0 text-primary">{kbo.status}</Button>
-                  </TableCell>
-                  <TableCell>{kbo.reqType}</TableCell>
-                  <TableCell>{kbo.charge}</TableCell>
-                  <TableCell>{kbo.kboCharge}</TableCell>
-                  <TableCell>{kbo.orderType}</TableCell>
-                  <TableCell>
-                      <div>{kbo.newPn}</div>
-                      <div className="text-muted-foreground">{kbo.newPnDesc}</div>
-                  </TableCell>
-                  <TableCell>{kbo.newSn}</TableCell>
-                  <TableCell>
-                      <div>{kbo.orgPn}</div>
-                      <div className="text-muted-foreground">{kbo.orgPnDesc}</div>
-                  </TableCell>
-                  <TableCell>{kbo.orgSn}</TableCell>
-                  <TableCell></TableCell>
-                  <TableCell>{kbo.kboNo}</TableCell>
-                  <TableCell></TableCell>
-                  <TableCell>
-                      <div>{kbo.claimGroup}</div>
-                      <div className="text-muted-foreground">{kbo.claimCode}</div>
-                  </TableCell>
-                  <TableCell>{kbo.biosKey}</TableCell>
-                  <TableCell>{kbo.csn}</TableCell>
-                  <TableCell>{kbo.kpType}</TableCell>
-                  <TableCell></TableCell>
-                  <TableCell>{kbo.cidOowMbRepair}</TableCell>
-                  <TableCell>{kbo.orderFrom}</TableCell>
-                  <TableCell>
-                      <DropdownMenu>
-                          <DropdownMenuTrigger asChild>
-                              <Button variant="outline" className="h-8 w-24">
-                                  <span className="flex-1 text-left"></span>
-                                  <ChevronDown className="h-4 w-4" />
-                              </Button>
-                          </DropdownMenuTrigger>
-                          <DropdownMenuContent>
-                              <DropdownMenuItem>Action 1</DropdownMenuItem>
-                              <DropdownMenuItem>Action 2</DropdownMenuItem>
-                          </DropdownMenuContent>
-                      </DropdownMenu>
-                  </TableCell>
+                <TableRow key={kbo.id} className="border-b border-muted-foreground/20 hover:bg-muted/30">
+                  <TableCell className="text-left p-2">{kbo.repairDetailSeq}</TableCell>
+                  <TableCell className="text-left p-2">{kbo.kboSeq}</TableCell>
+                  <TableCell className="text-left p-2">{kbo.requestType}</TableCell>
+                  <TableCell className="text-left p-2">{kbo.kboStatus}</TableCell>
+                  <TableCell className="text-left p-2">{kbo.kboAction}</TableCell>
+                  <TableCell className="text-left p-2">{kbo.kboCharge}</TableCell>
+                  <TableCell className="text-left p-2">{kbo.orderType}</TableCell>
+                  <TableCell className="text-left p-2">{kbo.partGroup}</TableCell>
+                  <TableCell className="text-left p-2">{kbo.brandOrgSn}</TableCell>
+                  <TableCell className="text-left p-2">{kbo.orgPn}</TableCell>
+                  <TableCell className="text-left p-2">{kbo.orgPnDesc}</TableCell>
+                  <TableCell className="text-left p-2">{kbo.brandNewSn}</TableCell>
+                  <TableCell className="text-left p-2">{kbo.newPn}</TableCell>
+                  <TableCell className="text-left p-2">{kbo.newPnDesc}</TableCell>
+                  <TableCell className="text-left p-2">{kbo.applyDate}</TableCell>
+                  <TableCell className="text-left p-2">{kbo.allocatedDate}</TableCell>
+                  <TableCell className="text-left p-2">{kbo.bookDate}</TableCell>
+                  <TableCell className="text-left p-2">{kbo.readyDate}</TableCell>
+                  <TableCell className="text-left p-2">{kbo.kboNo}</TableCell>
+                  <TableCell className="text-left p-2">{kbo.ecd}</TableCell>
                 </TableRow>
               ))}
             </TableBody>

@@ -64,29 +64,26 @@ export interface ShippingInfo {
 
 export interface KboItem {
   id: string;
-  seqNo: string;
-  orderId: string;
-  status: string;
-  reqType: string;
-  charge: string;
+  repairDetailSeq: string;
+  kboSeq: string;
+  requestType: string;
+  kboStatus: string;
+  kboAction: string;
   kboCharge: string;
   orderType: string;
-  newPn: string;
-  newPnDesc: string;
-  newSn: string;
+  partGroup: string;
+  brandOrgSn: string;
   orgPn: string;
   orgPnDesc: string;
-  orgSn: string;
+  brandNewSn: string;
+  newPn: string;
+  newPnDesc: string;
+  applyDate: string;
+  allocatedDate: string;
+  bookDate: string;
+  readyDate: string;
   kboNo: string;
-  claimGroup: string;
-  claimCode: string;
-  biosKey: string;
-  csn: string;
-  kpType: string;
-  cidOowMbRepair: string;
-  orderFrom: string;
-  group: string;
-  cancelReason: string;
+  ecd: string;
 }
 
 export interface RepairDetailItem {
@@ -430,25 +427,30 @@ USBVT81285: Deleted RMA: Email Issue`,
 };
 
 function generateKboData(productId: number, sn: string): KboItem[] {
-    const kboBaseData = [
-        { status: 'CLOSED', reqType: 'WEB_REPLACE', charge: 'Y', kboCharge: 'Y', orderType: 'Manually', newPn: '18010-16023300', newPnDesc: 'LCD 16.0" WQXGA WV EDP', orgPn: '18010-16023300', orgPnDesc: 'LCD 16.0" WQXGA WV EDP', orgSn: `18010-${productId}AB4036TM`, claimGroup: '', claimCode: '', biosKey: '', csn: '', kpType: '', cidOowMbRepair: '', orderFrom: '', group: 'A', cancelReason: ''},
-        { status: 'OPEN', reqType: 'WEB_REPLACE', charge: 'N', kboCharge: 'N', orderType: 'SYS', newPn: '13NR0D90L02011', newPnDesc: 'G634JY LCD ADHESIVE PAN', orgPn: '13NR0D90L02011', orgPnDesc: 'G634JY LCD ADHESIVE PAN', orgSn: sn, claimGroup: 'A31B32', claimCode: 'B02', biosKey: 'Y', csn: '', kpType: 'BIOS', cidOowMbRepair: '', orderFrom: '', group: 'B', cancelReason: 'Out of stock'},
-    ];
-  
     const items: KboItem[] = [];
     for (let i = 0; i < 20; i++) {
-        const baseItem = kboBaseData[i % kboBaseData.length];
         items.push({
-            ...baseItem,
             id: `${productId}-${i}`,
-            seqNo: `${i + 1}`,
-            newSn: i % 3 === 0 ? `NEWSN${productId}-${i}` : '',
-            orgSn: i % 2 === 0 ? sn : `OLDSN-${productId}-${i}`,
-            kboNo: `CHEMUSA-2212-T90${208434 + productId + i}`,
-            orderId: `T90${208434 + productId + i}`,
-            status: i % 4 === 0 ? 'CANCELED' : baseItem.status,
-            group: i % 3 === 0 ? 'A' : i % 3 === 1 ? 'B' : 'C',
-            cancelReason: i % 4 === 0 ? 'Customer request' : baseItem.cancelReason
+            repairDetailSeq: '2',
+            kboSeq: '1',
+            requestType: 'WEB_REPLACE',
+            kboStatus: 'CLOSED',
+            kboAction: 'REPLACED',
+            kboCharge: 'CID',
+            orderType: 'Manually',
+            partGroup: 'LCD PANEL',
+            brandOrgSn: '18010-1606020064BJ036TM',
+            orgPn: '18010-16040200',
+            orgPnDesc: "LCD 16.0' WQXGA WV EDP 240HZ",
+            brandNewSn: '',
+            newPn: '18010-16023300',
+            newPnDesc: "LCD 16.0' WQXGA WV EDP 240HZ",
+            applyDate: '2025/9/3 05:31',
+            allocatedDate: '2025/9/3 05:32',
+            bookDate: '2025/9/9 01:20',
+            readyDate: '2025/9/9 01:20',
+            kboNo: 'CHEMUSA-2212-T90208434',
+            ecd: ''
         });
     }
     return items;
