@@ -13,7 +13,7 @@ export function ClaimCodeList({ product }: ClaimCodeListProps) {
   return (
     <GroupBox title="Claim Code List" contentClassName="p-0" collapsible={true}>
       <ScrollArea className="h-56 w-full border-t">
-        <Table className="table-fixed w-full border-collapse">
+        <Table className="table-fixed w-full border-collapse border-b border-muted-foreground/20">
           <TableHeader className="bg-muted sticky top-0 z-10 shadow-sm">
             <TableRow className="hover:bg-muted border-b-2 border-black">
               <TableHead className="text-center font-bold border-r border-black last:border-r-0 h-10 px-1 text-xs">Seq No</TableHead>
