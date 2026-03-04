@@ -1,13 +1,72 @@
 "use client"
 
 import * as React from "react"
-import { ChevronLeft, ChevronRight } from "lucide-react"
-import { DayPicker } from "react-day-picker"
+import { ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight } from "lucide-react"
+import { DayPicker, useDayPicker, useNavigation } from "react-day-picker"
+import { addMonths, addYears, subMonths, subYears } from "date-fns"
 
 import { cn } from "@/lib/utils"
 import { buttonVariants } from "@/components/ui/button"
 
 export type CalendarProps = React.ComponentProps<typeof DayPicker>
+
+/**
+ * Custom Navigation component to support Year navigation (<<, >>) 
+ * as well as Month navigation (<, >)
+ */
+function CustomNavigation() {
+  const { onMonthChange, month } = useDayPicker();
+  
+  const handlePrevYear = () => onMonthChange?.(subYears(month, 1));
+  const handlePrevMonth = () => onMonthChange?.(subMonths(month, 1));
+  const handleNextMonth = () => onMonthChange?.(addMonths(month, 1));
+  const handleNextYear = () => onMonthChange?.(addYears(month, 1));
+
+  return (
+    <div className="flex items-center space-x-1">
+      <button
+        onClick={handlePrevYear}
+        className={cn(
+          buttonVariants({ variant: "outline" }),
+          "h-7 w-7 bg-transparent p-0 opacity-50 hover:opacity-100"
+        )}
+        title="Previous Year"
+      >
+        <ChevronsLeft className="h-4 w-4" />
+      </button>
+      <button
+        onClick={handlePrevMonth}
+        className={cn(
+          buttonVariants({ variant: "outline" }),
+          "h-7 w-7 bg-transparent p-0 opacity-50 hover:opacity-100"
+        )}
+        title="Previous Month"
+      >
+        <ChevronLeft className="h-4 w-4" />
+      </button>
+      <button
+        onClick={handleNextMonth}
+        className={cn(
+          buttonVariants({ variant: "outline" }),
+          "h-7 w-7 bg-transparent p-0 opacity-50 hover:opacity-100"
+        )}
+        title="Next Month"
+      >
+        <ChevronRight className="h-4 w-4" />
+      </button>
+      <button
+        onClick={handleNextYear}
+        className={cn(
+          buttonVariants({ variant: "outline" }),
+          "h-7 w-7 bg-transparent p-0 opacity-50 hover:opacity-100"
+        )}
+        title="Next Year"
+      >
+        <ChevronsRight className="h-4 w-4" />
+      </button>
+    </div>
+  )
+}
 
 function Calendar({
   className,
@@ -24,13 +83,7 @@ function Calendar({
         month: "space-y-4",
         caption: "flex justify-center pt-1 relative items-center",
         caption_label: "text-sm font-medium",
-        nav: "space-x-1 flex items-center",
-        nav_button: cn(
-          buttonVariants({ variant: "outline" }),
-          "h-7 w-7 bg-transparent p-0 opacity-50 hover:opacity-100"
-        ),
-        nav_button_previous: "absolute left-1",
-        nav_button_next: "absolute right-1",
+        nav: "flex items-center space-x-1 absolute right-0 top-0",
         table: "w-full border-collapse space-y-1",
         head_row: "flex",
         head_cell:
@@ -54,12 +107,7 @@ function Calendar({
         ...classNames,
       }}
       components={{
-        IconLeft: ({ className, ...props }) => (
-          <ChevronLeft className={cn("h-4 w-4", className)} {...props} />
-        ),
-        IconRight: ({ className, ...props }) => (
-          <ChevronRight className={cn("h-4 w-4", className)} {...props} />
-        ),
+        Nav: CustomNavigation
       }}
       {...props}
     />

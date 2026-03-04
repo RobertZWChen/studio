@@ -16,17 +16,32 @@ interface OtherDetailsModalProps {
 
 export function OtherDetailsModal({ rmaInfo, chargeFee }: OtherDetailsModalProps) {
   const gridClasses = "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-4 gap-y-3";
+  // Standard light gray border class
+  const inputBorderClass = "border-[#E5E5E5]";
 
   return (
-    <div className="flex flex-col space-y-[1.5cm] p-1">
+    <div className="flex flex-col space-y-[0.5cm] p-1">
       {/* RMA Info Section */}
       <GroupBox title="RMA Info" contentClassName="p-3">
         <div className={gridClasses}>
-          <div className="space-y-1"><Label className="font-bold text-black">Customer P/N</Label><Input value={rmaInfo.customerPN} disabled /></div>
-          <div className="space-y-1"><Label className="font-bold text-black">Apply Qty</Label><Input value={rmaInfo.applyQty} disabled /></div>
-          <DatePickerField label="Closed Date" dateVal={rmaInfo.closedDate} disabled />
-          <div className="space-y-1"><Label className="font-bold text-black">Transfer RMA number</Label><Input value={rmaInfo.transferRmaNumber} disabled /></div>
-          <div className="space-y-1"><Label className="font-bold text-black">Charge Fee</Label><Input value={chargeFee?.toFixed(2) || '0.00'} disabled /></div>
+          <div className="space-y-1">
+            <Label className="font-bold text-black">Customer P/N</Label>
+            <Input value={rmaInfo.customerPN} disabled className={inputBorderClass} />
+          </div>
+          <div className="space-y-1">
+            <Label className="font-bold text-black">Apply Qty</Label>
+            <Input value={rmaInfo.applyQty} disabled className={inputBorderClass} />
+          </div>
+          {/* Changed to editable: removed 'disabled' prop */}
+          <DatePickerField label="Closed Date" dateVal={rmaInfo.closedDate} />
+          <div className="space-y-1">
+            <Label className="font-bold text-black">Transfer RMA number</Label>
+            <Input value={rmaInfo.transferRmaNumber} disabled className={inputBorderClass} />
+          </div>
+          <div className="space-y-1">
+            <Label className="font-bold text-black">Charge Fee</Label>
+            <Input value={chargeFee?.toFixed(2) || '0.00'} disabled className={inputBorderClass} />
+          </div>
         </div>
       </GroupBox>
 
@@ -36,7 +51,7 @@ export function OtherDetailsModal({ rmaInfo, chargeFee }: OtherDetailsModalProps
             <div className="space-y-1">
                 <Label className="font-bold text-black">Service Type</Label>
                 <Select defaultValue={rmaInfo.serviceType}>
-                    <SelectTrigger><SelectValue/></SelectTrigger>
+                    <SelectTrigger className={inputBorderClass}><SelectValue/></SelectTrigger>
                     <SelectContent>
                         <SelectItem value="FEDEX_GROUND">FedEx Ground</SelectItem>
                         <SelectItem value="PRIORITY_OVERNIGHT">Priority Overnight</SelectItem>
@@ -46,26 +61,35 @@ export function OtherDetailsModal({ rmaInfo, chargeFee }: OtherDetailsModalProps
              <div className="space-y-1">
                 <Label className="font-bold text-black">Signature Option</Label>
                 <Select defaultValue={rmaInfo.signatureOption}>
-                    <SelectTrigger><SelectValue/></SelectTrigger>
+                    <SelectTrigger className={inputBorderClass}><SelectValue/></SelectTrigger>
                     <SelectContent>
                         <SelectItem value="INDIRECT">Indirect Signature Required</SelectItem>
                         <SelectItem value="DIRECT">Direct Signature Required</SelectItem>
                     </SelectContent>
                 </Select>
             </div>
-            <div className="space-y-1"><Label className="font-bold text-black">FedEx No</Label><Input value={rmaInfo.fedexNo} disabled /></div>
+            <div className="space-y-1">
+              <Label className="font-bold text-black">FedEx No</Label>
+              <Input value={rmaInfo.fedexNo} disabled className={inputBorderClass} />
+            </div>
              <div className="space-y-1">
                 <Label className="font-bold text-black">Reason Code</Label>
                 <Select defaultValue={rmaInfo.reasonCode}>
-                    <SelectTrigger><SelectValue/></SelectTrigger>
+                    <SelectTrigger className={inputBorderClass}><SelectValue/></SelectTrigger>
                     <SelectContent>
                         <SelectItem value="PUR">PUR</SelectItem>
                         <SelectItem value="OTH">Other</SelectItem>
                     </SelectContent>
                 </Select>
             </div>
-            <div className="space-y-1"><Label className="font-bold text-black">FedEx URL</Label><Textarea value={rmaInfo.fedexUrl} rows={2} disabled className="h-10 min-h-[40px]" /></div>
-            <div className="space-y-1"><Label className="font-bold text-black">FedEx Message</Label><Textarea value={rmaInfo.fedexMessage} rows={2} disabled className="h-10 min-h-[40px]" /></div>
+            <div className="space-y-1">
+              <Label className="font-bold text-black">FedEx URL</Label>
+              <Textarea value={rmaInfo.fedexUrl} rows={2} disabled className={`h-10 min-h-[40px] ${inputBorderClass}`} />
+            </div>
+            <div className="space-y-1">
+              <Label className="font-bold text-black">FedEx Message</Label>
+              <Textarea value={rmaInfo.fedexMessage} rows={2} disabled className={`h-10 min-h-[40px] ${inputBorderClass}`} />
+            </div>
         </div>
       </GroupBox>
 

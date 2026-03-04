@@ -16,7 +16,7 @@ export function InfoLinkButton({ label, value }: { label: string, value?: string
         <div className="space-y-1">
             <Label className="font-bold text-black">{label}</Label>
             <div className="relative">
-                <Input disabled value={value} className="bg-secondary opacity-70 border-muted" />
+                <Input disabled value={value} className="bg-secondary opacity-70 border-[#E5E5E5]" />
                 <AlertDialog>
                     <AlertDialogTrigger asChild>
                         <div className="absolute inset-0 cursor-pointer" title={`View info for ${label}`}></div>
@@ -50,8 +50,10 @@ export function DatePickerField({ label, dateVal, showTime = false, disabled = f
                 <Button 
                     variant="outline" 
                     className={cn(
-                        "w-full justify-start text-left font-normal h-10 px-3",
-                        disabled ? "bg-secondary opacity-70 cursor-not-allowed border-muted" : "bg-card hover:bg-muted/30 border-input",
+                        "w-full justify-start text-left font-normal h-10 px-3 transition-colors",
+                        disabled 
+                            ? "bg-secondary opacity-70 cursor-not-allowed border-[#E5E5E5]" 
+                            : "bg-white hover:bg-muted/30 border-[#E5E5E5]",
                         !date && "text-muted-foreground"
                     )}
                 >
