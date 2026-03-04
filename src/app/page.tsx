@@ -74,7 +74,7 @@ export default function RmaTrackerPage() {
       <div className="flex-1 overflow-hidden flex">
         {/* Persistent Side Panel */}
         <aside className={cn(
-            "bg-card transition-all duration-300 h-full flex flex-col", 
+            "bg-card transition-all duration-300 h-full flex flex-col shrink-0", 
             isSerialPanelCollapsed ? "w-0 overflow-hidden" : "w-[280px]"
         )}>
             {!isSerialPanelCollapsed && (
@@ -97,7 +97,7 @@ export default function RmaTrackerPage() {
             }
         </div>
 
-        <div className="flex-1 overflow-hidden">
+        <div className="flex-1 overflow-hidden min-w-0">
           {renderTabContent()}
         </div>
       </div>
