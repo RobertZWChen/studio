@@ -3,12 +3,25 @@ import { GroupBox } from "../group-box";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Checkbox } from "@/components/ui/checkbox";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import type { RmaData, Product } from "@/lib/rma-data";
 
 interface TransactionTabProps {
   rmaData: RmaData;
   selectedProduct: Product;
 }
+
+const TransactionHeaderField = ({ label, value }: { label: string; value: string }) => (
+  <div className="space-y-1">
+    <Label className="font-bold text-black">{label}</Label>
+    <Input
+      readOnly
+      value={value}
+      className="border-muted bg-secondary opacity-70 text-black h-10"
+    />
+  </div>
+);
 
 export function TransactionTab({ rmaData, selectedProduct }: TransactionTabProps) {
     const { headerStatusData, quotationTransData, messageTransData, memoTransData } = rmaData;
@@ -17,6 +30,17 @@ export function TransactionTab({ rmaData, selectedProduct }: TransactionTabProps
   return (
     <ScrollArea className="h-full">
       <div className="p-4 space-y-4">
+        {/* Header Fields Section */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-4 mb-6">
+          <TransactionHeaderField label="Seq No" value="1" />
+          <TransactionHeaderField label="Apply No" value="7856360" />
+          <TransactionHeaderField label="RMA No" value="USBVT81287" />
+          <TransactionHeaderField label="Header Status" value="PENDING" />
+          <TransactionHeaderField label="Tran Memo" value="repair-rest" />
+          <TransactionHeaderField label="Create Date" value="2025-08-22 07:34:40" />
+          <TransactionHeaderField label="Creator" value="Raheim R." />
+        </div>
+
         <GroupBox title="Header Status" contentClassName="p-0" collapsible={true}>
               <ScrollArea className="h-60 border-t">
                   <Table>
