@@ -15,24 +15,24 @@ interface OtherDetailsModalProps {
 }
 
 export function OtherDetailsModal({ rmaInfo, chargeFee }: OtherDetailsModalProps) {
+  const gridClasses = "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-4 gap-y-3";
+
   return (
-    <div className="space-y-4 p-1">
+    <div className="flex flex-col space-y-[1.5cm] p-1">
       {/* RMA Info Section */}
       <GroupBox title="RMA Info" contentClassName="p-3">
-        <div className="grid grid-cols-2 gap-x-4 gap-y-3">
+        <div className={gridClasses}>
           <div className="space-y-1"><Label className="font-bold text-black">Customer P/N</Label><Input value={rmaInfo.customerPN} disabled /></div>
           <div className="space-y-1"><Label className="font-bold text-black">Apply Qty</Label><Input value={rmaInfo.applyQty} disabled /></div>
-          
           <DatePickerField label="Closed Date" dateVal={rmaInfo.closedDate} disabled />
           <div className="space-y-1"><Label className="font-bold text-black">Transfer RMA number</Label><Input value={rmaInfo.transferRmaNumber} disabled /></div>
-          
           <div className="space-y-1"><Label className="font-bold text-black">Charge Fee</Label><Input value={chargeFee?.toFixed(2) || '0.00'} disabled /></div>
         </div>
       </GroupBox>
 
       {/* Fedex Label Section */}
       <GroupBox title="Fedex Label" contentClassName="p-3">
-        <div className="grid grid-cols-2 gap-x-4 gap-y-3">
+        <div className={gridClasses}>
             <div className="space-y-1">
                 <Label className="font-bold text-black">Service Type</Label>
                 <Select defaultValue={rmaInfo.serviceType}>
@@ -64,16 +64,14 @@ export function OtherDetailsModal({ rmaInfo, chargeFee }: OtherDetailsModalProps
                     </SelectContent>
                 </Select>
             </div>
-        </div>
-        <div className="grid grid-cols-1 gap-y-3 mt-3">
-          <div className="space-y-1"><Label className="font-bold text-black">FedEx URL</Label><Textarea value={rmaInfo.fedexUrl} rows={2} disabled /></div>
-          <div className="space-y-1"><Label className="font-bold text-black">FedEx Message</Label><Textarea value={rmaInfo.fedexMessage} rows={2} disabled /></div>
+            <div className="space-y-1"><Label className="font-bold text-black">FedEx URL</Label><Textarea value={rmaInfo.fedexUrl} rows={2} disabled className="h-10 min-h-[40px]" /></div>
+            <div className="space-y-1"><Label className="font-bold text-black">FedEx Message</Label><Textarea value={rmaInfo.fedexMessage} rows={2} disabled className="h-10 min-h-[40px]" /></div>
         </div>
       </GroupBox>
 
       {/* Management Section */}
       <GroupBox title="Management" contentClassName="p-3">
-        <div className="grid grid-cols-2 gap-x-4 gap-y-3">
+        <div className={gridClasses}>
             <InfoLinkButton label="Create Dept" value={rmaInfo.createDept} />
             <DatePickerField label="Create Date" dateVal={rmaInfo.createDate} showTime={true} disabled />
             <InfoLinkButton label="Last Modify Dept" value={rmaInfo.lastModifyDept} />

@@ -16,7 +16,7 @@ export function InfoLinkButton({ label, value }: { label: string, value?: string
         <div className="space-y-1">
             <Label className="font-bold text-black">{label}</Label>
             <div className="relative">
-                <Input disabled value={value} />
+                <Input disabled value={value} className="bg-secondary opacity-70 border-muted" />
                 <AlertDialog>
                     <AlertDialogTrigger asChild>
                         <div className="absolute inset-0 cursor-pointer" title={`View info for ${label}`}></div>
@@ -47,13 +47,20 @@ export function DatePickerField({ label, dateVal, showTime = false, disabled = f
             <Label className="font-bold text-black">{label}</Label>
             <Popover>
               <PopoverTrigger asChild disabled={disabled}>
-                <Button variant="outline" className={cn("w-full justify-start text-left font-normal bg-card disabled:opacity-70 disabled:cursor-not-allowed", !date && "text-muted-foreground")}>
+                <Button 
+                    variant="outline" 
+                    className={cn(
+                        "w-full justify-start text-left font-normal h-10 px-3",
+                        disabled ? "bg-secondary opacity-70 cursor-not-allowed border-muted" : "bg-card hover:bg-muted/30 border-input",
+                        !date && "text-muted-foreground"
+                    )}
+                >
                   <CalendarIcon className="mr-2 h-4 w-4" />
                   {date ? format(date, dateFormat) : <span>Pick a date</span>}
                 </Button>
               </PopoverTrigger>
               {!disabled && (
-                <PopoverContent className="w-auto p-0">
+                <PopoverContent className="w-auto p-0" align="start">
                     <Calendar mode="single" selected={date} onSelect={setDate} initialFocus />
                 </PopoverContent>
               )}

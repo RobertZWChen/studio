@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from "react";
@@ -53,12 +52,11 @@ export function RmaStatusTab({ data, selectedProduct, onOpenModal, textModalCont
                     className="border-heavy rounded-lg bg-card shadow scroll-mt-32"
                 >
                     <CollapsibleTrigger 
-                        className="flex w-full items-center justify-between bg-muted rounded-t-md border-b-2 border-black p-2 font-bold cursor-pointer" 
-                        onClick={() => setIsInfoSectionOpen((prev) => !prev)}
+                        className="flex w-full items-center justify-between bg-muted rounded-t-md border-b-2 border-black p-2 cursor-pointer" 
                     >
-                        <h3 className="text-lg pl-2">RMA Info</h3>
-                        <div className="flex items-center">
-                            {isInfoSectionOpen ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
+                        <h3 className="text-lg font-bold text-black pl-2">RMA Info</h3>
+                        <div className="flex items-center text-black">
+                            {isInfoSectionOpen ? <ChevronUp className="h-5 w-5" /> : <ChevronDown className="h-5 w-5" />}
                         </div>
                     </CollapsibleTrigger>
                     <CollapsibleContent>

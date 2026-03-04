@@ -18,12 +18,12 @@ interface GroupBoxProps {
 export function GroupBox({ title, children, className, contentClassName, collapsible = false, defaultOpen = true }: GroupBoxProps) {
   const [isOpen, setIsOpen] = useState(defaultOpen);
 
+  const headerStyles = "relative w-full bg-muted py-2 font-bold rounded-t-md text-black border-b-2 border-black text-center text-lg";
+
   if (!collapsible) {
     return (
       <div className={cn("border-heavy rounded-lg bg-card shadow", className)}>
-        <div 
-          className={cn("relative w-full bg-muted py-1 font-bold rounded-t-md text-muted-foreground border-b-2 border-black text-center")}
-        >
+        <div className={headerStyles}>
           {title}
         </div>
         <div className={cn("p-4", contentClassName)}>
@@ -36,7 +36,7 @@ export function GroupBox({ title, children, className, contentClassName, collaps
   return (
     <Collapsible open={isOpen} onOpenChange={setIsOpen} className={cn("border-heavy rounded-lg bg-card shadow", className)}>
         <CollapsibleTrigger asChild>
-            <div role="button" className={cn("relative flex items-center justify-center w-full bg-muted py-1 font-bold rounded-t-md text-muted-foreground border-b-2 border-black cursor-pointer")}>
+            <div role="button" className={cn("flex items-center justify-center cursor-pointer", headerStyles)}>
                 {title}
                 <div className="absolute right-2 flex items-center">
                     {isOpen ? <ChevronUp className="h-5 w-5" /> : <ChevronDown className="h-5 w-5" />}
