@@ -195,6 +195,7 @@ export interface Product {
   memo: string;
   problemDescription: string;
   repairSolution: string;
+  accessory: string;
   chargeFee: number;
   shipInInfo: ShippingInfo;
   shipOutInfo: ShippingInfo;
@@ -450,6 +451,12 @@ USBVT81285: Deleted RMA: Email Issue`,
           `1. Tech name: Tech ${productId}\n2. Tech Diagnosis Steps:\n   CID: case bent, replace LCD, LCD cover, LCD bezel.\n   Replaced keyboard assembly.\n3. Aging Test (Y/NA): Y\n4. Jig board (Y/NA): N\n5. EC Reset (Y/N/NA): Y\n6. RE-OS (Y/NA): Y`,
           `1. Tech name: Tech ${productId}\n2. Tech Diagnosis Steps:\n   Liquid damage confirmed on motherboard. Replaced motherboard.\n   Cleaned all internal components.\n3. Aging Test (Y/NA): Y\n4. Jig board (Y/NA): N\n5. EC Reset (Y/N/NA): Y\n6. RE-OS (Y/NA): Y`,
       ];
+      const accessoryValues = [
+        "Power Adapter, Power Cord",
+        "Original Box, User Manual",
+        "Stylus Pen",
+        "No accessories provided"
+      ];
       const newPartNo = `90NR0II5-M00${100 + i}`;
 
       return {
@@ -467,6 +474,7 @@ USBVT81285: Deleted RMA: Email Issue`,
         memo: i % 3 === 0 ? `Memo for SN ${sn}` : "",
         problemDescription: problemDescriptions[i % problemDescriptions.length],
         repairSolution: repairSolutions[i % repairSolutions.length],
+        accessory: accessoryValues[i % accessoryValues.length],
         chargeFee: 500.00 + (productId * 25.5),
         shipInInfo: {
           shippingTypeDesc: 'Mail in/Out',

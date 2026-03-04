@@ -63,6 +63,11 @@ export function RepairInfoSection({ product, onOpenModal }: RepairInfoSectionPro
                     value={product.repairSolution}
                     onClick={() => onOpenModal("Repair Solution", product.repairSolution)}
                 />
+                <ReadOnlyTextarea 
+                    label="Accessory"
+                    value={product.accessory}
+                    onClick={() => onOpenModal("Accessory", product.accessory)}
+                />
             </div>
         </div>
     </GroupBox>
