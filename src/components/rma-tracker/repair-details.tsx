@@ -24,6 +24,21 @@ const ReadOnlyTextarea = ({ label, value, onClick, className }: { label: string,
     </div>
 );
 
+const ClickableInput = ({ label, value, onClick, disabled }: { label: string, value: string, onClick: () => void, disabled?: boolean }) => (
+    <div className="space-y-1">
+        <Label>{label}</Label>
+        <div 
+            onClick={!disabled ? onClick : undefined}
+            className={cn(
+                "flex h-10 w-full rounded-md border bg-card px-3 py-2 text-sm ring-offset-background truncate items-center",
+                !disabled ? "cursor-pointer hover:bg-accent/10 border-2 border-accent text-foreground" : "border-input bg-secondary opacity-70 cursor-not-allowed text-muted-foreground"
+            )}
+        >
+            {value}
+        </div>
+    </div>
+);
+
 export function RepairInfoSection({ product, onOpenModal }: RepairInfoSectionProps) {
   if (!product) {
     return (
@@ -33,34 +48,17 @@ export function RepairInfoSection({ product, onOpenModal }: RepairInfoSectionPro
     );
   }
 
+  const isCidActive = product.cid;
+
   return (
     <GroupBox title="Repair Info" className="h-full" collapsible={true}>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-4">
-            {/* 1. Serial No */}
+            {/* Row 1: Serial No, CID */}
             <div className="space-y-1">
                 <Label>Serial No</Label>
                 <Input disabled value={product.sn} />
             </div>
 
-            {/* 2. Product Type */}
-            <div className="space-y-1">
-                <Label>Product Type</Label>
-                <Input disabled value={product.productType} />
-            </div>
-
-            {/* 3. Part No */}
-            <div className="space-y-1">
-                <Label>Part No</Label>
-                <Input disabled value={product.partNo} />
-            </div>
-
-            {/* 4. Warranty */}
-            <div className="space-y-1">
-                <Label>Warranty</Label>
-                <Input disabled value={product.warranty} />
-            </div>
-
-            {/* 5. CID */}
             <div className="flex items-center space-x-2 pt-6">
                 <Checkbox 
                     id="cid-checkbox" 
@@ -71,44 +69,61 @@ export function RepairInfoSection({ product, onOpenModal }: RepairInfoSectionPro
                 <Label htmlFor="cid-checkbox" className="text-base font-bold cursor-pointer">CID</Label>
             </div>
 
-            {/* 6. CID Reason Code */}
+            {/* Row 2: Product Type, CID Reason Code */}
+            <div className="space-y-1">
+                <Label>Product Type</Label>
+                <Input disabled value={product.productType} />
+            </div>
+
             <div className="space-y-1">
                 <Label>CID Reason Code</Label>
-                <Input disabled value={product.cid ? (product.cidReasonCode || '') : ''} />
+                <Input disabled value={isCidActive ? (product.cidReasonCode || '') : ''} />
             </div>
 
-            {/* 7. CID Reason Memo */}
-            <ReadOnlyTextarea 
+            {/* Row 3: Part No, CID Reason Memo */}
+            <div className="space-y-1">
+                <Label>Part No</Label>
+                <Input disabled value={product.partNo} />
+            </div>
+
+            <ClickableInput 
                 label="CID Reason Memo"
-                value={product.cid ? (product.cidReasonMemo || '') : ''}
-                onClick={() => product.cid && onOpenModal("CID Reason Memo", product.cidReasonMemo || '')}
+                value={isCidActive ? (product.cidReasonMemo || '') : ''}
+                disabled={!isCidActive}
+                onClick={() => onOpenModal("CID Reason Memo", product.cidReasonMemo || '')}
             />
 
-            {/* 8. CID No Charge Reason */}
+            {/* Row 4: Warranty, CID No Charge Reason */}
             <div className="space-y-1">
-                <Label>CID No Charge Reason</Label>
-                <Input disabled value={product.cid ? (product.cidNoChargeReason || '') : ''} />
+                <Label>Warranty</Label>
+                <Input disabled value={product.warranty} />
             </div>
 
-            {/* 9. Problem Description */}
+            <div className="space-y-1">
+                <Label>CID No Charge Reason</Label>
+                <Input disabled value={isCidActive ? (product.cidNoChargeReason || '') : ''} />
+            </div>
+
+            {/* Remaining Fields */}
             <ReadOnlyTextarea 
                 label="Problem Description"
                 value={product.problemDescription}
                 onClick={() => onOpenModal("Problem Description", product.problemDescription)}
+                className="md:col-span-1"
             />
 
-            {/* 10. Repair Solution */}
             <ReadOnlyTextarea 
                 label="Repair Solution"
                 value={product.repairSolution}
                 onClick={() => onOpenModal("Repair Solution", product.repairSolution)}
+                className="md:col-span-1"
             />
 
-            {/* 11. Accessory */}
             <ReadOnlyTextarea 
                 label="Accessory"
                 value={product.accessory}
                 onClick={() => onOpenModal("Accessory", product.accessory)}
+                className="md:col-span-1"
             />
         </div>
     </GroupBox>
