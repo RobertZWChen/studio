@@ -19,9 +19,9 @@ const ReadOnlyTextarea = ({ label, value, onClick, className }: { label: string,
         <Label className="font-bold text-black">{label}</Label>
         <div 
             onClick={onClick}
-            className="w-full h-24 p-2 rounded-md border border-muted text-black bg-card hover:bg-muted/30 cursor-pointer overflow-hidden"
+            className="w-full h-24 p-2 rounded-md border border-muted text-black bg-card hover:bg-muted/30 cursor-pointer overflow-y-auto overflow-x-hidden"
         >
-            <p className="text-sm line-clamp-5 whitespace-pre-wrap">{value}</p>
+            <p className="text-sm whitespace-pre-wrap break-words">{value}</p>
         </div>
     </div>
 );
