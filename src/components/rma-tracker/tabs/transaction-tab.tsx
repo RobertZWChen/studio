@@ -24,49 +24,23 @@ const TransactionHeaderField = ({ label, value }: { label: string; value: string
 );
 
 export function TransactionTab({ rmaData, selectedProduct }: TransactionTabProps) {
-    const { headerStatusData, quotationTransData, messageTransData, memoTransData } = rmaData;
+    const { quotationTransData, messageTransData, memoTransData } = rmaData;
     const { itemStatusData } = selectedProduct;
 
   return (
     <ScrollArea className="h-full">
       <div className="p-4 space-y-4">
-        {/* Header Fields Section */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-4 mb-6">
-          <TransactionHeaderField label="Seq No" value="1" />
-          <TransactionHeaderField label="Apply No" value="7856360" />
-          <TransactionHeaderField label="RMA No" value="USBVT81287" />
-          <TransactionHeaderField label="Header Status" value="PENDING" />
-          <TransactionHeaderField label="Tran Memo" value="repair-rest" />
-          <TransactionHeaderField label="Create Date" value="2025-08-22 07:34:40" />
-          <TransactionHeaderField label="Creator" value="Raheim R." />
-        </div>
-
-        <GroupBox title="Header Status" contentClassName="p-0" collapsible={true}>
-              <ScrollArea className="h-60 border-t">
-                  <Table>
-                  <TableHeader>
-                      <TableRow>
-                          <TableHead className="w-[50px] text-center"><Checkbox /></TableHead>
-                          <TableHead>Status</TableHead>
-                          <TableHead>Tran Memo</TableHead>
-                          <TableHead>Entry Date</TableHead>
-                          <TableHead>Entry User</TableHead>
-                      </TableRow>
-                  </TableHeader>
-                  <TableBody>
-                      {headerStatusData.map(row => (
-                      <TableRow key={row.id}>
-                          <TableCell className="text-center"><Checkbox /></TableCell>
-                          <TableCell>{row.status}</TableCell>
-                          <TableCell>{row.tranMemo}</TableCell>
-                          <TableCell>{row.entryDate}</TableCell>
-                          <TableCell>{row.entryUser}</TableCell>
-                      </TableRow>
-                      ))}
-                  </TableBody>
-                  </Table>
-              </ScrollArea>
-          </GroupBox>
+        <GroupBox title="Header Status" collapsible={true}>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-4">
+              <TransactionHeaderField label="Seq No" value="1" />
+              <TransactionHeaderField label="Apply No" value="7856360" />
+              <TransactionHeaderField label="RMA No" value="USBVT81287" />
+              <TransactionHeaderField label="Header Status" value="PENDING" />
+              <TransactionHeaderField label="Tran Memo" value="repair-rest" />
+              <TransactionHeaderField label="Create Date" value="2025-08-22 07:34:40" />
+              <TransactionHeaderField label="Creator" value="Raheim R." />
+            </div>
+        </GroupBox>
 
         <GroupBox title="Item Status" contentClassName="p-0" collapsible={true}>
             <ScrollArea className="h-60 border-t">
