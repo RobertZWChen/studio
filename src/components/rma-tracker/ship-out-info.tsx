@@ -9,10 +9,10 @@ interface ShipOutInfoProps {
   shippingInfo: ShippingInfo;
 }
 
-const InfoField = ({ label, value, disabled = false }: { label: string; value?: string; disabled?: boolean }) => (
+const EditableField = ({ label, value, disabled = false }: { label: string; value?: string; disabled?: boolean }) => (
   <div className="space-y-1">
     <Label>{label}</Label>
-    <Input defaultValue={value || ''} disabled={disabled} className="text-left bg-card h-10 border-muted" />
+    <Input readOnly defaultValue={value || ''} disabled={disabled} className="text-left bg-card h-10 border-muted" />
   </div>
 );
 
@@ -21,28 +21,31 @@ export function ShipOutInfo({ shippingInfo }: ShipOutInfoProps) {
     <GroupBox title="Ship Out Info" collapsible={true}>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {/* Row 1 */}
-        <InfoField label="Shipout Method" value={shippingInfo.shipoutMethod} />
-        <InfoField label="Shipout Forwarder" value={shippingInfo.shipoutForwarder} />
+        <EditableField label="First Name" value={shippingInfo.firstName} />
+        <EditableField label="Shipping Type Desc" value={shippingInfo.shippingTypeDesc} />
         
         {/* Row 2 */}
-        <InfoField label="Shipout Tracking No" value={shippingInfo.shipoutTrackingNo} />
-        <InfoField label="Pick Up Date / Time" value={shippingInfo.pickupDateTime} />
+        <EditableField label="Shipout Forwarder" value={shippingInfo.shipoutForwarder} />
+        <EditableField label="Shipout Tracking No" value={shippingInfo.shipoutTrackingNo} />
         
         {/* Row 3 */}
-        <InfoField label="Delivered Date / Time" value={shippingInfo.deliveredDateTime} />
-        <InfoField label="City (Lean)" value={shippingInfo.city} />
+        <EditableField label="Pick Up Date / Time" value={shippingInfo.pickupDateTime} />
+        <EditableField label="Delivered Date / Time" value={shippingInfo.deliveredDateTime} />
         
         {/* Row 4 */}
-        <InfoField label="State (Lean)" value={shippingInfo.state} />
-        <InfoField label="Country (Region)(Lean)" value={shippingInfo.country} />
+        <EditableField label="City (Lean)" value={shippingInfo.city} />
+        <EditableField label="State (Lean)" value={shippingInfo.state} />
         
         {/* Row 5 */}
-        <InfoField label="Zip (Lean)" value={shippingInfo.zip} />
-        <InfoField label="Address (Lean)" value={shippingInfo.address} />
+        <EditableField label="Country (Region)(Lean)" value={shippingInfo.country} />
+        <EditableField label="Zip (Lean)" value={shippingInfo.zip} />
         
         {/* Row 6 */}
-        <InfoField label="Full Addr" value={shippingInfo.fullAddr} disabled={true} />
-        <InfoField label="On site distance" value={shippingInfo.onSiteDistance} disabled={true} />
+        <EditableField label="Address (Lean)" value={shippingInfo.address} />
+        <EditableField label="Full Addr" value={shippingInfo.fullAddr} disabled={true} />
+        
+        {/* Row 7 */}
+        <EditableField label="On site distance" value={shippingInfo.onSiteDistance} />
       </div>
     </GroupBox>
   );
