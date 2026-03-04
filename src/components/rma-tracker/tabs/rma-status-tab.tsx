@@ -68,9 +68,7 @@ export function RmaStatusTab({ data, selectedProduct, onOpenModal, textModalCont
                               selectedProduct={selectedProduct}
                               onOpenModal={onOpenModal} 
                             />
-                            <div className="w-[5cm]">
-                                <CustomerInfoGroup customerInfo={data.customerInfo} />
-                            </div>
+                            <CustomerInfoGroup customerInfo={data.customerInfo} />
                         </div>
                     </CollapsibleContent>
                 </Collapsible>
@@ -81,14 +79,14 @@ export function RmaStatusTab({ data, selectedProduct, onOpenModal, textModalCont
                     onOpenModal={(title, content) => onOpenModal(title, textModalContent(content), "sm:max-w-[960px]")}
                 />
 
-                <div id="section-repair-info" className="scroll-mt-32 w-[5cm]">
+                <div id="section-repair-info" className="scroll-mt-32">
                     <RepairInfoSection 
                         product={selectedProduct} 
                         onOpenModal={(title, content) => onOpenModal(title, textModalContent(content))} 
                     />
                 </div>
                 
-                <div id="section-claim-code" className="scroll-mt-32 w-[5cm]">
+                <div id="section-claim-code" className="scroll-mt-32">
                     <ClaimCodeList 
                         product={selectedProduct} 
                         onOpenModal={onOpenModal}
@@ -96,41 +94,37 @@ export function RmaStatusTab({ data, selectedProduct, onOpenModal, textModalCont
                     />
                 </div>
 
-                <div id="section-ship-in" className="scroll-mt-32 w-[5cm]">
+                <div id="section-ship-in" className="scroll-mt-32">
                     <ShipInInfo shippingInfo={selectedProduct.shipInInfo} />
                 </div>
 
-                <div id="section-quotation" className="scroll-mt-32 flex justify-between items-start">
-                    <div className="w-[5cm]">
-                        <RepairQuotation product={selectedProduct} />
-                    </div>
-                    <div className="w-[3cm] flex justify-end">
-                        <GroupBox title="Actions" className="w-full">
-                            <Button
-                                variant="link"
-                                className="w-full text-primary font-bold flex items-center justify-center p-0 h-auto"
-                                onClick={handleOpenQuotation}
-                            >
-                                <ExternalLink className="h-4 w-4 mr-1" />
-                                Open
-                            </Button>
-                        </GroupBox>
+                <div id="section-quotation" className="scroll-mt-32 space-y-2">
+                    <RepairQuotation product={selectedProduct} />
+                    <div className="flex justify-end">
+                        <Button
+                            variant="outline"
+                            className="text-primary font-bold flex items-center border-heavy"
+                            onClick={handleOpenQuotation}
+                        >
+                            <ExternalLink className="h-4 w-4 mr-2" />
+                            Open Quotation Details
+                        </Button>
                     </div>
                 </div>
 
-                <div id="section-kbo" className="scroll-mt-32 w-[5cm]">
+                <div id="section-kbo" className="scroll-mt-32">
                     <KboTable product={selectedProduct} />
                 </div>
 
-                <div id="section-repair-detail" className="scroll-mt-32 w-[5cm]">
+                <div id="section-repair-detail" className="scroll-mt-32">
                     <RepairDetailTable product={selectedProduct} />
                 </div>
 
-                <div id="section-final-test" className="scroll-mt-32 w-[5cm]">
+                <div id="section-final-test" className="scroll-mt-32">
                     <FinalTest product={selectedProduct} />
                 </div>
 
-                <div id="section-ship-out" className="scroll-mt-32 w-[5cm]">
+                <div id="section-ship-out" className="scroll-mt-32">
                     <ShipOutInfo shippingInfo={selectedProduct.shipOutInfo} />
                 </div>
             </div>
