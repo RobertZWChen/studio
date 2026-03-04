@@ -218,7 +218,12 @@ const headerStatusData: HeaderStatus[] = [
 ];
 
 const quotationTransData: QuotationTrans[] = [
-  { id: 1, createDate: "2025-08-25 14:00:00", status: "SENT", createUser: "Raheim R.", memo: "Quotation sent to customer email" },
+  { id: 1, createDate: "2025-09-03 05:38:47", status: "PENDING", createUser: "Laney Chiu", memo: "Create Quotation(QUSBVT90024)" },
+  { id: 2, createDate: "2025-09-03 05:39:04", status: "PROCESSING", createUser: "Laney Chiu", memo: "Save Quotation(QUSBVT90024_1)" },
+  { id: 3, createDate: "2025-09-04 05:32:30", status: "SUBMITTING", createUser: "Brenda Chao", memo: "Notify(QUSBVT90024_1)(Mail to brayanchavez69351416@icloud.com)" },
+  { id: 4, createDate: "2025-09-05 10:15:17", status: "CHECK_OUT", createUser: "CHARGE_PAYPAL", memo: "Amount paid" },
+  { id: 5, createDate: "2025-09-05 10:16:05", status: "CHECK_OUT", createUser: "CHARGE_PAYPAL", memo: "Amount paid" },
+  { id: 6, createDate: "2025-09-12 07:30:32", status: "INV_PRINTED", createUser: "Huy Ngo", memo: "Invoice(QUSBVT90024_1)" },
 ];
 
 const messageTransData: MessageTrans[] = [
@@ -353,7 +358,7 @@ USBVT81285: Deleted RMA: Email Issue`,
         chargeFee: 500.00 + (productId * 25.5),
         cid: isCid,
         cidReasonCode: isCid ? `CID-RC-${productId}` : "",
-        cidReasonMemo: isCid ? `Full CID reason memo for product ${productId}. This provides additional context on the physical damage observed.` : "",
+        cidReasonMemo: i % 3 === 0 ? `Full CID reason memo for product ${productId}. This provides additional context on the physical damage observed.` : "",
         cidNoChargeReason: isCid ? "Management approval for first-time exception" : "",
         shipInInfo: {
           firstName: "Brayan Chavez",
