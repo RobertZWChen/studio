@@ -16,27 +16,27 @@ export function ClaimCodeList({ product }: ClaimCodeListProps) {
         <Table className="table-fixed w-full border-collapse border-b border-muted-foreground/20">
           <TableHeader className="bg-muted sticky top-0 z-10 shadow-sm">
             <TableRow className="hover:bg-muted border-b-2 border-black">
-              <TableHead className="text-center font-bold border-r border-black last:border-r-0 h-10 px-1 text-xs">Seq No</TableHead>
-              <TableHead className="text-center font-bold border-r border-black last:border-r-0 h-10 px-1 text-xs">Claim Type</TableHead>
-              <TableHead className="text-center font-bold border-r border-black last:border-r-0 h-10 px-1 text-xs">Claim Group</TableHead>
-              <TableHead className="text-center font-bold border-r border-black last:border-r-0 h-10 px-1 text-xs">Claim Code</TableHead>
-              <TableHead className="text-center font-bold border-r border-black last:border-r-0 h-10 px-1 text-xs">Frequency</TableHead>
-              <TableHead className="text-center font-bold border-r border-black last:border-r-0 h-10 px-1 text-xs">Connectivity</TableHead>
-              <TableHead className="text-center font-bold border-r border-black last:border-r-0 h-10 px-1 text-xs">Scenario</TableHead>
-              <TableHead className="text-center font-bold border-r border-black last:border-r-0 h-10 px-1 text-xs">Call Case</TableHead>
+              <TableHead className="text-center font-bold h-10 px-1 text-xs">Seq No</TableHead>
+              <TableHead className="text-center font-bold h-10 px-1 text-xs">Claim Type</TableHead>
+              <TableHead className="text-center font-bold h-10 px-1 text-xs">Claim Group</TableHead>
+              <TableHead className="text-center font-bold h-10 px-1 text-xs">Claim Code</TableHead>
+              <TableHead className="text-center font-bold h-10 px-1 text-xs">Frequency</TableHead>
+              <TableHead className="text-center font-bold h-10 px-1 text-xs">Connectivity</TableHead>
+              <TableHead className="text-center font-bold h-10 px-1 text-xs">Scenario</TableHead>
+              <TableHead className="text-center font-bold h-10 px-1 text-xs">Call Case</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
             {product.claimCodeList.map((claim) => (
               <TableRow key={claim.id} className="border-b border-muted-foreground/20 hover:bg-muted/30">
-                <TableCell className="text-left border-r border-muted-foreground/20 last:border-r-0 p-2 break-words align-top text-xs">{claim.seqNo}</TableCell>
-                <TableCell className="text-left border-r border-muted-foreground/20 last:border-r-0 p-2 break-words align-top text-xs">{claim.claimType}</TableCell>
-                <TableCell className="text-left border-r border-muted-foreground/20 last:border-r-0 p-2 break-words align-top text-xs">{claim.claimGroup}</TableCell>
-                <TableCell className="text-left border-r border-muted-foreground/20 last:border-r-0 p-2 break-words align-top text-xs">{claim.claimCode}</TableCell>
-                <TableCell className="text-left border-r border-muted-foreground/20 last:border-r-0 p-2 break-words align-top text-xs">{claim.frequency}</TableCell>
-                <TableCell className="text-left border-r border-muted-foreground/20 last:border-r-0 p-2 break-words align-top text-xs">{claim.connectivity}</TableCell>
-                <TableCell className="text-left border-r border-muted-foreground/20 last:border-r-0 p-2 break-words align-top text-xs">{claim.scenario}</TableCell>
-                <TableCell className="text-left border-r border-muted-foreground/20 last:border-r-0 p-2 break-words align-top text-xs">{claim.callCase}</TableCell>
+                <TableCell className="text-left p-2 break-words align-top text-xs">{claim.seqNo}</TableCell>
+                <TableCell className="text-left p-2 break-words align-top text-xs">{claim.claimType}</TableCell>
+                <TableCell className="text-left p-2 break-words align-top text-xs">{claim.claimGroup}</TableCell>
+                <TableCell className="text-left p-2 break-words align-top text-xs">{claim.claimCode}</TableCell>
+                <TableCell className="text-left p-2 break-words align-top text-xs">{claim.frequency}</TableCell>
+                <TableCell className="text-left p-2 break-words align-top text-xs">{claim.connectivity}</TableCell>
+                <TableCell className="text-left p-2 break-words align-top text-xs">{claim.scenario}</TableCell>
+                <TableCell className="text-left p-2 break-words align-top text-xs">{claim.callCase}</TableCell>
               </TableRow>
             ))}
             {product.claimCodeList.length === 0 && (
