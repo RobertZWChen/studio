@@ -117,15 +117,13 @@ export interface RepairDetailItem {
 export interface ClaimCodeItem {
   id: string;
   seqNo: string;
-  aiFlag: string;
   claimType: string;
   claimGroup: string;
   claimCode: string;
   frequency: string;
   connectivity: string;
   scenario: string;
-  confirmation: string;
-  preOrderProblem: string;
+  callCase: string;
 }
 
 export interface QuotationItem {
@@ -216,17 +214,6 @@ export interface HeaderStatus { id: number; status: string; tranMemo: string; en
 export interface QuotationTrans { id: number; createDate: string; status: string; createUser: string; memo: string; }
 export interface MessageTrans { id: number; createDate: string; messageType: string; createUser: string; transResult: string; autoManual: string; resend: string; transferRmaCenter: string; memo: string; }
 export interface HeaderMemoTrans { id: number; memoType: string; sourceSeq: number; modifyDate: string; modifyUser: string; memo: string; }
-
-export interface RmaData {
-  rmaInfo: RmaInfo;
-  customerInfo: CustomerInfo;
-  products: Product[];
-  headerStatusData: HeaderStatus[];
-  itemStatusData: ItemStatus[];
-  quotationTransData: QuotationTrans[];
-  messageTransData: MessageTrans[];
-  memoTransData: HeaderMemoTrans[];
-}
 
 const headerStatusData: HeaderStatus[] = [
   { id: 1, status: "CLOSED", tranMemo: "RMA closed successfully", entryDate: "2025-09-11 10:00:00", entryUser: "System" },
@@ -390,18 +377,28 @@ USBVT81285: Deleted RMA: Email Issue`,
           country: 'US',
           zip: '87507',
         },
-        claimCodeList: Array.from({ length: 5 }, (__, j) => ({
+        claimCodeList: i === 0 ? [
+          {
+            id: '1-1',
+            seqNo: '1',
+            claimType: 'Customer',
+            claimGroup: 'External mechanism parts and appearance problem',
+            claimCode: 'Cosmetic parts or Keycap has (Scratch, Crack, Dent, Bump, Dirty, Paint peeling off) or Loose / missing screws',
+            frequency: 'Always',
+            connectivity: 'N/A',
+            scenario: 'During General Use',
+            callCase: 'N2508024898-0001'
+          }
+        ] : Array.from({ length: 5 }, (__, j) => ({
           id: `${productId}-${j + 1}`,
-          seqNo: `00${j + 1}`.slice(-3),
-          aiFlag: j % 2 === 0 ? 'N' : 'Y',
+          seqNo: `${j + 1}`,
           claimType: 'Hardware',
           claimGroup: `CG0${(j % 3) + 1}`,
           claimCode: `[CODE-${productId}-${j + 1}] Generic cosmetic or functional issue description.`,
           frequency: 'Sometimes',
           connectivity: 'N/A',
           scenario: 'During General Use',
-          confirmation: j > 2 ? 'Confirmed' : 'Pending',
-          preOrderProblem: `[NOM0${(j % 5) + 15}] Pre-order problem description for product ${productId}.`
+          callCase: `N250802${4000 + productId}-${j}`
         })),
         quotation: {
           quotationInvoice: `REP-USBVT81287-${productId}`,
@@ -532,3 +529,19 @@ function generateBusinessLogData(productId: number, sn: string): BusinessLogItem
     });
     return logs;
 };
+
+export interface HeaderStatus { id: number; status: string; tranMemo: string; entryDate: string; entryUser: string; }
+export interface QuotationTrans { id: number; createDate: string; status: string; createUser: string; memo: string; }
+export interface MessageTrans { id: number; createDate: string; messageType: string; createUser: string; transResult: string; autoManual: string; resend: string; transferRmaCenter: string; memo: string; }
+export interface HeaderMemoTrans { id: number; memoType: string; sourceSeq: number; modifyDate: string; modifyUser: string; memo: string; }
+
+export interface RmaData {
+  rmaInfo: RmaInfo;
+  customerInfo: CustomerInfo;
+  products: Product[];
+  headerStatusData: HeaderStatus[];
+  itemStatusData: ItemStatus[];
+  quotationTransData: QuotationTrans[];
+  messageTransData: MessageTrans[];
+  memoTransData: HeaderMemoTrans[];
+}

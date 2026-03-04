@@ -18,30 +18,26 @@ export function ClaimCodeList({ product }: ClaimCodeListProps) {
             <TableHeader className="sticky top-0 z-10 bg-muted">
               <TableRow className="hover:bg-muted">
                 <TableHead>Seq No</TableHead>
-                <TableHead>AI Flag</TableHead>
                 <TableHead>Claim Type</TableHead>
                 <TableHead>Claim Group</TableHead>
                 <TableHead>Claim Code</TableHead>
                 <TableHead>Frequency</TableHead>
                 <TableHead>Connectivity</TableHead>
                 <TableHead>Scenario</TableHead>
-                <TableHead>Confirmation (recognize claim)</TableHead>
-                <TableHead>PreOrder Problem</TableHead>
+                <TableHead>Call Case</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {product.claimCodeList.map((claim) => (
                 <TableRow key={claim.id}>
                   <TableCell>{claim.seqNo}</TableCell>
-                  <TableCell>{claim.aiFlag}</TableCell>
                   <TableCell>{claim.claimType}</TableCell>
                   <TableCell>{claim.claimGroup}</TableCell>
-                  <TableCell>{claim.claimCode}</TableCell>
+                  <TableCell className="max-w-[500px] whitespace-normal">{claim.claimCode}</TableCell>
                   <TableCell>{claim.frequency}</TableCell>
                   <TableCell>{claim.connectivity}</TableCell>
                   <TableCell>{claim.scenario}</TableCell>
-                  <TableCell>{claim.confirmation}</TableCell>
-                  <TableCell>{claim.preOrderProblem}</TableCell>
+                  <TableCell>{claim.callCase}</TableCell>
                 </TableRow>
               ))}
             </TableBody>
