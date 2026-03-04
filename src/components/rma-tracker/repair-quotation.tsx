@@ -63,12 +63,12 @@ export function RepairQuotation({ product, onOpenModal }: RepairQuotationProps) 
           </TableHeader>
           <TableBody>
             <TableRow className="border-b border-muted-foreground/20 hover:bg-muted/30">
-              <TableCell className="text-left p-2 break-words align-top text-xs">{quotation.quotationInvoice}</TableCell>
-              <TableCell className="text-left p-2 break-words align-top text-xs">{quotation.quotationInvoiceDate}</TableCell>
-              <TableCell className="text-left p-2 break-words align-top text-xs">{quotation.itemTotal.toFixed(2)}</TableCell>
-              <TableCell className="text-left p-2 break-words align-top text-xs">{quotation.eWasteFee.toFixed(2)}</TableCell>
-              <TableCell className="text-left p-2 break-words align-top text-xs">{quotation.salesTax.toFixed(2)}</TableCell>
-              <TableCell className="text-left p-2 break-words align-top text-xs">{quotation.balanceDue.toFixed(2)} USD</TableCell>
+              <TableCell className="text-center p-2 break-words align-top text-xs">{quotation.quotationInvoice}</TableCell>
+              <TableCell className="text-center p-2 break-words align-top text-xs">{quotation.quotationInvoiceDate}</TableCell>
+              <TableCell className="text-center p-2 break-words align-top text-xs">{quotation.itemTotal.toFixed(2)}</TableCell>
+              <TableCell className="text-center p-2 break-words align-top text-xs">{quotation.eWasteFee.toFixed(2)}</TableCell>
+              <TableCell className="text-center p-2 break-words align-top text-xs">{quotation.salesTax.toFixed(2)}</TableCell>
+              <TableCell className="text-center p-2 break-words align-top text-xs">{quotation.balanceDue.toFixed(2)} USD</TableCell>
             </TableRow>
           </TableBody>
         </Table>
