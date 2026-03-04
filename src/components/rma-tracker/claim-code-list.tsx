@@ -40,22 +40,22 @@ export function ClaimCodeList({ product, onOpenModal, textModalContent }: ClaimC
                   <Input readOnly value={claim.claimType} className="text-left bg-card h-8 border-muted" title={claim.claimType} />
                 </TableCell>
                 <TableCell className="p-1 border-none">
-                  <div 
+                  <Input 
+                    readOnly 
+                    value={claim.claimGroup} 
                     onClick={() => onOpenModal("Claim Group", textModalContent(claim.claimGroup))}
-                    className="flex items-center text-left bg-card h-8 border border-muted rounded-md px-3 text-sm cursor-pointer hover:bg-accent/10 truncate"
-                    title={claim.claimGroup}
-                  >
-                    {claim.claimGroup}
-                  </div>
+                    className="text-left bg-card h-8 border-muted cursor-pointer hover:bg-accent/5 focus:bg-accent/5" 
+                    title={claim.claimGroup} 
+                  />
                 </TableCell>
                 <TableCell className="p-1 border-none">
-                  <div 
+                  <Input 
+                    readOnly 
+                    value={claim.claimCode} 
                     onClick={() => onOpenModal("Claim Code", textModalContent(claim.claimCode))}
-                    className="flex items-center text-left bg-card h-8 border border-muted rounded-md px-3 text-sm cursor-pointer hover:bg-accent/10 truncate"
-                    title={claim.claimCode}
-                  >
-                    {claim.claimCode}
-                  </div>
+                    className="text-left bg-card h-8 border-muted cursor-pointer hover:bg-accent/5 focus:bg-accent/5" 
+                    title={claim.claimCode} 
+                  />
                 </TableCell>
                 <TableCell className="p-1 border-none">
                   <Input readOnly value={claim.frequency} className="text-left bg-card h-8 border-muted" title={claim.frequency} />
