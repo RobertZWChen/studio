@@ -34,15 +34,15 @@ export function ClaimCodeList({ product, onOpenModal, textModalContent }: ClaimC
             {product.claimCodeList.map((claim) => (
               <TableRow key={claim.id} className="border-b border-muted-foreground/20 hover:bg-muted/30">
                 <TableCell className="p-1 border-none">
-                  <Input readOnly value={claim.seqNo} className="text-center bg-card h-8 border-muted" title={claim.seqNo} />
+                  <Input readOnly value={claim.seqNo} className="text-left bg-card h-8 border-muted" title={claim.seqNo} />
                 </TableCell>
                 <TableCell className="p-1 border-none">
-                  <Input readOnly value={claim.claimType} className="text-center bg-card h-8 border-muted" title={claim.claimType} />
+                  <Input readOnly value={claim.claimType} className="text-left bg-card h-8 border-muted" title={claim.claimType} />
                 </TableCell>
                 <TableCell className="p-1 border-none">
                   <div 
                     onClick={() => onOpenModal("Claim Group", textModalContent(claim.claimGroup))}
-                    className="flex items-center justify-center text-center bg-card h-8 border border-muted rounded-md px-3 text-sm cursor-pointer hover:bg-accent/10 truncate"
+                    className="flex items-center text-left bg-card h-8 border border-muted rounded-md px-3 text-sm cursor-pointer hover:bg-accent/10 truncate"
                     title={claim.claimGroup}
                   >
                     {claim.claimGroup}
@@ -51,23 +51,23 @@ export function ClaimCodeList({ product, onOpenModal, textModalContent }: ClaimC
                 <TableCell className="p-1 border-none">
                   <div 
                     onClick={() => onOpenModal("Claim Code", textModalContent(claim.claimCode))}
-                    className="flex items-center justify-center text-center bg-card h-8 border border-muted rounded-md px-3 text-sm cursor-pointer hover:bg-accent/10 truncate"
+                    className="flex items-center text-left bg-card h-8 border border-muted rounded-md px-3 text-sm cursor-pointer hover:bg-accent/10 truncate"
                     title={claim.claimCode}
                   >
                     {claim.claimCode}
                   </div>
                 </TableCell>
                 <TableCell className="p-1 border-none">
-                  <Input readOnly value={claim.frequency} className="text-center bg-card h-8 border-muted" title={claim.frequency} />
+                  <Input readOnly value={claim.frequency} className="text-left bg-card h-8 border-muted" title={claim.frequency} />
                 </TableCell>
                 <TableCell className="p-1 border-none">
-                  <Input readOnly value={claim.connectivity} className="text-center bg-card h-8 border-muted" title={claim.connectivity} />
+                  <Input readOnly value={claim.connectivity} className="text-left bg-card h-8 border-muted" title={claim.connectivity} />
                 </TableCell>
                 <TableCell className="p-1 border-none">
-                  <Input readOnly value={claim.scenario} className="text-center bg-card h-8 border-muted" title={claim.scenario} />
+                  <Input readOnly value={claim.scenario} className="text-left bg-card h-8 border-muted" title={claim.scenario} />
                 </TableCell>
                 <TableCell className="p-1 border-none">
-                  <Input readOnly value={claim.callCase} className="text-center bg-card h-8 border-muted" title={claim.callCase} />
+                  <Input readOnly value={claim.callCase} className="text-left bg-card h-8 border-muted" title={claim.callCase} />
                 </TableCell>
               </TableRow>
             ))}
