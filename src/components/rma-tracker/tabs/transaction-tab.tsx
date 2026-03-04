@@ -39,10 +39,10 @@ export function TransactionTab({ rmaData }: TransactionTabProps) {
 
     return (
         <div className="h-full w-full flex flex-col min-w-0 overflow-hidden">
-            <ScrollArea className="flex-1 w-full">
+            <ScrollArea className="flex-1 w-full min-w-0">
                 <div className="p-4 space-y-4 w-full min-w-0">
                     <GroupBox title="Header Status" contentClassName="p-0" collapsible={true}>
-                        <ScrollArea className="h-60 w-full border-t">
+                        <ScrollArea className="h-60 w-full border-t border-b border-black">
                             <Table className="table-fixed w-full border-collapse min-w-[1200px]">
                                 <TableHeader className="bg-muted sticky top-0 z-10 shadow-sm">
                                     <TableRow className="border-b-2 border-black hover:bg-muted">
@@ -74,7 +74,7 @@ export function TransactionTab({ rmaData }: TransactionTabProps) {
                     </GroupBox>
 
                     <GroupBox title="Item Status" contentClassName="p-0" collapsible={true}>
-                        <ScrollArea className="h-60 w-full border-t">
+                        <ScrollArea className="h-60 w-full border-t border-b border-black">
                             <Table className="table-fixed w-full border-collapse min-w-[1000px]">
                                 <TableHeader className="bg-muted sticky top-0 z-10 shadow-sm">
                                     <TableRow className="border-b-2 border-black hover:bg-muted">
@@ -104,7 +104,7 @@ export function TransactionTab({ rmaData }: TransactionTabProps) {
                     </GroupBox>
 
                     <GroupBox title="Quotation Trans" contentClassName="p-0" collapsible={true}>
-                        <ScrollArea className="h-60 w-full border-t">
+                        <ScrollArea className="h-60 w-full border-t border-b border-black">
                             <Table className="table-fixed w-full border-collapse min-w-[800px]">
                                 <TableHeader className="bg-muted sticky top-0 z-10 shadow-sm">
                                     <TableRow className="border-b-2 border-black hover:bg-muted">
@@ -130,7 +130,7 @@ export function TransactionTab({ rmaData }: TransactionTabProps) {
                     </GroupBox>
 
                     <GroupBox title="Message Trans" contentClassName="p-0" collapsible={true}>
-                        <ScrollArea className="h-60 w-full border-t">
+                        <ScrollArea className="h-60 w-full border-t border-b border-black">
                             <Table className="table-fixed w-full border-collapse min-w-[1400px]">
                                 <TableHeader className="bg-muted sticky top-0 z-10 shadow-sm">
                                     <TableRow className="border-b-2 border-black hover:bg-muted">
@@ -164,7 +164,7 @@ export function TransactionTab({ rmaData }: TransactionTabProps) {
                     </GroupBox>
 
                     <GroupBox title="Memo Trans" contentClassName="p-0" collapsible={true}>
-                        <ScrollArea className="h-60 w-full border-t">
+                        <ScrollArea className="h-60 w-full border-t border-b border-black">
                             <Table className="table-fixed w-full border-collapse min-w-[1000px]">
                                 <TableHeader className="bg-muted sticky top-0 z-10 shadow-sm">
                                     <TableRow className="border-b-2 border-black hover:bg-muted">
@@ -191,7 +191,6 @@ export function TransactionTab({ rmaData }: TransactionTabProps) {
                         </ScrollArea>
                     </GroupBox>
                 </div>
-                <ScrollBar orientation="vertical" />
             </ScrollArea>
         </div>
     );

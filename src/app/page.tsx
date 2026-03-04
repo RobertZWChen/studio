@@ -71,7 +71,7 @@ export default function RmaTrackerPage() {
   return (
     <div className="flex flex-col h-screen bg-background text-foreground font-body">
       <HeaderTabs activeTab={activeTab} onTabChange={setActiveTab} />
-      <div className="flex-1 overflow-hidden flex">
+      <div className="flex-1 overflow-hidden flex min-w-0">
         {/* Persistent Side Panel */}
         <aside className={cn(
             "bg-card transition-all duration-300 h-full flex flex-col shrink-0", 
@@ -97,7 +97,7 @@ export default function RmaTrackerPage() {
             }
         </div>
 
-        <div className="flex-1 overflow-hidden min-w-0">
+        <div className="flex-1 overflow-hidden min-w-0 flex flex-col">
           {renderTabContent()}
         </div>
       </div>
