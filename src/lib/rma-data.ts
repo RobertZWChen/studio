@@ -239,13 +239,20 @@ export interface Product {
   onSiteHistory: OnSiteHistoryItem[];
 }
 
-export interface HeaderStatus { id: number; status: string; tranMemo: string; entryDate: string; entryUser: string; }
+export interface HeaderStatus { id: number; seqNo: string; applyNo: string; rmaNo: string; status: string; tranMemo: string; entryDate: string; entryUser: string; }
 export interface QuotationTrans { id: number; createDate: string; status: string; createUser: string; memo: string; }
 export interface MessageTrans { id: number; createDate: string; messageType: string; createUser: string; transResult: string; autoManual: string; resend: string; transferRmaCenter: string; memo: string; }
 export interface HeaderMemoTrans { id: number; memoType: string; sourceSeq: number; modifyDate: string; modifyUser: string; memo: string; }
 
 const headerStatusData: HeaderStatus[] = [
-  { id: 1, status: "CLOSED", tranMemo: "RMA closed successfully", entryDate: "2025-09-11 10:00:00", entryUser: "System" },
+  { id: 1, seqNo: "1", applyNo: "7856360", rmaNo: "USBVT81287", status: "PENDING", tranMemo: "repair-rest", entryDate: "2025-08-22 07:34:40", entryUser: "Raheim R." },
+  { id: 2, seqNo: "2", applyNo: "7856360", rmaNo: "USBVT81287", status: "APPLY", tranMemo: "repair-rest", entryDate: "2025-08-22 07:34:40", entryUser: "Raheim R." },
+  { id: 3, seqNo: "3", applyNo: "7856360", rmaNo: "USBVT81287", status: "ACCEPT", tranMemo: "repair-rest", entryDate: "2025-08-22 07:34:40", entryUser: "Raheim R." },
+  { id: 4, seqNo: "4", applyNo: "7856360", rmaNo: "USBVT81287", status: "RECEIVE", tranMemo: "", entryDate: "2025-08-29 07:26:15", entryUser: "JimmyYan" },
+  { id: 5, seqNo: "5", applyNo: "7856360", rmaNo: "USBVT81287", status: "KEYIN", tranMemo: "", entryDate: "2025-08-29 07:28:06", entryUser: "JimmyYan" },
+  { id: 6, seqNo: "6", applyNo: "7856360", rmaNo: "USBVT81287", status: "REPAIR", tranMemo: "repair-web submitToRepair", entryDate: "2025-08-29 07:28:32", entryUser: "JimmyYan" },
+  { id: 7, seqNo: "7", applyNo: "7856360", rmaNo: "USBVT81287", status: "SHIP", tranMemo: "", entryDate: "2025-09-12 07:29:56", entryUser: "Huy Ngo" },
+  { id: 8, seqNo: "8", applyNo: "7856360", rmaNo: "USBVT81287", status: "CLOSED", tranMemo: "", entryDate: "2025-09-12 07:31:44", entryUser: "Huy Ngo" },
 ];
 
 const quotationTransData: QuotationTrans[] = [
@@ -481,6 +488,20 @@ USBVT81285: Deleted RMA: Email Issue`,
             type: 'CID',
             comment: '',
             createDate: '45903.2260416667'
+          },
+          {
+            id: `${productId}-2`,
+            fileName: 'SCNRKD00036950A.jpg',
+            type: 'CID',
+            comment: '',
+            createDate: '2025-09-03 05:25:30'
+          },
+          {
+            id: `${productId}-3`,
+            fileName: '81287.jpg',
+            type: 'CID',
+            comment: '',
+            createDate: '2025-09-03 05:25:30'
           }
         ],
         onSiteHistory: [
