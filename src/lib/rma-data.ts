@@ -176,6 +176,35 @@ export interface BusinessLogItem {
     description: string;
 }
 
+export interface AttachmentItem {
+  id: string;
+  fileName: string;
+  type: string;
+  comment: string;
+  createDate: string;
+}
+
+export interface OnSiteHistoryItem {
+  id: string;
+  seqNo: string;
+  type: string;
+  orgAppliedSn: string;
+  contactDateTime: string;
+  contactResult: string;
+  appointmentDateTime: string;
+  onSiteDistance: string;
+  appointmentTimes: string;
+  postponeReason: string;
+  reScheduleReason: string;
+  onSiteDateTime: string;
+  arriveDateTime: string;
+  finishedDateTime: string;
+  onSiteResult: string;
+  onSiteTimes: string;
+  engineer: string;
+  approvalStatus: string;
+}
+
 export interface Product {
   id: number;
   sn: string;
@@ -206,6 +235,8 @@ export interface Product {
   finalTest: FinalTestItem[];
   itemStatusData: ItemStatus[];
   businessLogData: BusinessLogItem[];
+  attachmentList: AttachmentItem[];
+  onSiteHistory: OnSiteHistoryItem[];
 }
 
 export interface HeaderStatus { id: number; status: string; tranMemo: string; entryDate: string; entryUser: string; }
@@ -360,7 +391,6 @@ USBVT81285: Deleted RMA: Email Issue`,
         warranty: `IW (2026-05-${21 + (i % 5)})`,
         eta: new Date(`2026-01-${1 + i}`),
         modifyUser: i % 2 === 0 ? "Robert Chen" : "Jane Doe",
-        modifyUser: i % 2 === 0 ? "Robert Chen" : "Jane Doe",
         modifyDate: `2025-11-${1 + i}`,
         memo: "*****",
         problemDescription: problemDescriptions[i % problemDescriptions.length],
@@ -444,6 +474,37 @@ USBVT81285: Deleted RMA: Email Issue`,
         ],
         itemStatusData: itemStatusHistory,
         businessLogData: generateBusinessLogData(productId, sn),
+        attachmentList: [
+          {
+            id: `${productId}-1`,
+            fileName: 'USBVT81287.jpg',
+            type: 'CID',
+            comment: '',
+            createDate: '45903.2260416667'
+          }
+        ],
+        onSiteHistory: [
+          {
+            id: `${productId}-1`,
+            seqNo: '1',
+            type: 'Appointment',
+            orgAppliedSn: 'SAMPMV009916',
+            contactDateTime: '2025-12-25 13:07:10',
+            contactResult: '[CR01] Success, schedule time confirmed',
+            appointmentDateTime: '2025-12-01 16:00:00',
+            onSiteDistance: 'ZONE1',
+            appointmentTimes: '1',
+            postponeReason: '',
+            reScheduleReason: '[C02] Customer requested another date',
+            onSiteDateTime: '',
+            arriveDateTime: '',
+            finishedDateTime: '',
+            onSiteResult: '',
+            onSiteTimes: '',
+            engineer: '工程师2',
+            approvalStatus: ''
+          }
+        ]
       };
     }),
   ],
