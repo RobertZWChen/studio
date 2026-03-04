@@ -12,7 +12,6 @@ interface TransactionTabProps {
 
 export function TransactionTab({ rmaData, selectedProduct }: TransactionTabProps) {
     const { quotationTransData, messageTransData, memoTransData } = rmaData;
-    const { itemStatusData } = selectedProduct;
 
     const headerStatusRows = [
         { seqNo: "1", applyNo: "7856360", rmaNo: "USBVT81287", headerStatus: "PENDING", tranMemo: "repair-rest", createDate: "2025-08-22 07:34:40", creator: "Raheim R." },
@@ -23,6 +22,19 @@ export function TransactionTab({ rmaData, selectedProduct }: TransactionTabProps
         { seqNo: "6", applyNo: "7856360", rmaNo: "USBVT81287", headerStatus: "REPAIR", tranMemo: "repair-web submitToRepair", createDate: "2025-08-29 07:28:32", creator: "JimmyYan" },
         { seqNo: "7", applyNo: "7856360", rmaNo: "USBVT81287", headerStatus: "SHIP", tranMemo: "", createDate: "2025-09-12 07:29:56", creator: "Huy Ngo" },
         { seqNo: "8", applyNo: "7856360", rmaNo: "USBVT81287", headerStatus: "CLOSED", tranMemo: "", createDate: "2025-09-12 07:31:44", creator: "Huy Ngo" },
+    ];
+
+    const itemStatusRows = [
+        { rmaNo: "USBVT81287", sn: "SCNRKD00036950A", status: "KEYIN", memo: "90NR0IG5-M000S0", date: "2025-08-29 07:28:06", creator: "JimmyYan" },
+        { rmaNo: "USBVT81287", sn: "SCNRKD00036950A", status: "PRETEST", memo: "", date: "2025-08-29 07:28:32", creator: "JimmyYan" },
+        { rmaNo: "USBVT81287", sn: "SCNRKD00036950A", status: "REPAIR", memo: "Pretest To Repair", date: "2025-09-03 05:28:15", creator: "Laney Chiu" },
+        { rmaNo: "USBVT81287", sn: "SCNRKD00036950A", status: "WAIT", memo: "[WB16] Wait for quotation review", date: "2025-09-03 05:38:47", creator: "Laney Chiu" },
+        { rmaNo: "USBVT81287", sn: "SCNRKD00036950A", status: "REPAIR", memo: "RESUME", date: "2025-09-04 05:32:29", creator: "Brenda Chao" },
+        { rmaNo: "USBVT81287", sn: "SCNRKD00036950A", status: "WAIT", memo: "[WF8] Wait for Customer Confirmation-Charge", date: "2025-09-04 05:32:29", creator: "Brenda Chao" },
+        { rmaNo: "USBVT81287", sn: "SCNRKD00036950A", status: "REPAIR", memo: "RESUME", date: "2025-09-05 10:15:17", creator: "CHARGE_PAYPAL" },
+        { rmaNo: "USBVT81287", sn: "SCNRKD00036950A", status: "FINALTEST", memo: "PASS", date: "2025-09-12 07:29:50", creator: "Huy Ngo" },
+        { rmaNo: "USBVT81287", sn: "SCNRKD00036950A", status: "SHIP", memo: "", date: "2025-09-12 07:29:56", creator: "Huy Ngo" },
+        { rmaNo: "USBVT81287", sn: "SCNRKD00036950A", status: "CLOSED", memo: "O-CID;", date: "2025-09-12 07:31:44", creator: "Huy Ngo" },
     ];
 
   return (
@@ -61,24 +73,26 @@ export function TransactionTab({ rmaData, selectedProduct }: TransactionTabProps
 
         <GroupBox title="Item Status" contentClassName="p-0" collapsible={true}>
             <ScrollArea className="h-60 border-t">
-                <Table>
+                <Table className="table-fixed w-full border-collapse">
                 <TableHeader className="bg-muted sticky top-0 z-10">
                     <TableRow className="border-b-2 border-black">
-                        <TableHead className="text-center font-bold h-10 px-1 text-xs text-black">S/N</TableHead>
-                        <TableHead className="text-center font-bold h-10 px-1 text-xs text-black">Status</TableHead>
-                        <TableHead className="text-center font-bold h-10 px-1 text-xs text-black">Repair Result</TableHead>
-                        <TableHead className="text-center font-bold h-10 px-1 text-xs text-black">Entry Date</TableHead>
-                        <TableHead className="text-center font-bold h-10 px-1 text-xs text-black">Entry User</TableHead>
+                        <TableHead className="text-center font-bold h-10 px-1 text-xs text-black">RMA No</TableHead>
+                        <TableHead className="text-center font-bold h-10 px-1 text-xs text-black">Product SN</TableHead>
+                        <TableHead className="text-center font-bold h-10 px-1 text-xs text-black">Item Status</TableHead>
+                        <TableHead className="text-center font-bold h-10 px-1 text-xs text-black">Repair Result/Memo</TableHead>
+                        <TableHead className="text-center font-bold h-10 px-1 text-xs text-black">Create Date</TableHead>
+                        <TableHead className="text-center font-bold h-10 px-1 text-xs text-black">Creator</TableHead>
                     </TableRow>
                 </TableHeader>
                 <TableBody>
-                    {itemStatusData.map((row) => (
-                    <TableRow key={row.id} className="border-b border-muted-foreground/20 hover:bg-muted/30">
+                    {itemStatusRows.map((row, index) => (
+                    <TableRow key={index} className="border-b border-muted-foreground/20 hover:bg-muted/30">
+                        <TableCell className="text-center p-2 text-xs text-black">{row.rmaNo}</TableCell>
                         <TableCell className="text-center p-2 text-xs text-black">{row.sn}</TableCell>
-                        <TableCell className="text-center p-2 text-xs text-black">{row.status}</TableCell>
-                        <TableCell className="text-center p-2 text-xs text-black">{row.repairResult}</TableCell>
-                        <TableCell className="text-center p-2 text-xs text-black">{row.entryDate}</TableCell>
-                        <TableCell className="text-center p-2 text-xs text-black">{row.entryUser}</TableCell>
+                        <TableCell className="text-center p-2 text-xs text-black font-bold">{row.status}</TableCell>
+                        <TableCell className="text-center p-2 text-xs text-black">{row.memo}</TableCell>
+                        <TableCell className="text-center p-2 text-xs text-black">{row.date}</TableCell>
+                        <TableCell className="text-center p-2 text-xs text-black">{row.creator}</TableCell>
                     </TableRow>
                     ))}
                 </TableBody>
