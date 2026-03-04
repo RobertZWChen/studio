@@ -60,7 +60,6 @@ export interface ShippingInfo {
   mailInOut?: string;
   fullAddr?: string;
   onSiteDistance?: string;
-  // Specific fields for requested Ship Out Info
   shipoutMethod?: string;
   shipoutForwarder?: string;
   shipoutTrackingNo?: string;
@@ -362,7 +361,7 @@ USBVT81285: Deleted RMA: Email Issue`,
           forwarder: 'FEDEX_US',
           trackingNo: '791905862250',
           pickupDateTime: '',
-          deliveredDateTime: '2025/8/29 01:51',
+          deliveredDateTime: '2025-08-29 01:51:00',
           city: 'SANTA FE',
           state: 'NM',
           country: 'US',
