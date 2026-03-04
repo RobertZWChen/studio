@@ -4,15 +4,16 @@ import type { ShippingInfo } from "@/lib/rma-data";
 import { GroupBox } from "@/components/rma-tracker/group-box";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 interface ShipInInfoProps {
   shippingInfo: ShippingInfo;
 }
 
-const InfoField = ({ label, value }: { label: string; value?: string }) => (
+const EditableField = ({ label, value, disabled = false }: { label: string; value?: string; disabled?: boolean }) => (
   <div className="space-y-1">
     <Label>{label}</Label>
-    <Input disabled value={value || ''} />
+    <Input defaultValue={value || ''} disabled={disabled} />
   </div>
 );
 
@@ -21,31 +22,44 @@ export function ShipInInfo({ shippingInfo }: ShipInInfoProps) {
     <GroupBox title="Ship In Info" collapsible={true}>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {/* Row 1 */}
-        <InfoField label="First Name" value={shippingInfo.firstName} />
-        <InfoField label="Shipping Type Desc" value={shippingInfo.shippingTypeDesc} />
+        <EditableField label="First Name" value={shippingInfo.firstName} />
+        <EditableField label="Shipping Type Desc" value={shippingInfo.shippingTypeDesc} />
         
         {/* Row 2 */}
-        <InfoField label="Incoming Forwarder" value={shippingInfo.forwarder} />
-        <InfoField label="Tracking No" value={shippingInfo.trackingNo} />
+        <EditableField label="Incoming Forwarder" value={shippingInfo.forwarder} />
+        <EditableField label="Tracking No" value={shippingInfo.trackingNo} />
         
         {/* Row 3 */}
-        <InfoField label="Pick Up Date / Time" value={shippingInfo.pickupDateTime} />
-        <InfoField label="Delivered Date / Time" value={shippingInfo.deliveredDateTime} />
+        <EditableField label="Pick Up Date / Time" value={shippingInfo.pickupDateTime} />
+        <EditableField label="Delivered Date / Time" value={shippingInfo.deliveredDateTime} />
         
         {/* Row 4 */}
-        <InfoField label="City" value={shippingInfo.city} />
-        <InfoField label="State" value={shippingInfo.state} />
+        <EditableField label="City" value={shippingInfo.city} />
+        <EditableField label="State" value={shippingInfo.state} />
         
         {/* Row 5 */}
-        <InfoField label="Country (Region)" value={shippingInfo.country} />
-        <InfoField label="ZIP" value={shippingInfo.zip} />
+        <EditableField label="Country (Region)" value={shippingInfo.country} />
+        <EditableField label="Zip" value={shippingInfo.zip} />
         
-        {/* Row 6 */}
-        <InfoField label="Address" value={shippingInfo.address} />
-        <InfoField label="Full Addr" value={shippingInfo.fullAddr} />
+        {/* Row 6: Gray/Disabled fields */}
+        <EditableField label="Address (Lean)" value={shippingInfo.address} disabled={true} />
+        <EditableField label="Full Addr" value={shippingInfo.fullAddr} disabled={true} />
         
-        {/* Row 7 */}
-        <InfoField label="On site distance" value={shippingInfo.onSiteDistance} />
+        {/* Row 7: Dropdown for On site distance */}
+        <div className="space-y-1">
+          <Label>On site distance</Label>
+          <Select defaultValue={shippingInfo.onSiteDistance || "Zone 1"}>
+            <SelectTrigger className="bg-card">
+              <SelectValue placeholder="Select Zone" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="Zone 1">Zone 1</SelectItem>
+              <SelectItem value="Zone 2">Zone 2</SelectItem>
+              <SelectItem value="Zone 3">Zone 3</SelectItem>
+              <SelectItem value="Zone 4">Zone 4</SelectItem>
+            </SelectContent>
+          </Select>
+        </div>
       </div>
     </GroupBox>
   );
