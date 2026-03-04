@@ -144,13 +144,14 @@ export interface RepairQuotation {
 }
 
 export interface FinalTestItem {
-  task: string;
-  taskResult: 'PASS' | 'FAIL' | 'N/A';
-  taskResultDescription: string;
+  id: string;
+  testResult: 'PASS' | 'FAIL' | 'N/A';
+  serialNo: string;
+  rmaNo: string;
+  testId: string;
+  toolVersion: string;
+  testType: string;
   uploadDate: string;
-  systemCheck: string;
-  bypassReason: string;
-  action: string;
 }
 
 export interface ItemStatus {
@@ -406,7 +407,16 @@ USBVT81285: Deleted RMA: Email Issue`,
         kboData: generateKboData(productId, sn),
         repairDetailData: generateRepairDetailData(productId, sn),
         finalTest: [
-          { task: 'WTP', taskResult: i % 3 === 0 ? 'FAIL' : 'PASS', taskResultDescription: i % 3 === 0 ? 'WTP task FAILED at step 3.' : 'WTP task is DONE.', uploadDate: `2025-09-12 07:07:29`, systemCheck: 'Finished', bypassReason: '', action: '' },
+          { 
+            id: `${productId}-1`,
+            testResult: 'PASS', 
+            serialNo: sn, 
+            rmaNo: 'USBVT81287', 
+            testId: 'ShiBin', 
+            toolVersion: '1.2.5.B_exeversion_1.2.5.0', 
+            testType: 'WTP', 
+            uploadDate: `2025/9/12  07:07:29` 
+          },
         ],
         itemStatusData: itemStatusHistory,
         businessLogData: generateBusinessLogData(productId, sn),
