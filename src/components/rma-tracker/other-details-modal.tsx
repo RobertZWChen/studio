@@ -76,9 +76,9 @@ export function OtherDetailsModal({ rmaInfo }: OtherDetailsModalProps) {
         <div className="grid grid-cols-2 gap-x-4 gap-y-3">
             <InfoLinkButton label="Create Dept" value={rmaInfo.createDept} />
             <DatePickerField label="Create Date" dateVal={rmaInfo.createDate} showTime={true} disabled />
-            <InfoLinkButton label="Call Case" value={rmaInfo.callCase} />
-            <DatePickerField label="Last Modify Date" dateVal={rmaInfo.lastModifyDate} showTime={true} disabled />
             <InfoLinkButton label="Last Modify Dept" value={rmaInfo.lastModifyDept} />
+            <DatePickerField label="Last Modify Date" dateVal={rmaInfo.lastModifyDate} showTime={true} disabled />
+            <InfoLinkButton label="Call Case" value={rmaInfo.callCase} />
         </div>
       </GroupBox>
     </div>
