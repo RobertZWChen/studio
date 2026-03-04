@@ -35,9 +35,22 @@ export function RepairInfoSection({ product, onOpenModal }: RepairInfoSectionPro
     <GroupBox title="Repair Info" className="h-full" collapsible={true}>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="space-y-3">
-                <div className="space-y-1"><Label>Product Type</Label><Input disabled value={product.productType} /></div>
-                <div className="space-y-1"><Label>Part No</Label><Input disabled value={product.partNo} /></div>
-                <div className="space-y-1"><Label>Warranty</Label><Input disabled value={product.warranty} /></div>
+                <div className="space-y-1">
+                  <Label>Serial No</Label>
+                  <Input disabled value={product.sn} />
+                </div>
+                <div className="space-y-1">
+                  <Label>Product Type</Label>
+                  <Input disabled value={product.productType} />
+                </div>
+                <div className="space-y-1">
+                  <Label>Part No</Label>
+                  <Input disabled value={product.partNo} />
+                </div>
+                <div className="space-y-1">
+                  <Label>Warranty</Label>
+                  <Input disabled value={product.warranty} />
+                </div>
             </div>
             <div className="flex flex-col gap-4">
                 <ReadOnlyTextarea 
