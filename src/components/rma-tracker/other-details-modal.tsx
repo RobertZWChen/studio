@@ -1,3 +1,4 @@
+
 "use client";
 
 import type { RmaInfo } from "@/lib/rma-data";
@@ -16,11 +17,10 @@ interface OtherDetailsModalProps {
 
 export function OtherDetailsModal({ rmaInfo, chargeFee }: OtherDetailsModalProps) {
   const gridClasses = "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-4 gap-y-3";
-  // Standard light gray border class
   const inputBorderClass = "border-[#E5E5E5]";
 
   return (
-    <div className="flex flex-col space-y-[0.5cm] p-1">
+    <div className="flex flex-col space-y-2 p-1">
       {/* RMA Info Section */}
       <GroupBox title="RMA Info" contentClassName="p-3">
         <div className={gridClasses}>
@@ -32,8 +32,7 @@ export function OtherDetailsModal({ rmaInfo, chargeFee }: OtherDetailsModalProps
             <Label className="font-bold text-black">Apply Qty</Label>
             <Input value={rmaInfo.applyQty} disabled className={inputBorderClass} />
           </div>
-          {/* Changed to editable: removed 'disabled' prop */}
-          <DatePickerField label="Closed Date" dateVal={rmaInfo.closedDate} />
+          <DatePickerField label="Closed Date" dateVal={rmaInfo.closedDate} isClosedDate={true} />
           <div className="space-y-1">
             <Label className="font-bold text-black">Transfer RMA number</Label>
             <Input value={rmaInfo.transferRmaNumber} disabled className={inputBorderClass} />

@@ -1,3 +1,4 @@
+
 "use client";
 
 import { cn } from "@/lib/utils";
@@ -38,17 +39,19 @@ export function InfoLinkButton({ label, value }: { label: string, value?: string
     )
 }
 
-export function DatePickerField({ label, dateVal, showTime = false, disabled = false }: { label:string, dateVal?: Date, showTime?: boolean, disabled?: boolean }) {
+export function DatePickerField({ label, dateVal, showTime = false, disabled = false, isClosedDate = false }: { label:string, dateVal?: Date, showTime?: boolean, disabled?: boolean, isClosedDate?: boolean }) {
     const [date, setDate] = React.useState<Date | undefined>(dateVal);
+    const [isOpen, setIsOpen] = React.useState(false);
     const dateFormat = showTime ? "yyyy-MM-dd HH:mm:ss" : "yyyy-MM-dd";
 
     return (
         <div className="space-y-1">
             <Label className="font-bold text-black">{label}</Label>
-            <Popover>
+            <Popover open={isOpen} onOpenChange={setIsOpen}>
               <PopoverTrigger asChild disabled={disabled}>
                 <Button 
                     variant="outline" 
+                    onClick={() => !disabled && setIsOpen(true)}
                     className={cn(
                         "w-full justify-start text-left font-normal h-10 px-3 transition-colors",
                         disabled 
@@ -63,7 +66,16 @@ export function DatePickerField({ label, dateVal, showTime = false, disabled = f
               </PopoverTrigger>
               {!disabled && (
                 <PopoverContent className="w-auto p-0" align="start">
-                    <Calendar mode="single" selected={date} onSelect={setDate} initialFocus />
+                    <Calendar 
+                        mode="single" 
+                        selected={date} 
+                        onSelect={(newDate) => {
+                            setDate(newDate);
+                            setIsOpen(false);
+                        }} 
+                        variant={isClosedDate ? "closed-date" : "default"}
+                        initialFocus 
+                    />
                 </PopoverContent>
               )}
             </Popover>
