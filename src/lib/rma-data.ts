@@ -46,6 +46,7 @@ export interface CustomerInfo {
 }
 
 export interface ShippingInfo {
+  firstName?: string;
   shippingTypeDesc: string;
   address: string;
   city: string;
@@ -57,6 +58,8 @@ export interface ShippingInfo {
   forwarder: string;
   trackingNo: string;
   mailInOut?: string;
+  fullAddr?: string;
+  onSiteDistance?: string;
 }
 
 export interface KboItem {
@@ -358,14 +361,19 @@ USBVT81285: Deleted RMA: Email Issue`,
         cidReasonMemo: isCid ? `Full CID reason memo for product ${productId}. This provides additional context on the physical damage observed.` : "",
         cidNoChargeReason: isCid ? "Management approval for first-time exception" : "",
         shipInInfo: {
-          shippingTypeDesc: 'Mail in/Out',
+          firstName: "Brayan Chavez",
+          shippingTypeDesc: 'Mail In/Out',
           forwarder: 'FEDEX_US',
           trackingNo: '791905862250',
+          pickupDateTime: '',
+          deliveredDateTime: '2025/8/29 01:51',
           city: 'SANTA FE',
           state: 'NM',
           country: 'US',
           zip: '87507',
-          address: '45 Los Pinos Rd #13\nSANTA FE NM 87507, USA',
+          address: '45 Los Pinos Rd #13 SANTA FE NM 87507, USA',
+          fullAddr: '45 Los Pinos Rd #13 SANTA FE NM 87507, USA,USA',
+          onSiteDistance: '',
         },
         shipOutInfo: {
           shippingTypeDesc: 'Mail Out',
