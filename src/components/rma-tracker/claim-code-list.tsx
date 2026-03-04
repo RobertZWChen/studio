@@ -2,9 +2,7 @@
 
 import type { Product } from "@/lib/rma-data";
 import { GroupBox } from "@/components/rma-tracker/group-box";
-import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area";
-import { TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { cn } from "@/lib/utils";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 
 interface ClaimCodeListProps {
   product: Product;
@@ -13,37 +11,43 @@ interface ClaimCodeListProps {
 export function ClaimCodeList({ product }: ClaimCodeListProps) {
   return (
     <GroupBox title="Claim Code List" contentClassName="p-0" collapsible={true}>
-      <ScrollArea className="h-72 w-full border-t">
-          <table className={cn("w-full caption-bottom text-sm min-w-[1200px] whitespace-nowrap")}>
-            <TableHeader className="sticky top-0 z-10 bg-muted">
-              <TableRow className="hover:bg-muted">
-                <TableHead>Seq No</TableHead>
-                <TableHead>Claim Type</TableHead>
-                <TableHead>Claim Group</TableHead>
-                <TableHead>Claim Code</TableHead>
-                <TableHead>Frequency</TableHead>
-                <TableHead>Connectivity</TableHead>
-                <TableHead>Scenario</TableHead>
-                <TableHead>Call Case</TableHead>
+      <div className="border-t overflow-hidden">
+        <Table className="table-fixed w-full border-collapse">
+          <TableHeader className="bg-muted">
+            <TableRow className="hover:bg-muted border-b-2 border-black">
+              <TableHead className="text-center font-bold border-r border-black last:border-r-0 h-10 px-1 text-xs">Seq No</TableHead>
+              <TableHead className="text-center font-bold border-r border-black last:border-r-0 h-10 px-1 text-xs">Claim Type</TableHead>
+              <TableHead className="text-center font-bold border-r border-black last:border-r-0 h-10 px-1 text-xs">Claim Group</TableHead>
+              <TableHead className="text-center font-bold border-r border-black last:border-r-0 h-10 px-1 text-xs">Claim Code</TableHead>
+              <TableHead className="text-center font-bold border-r border-black last:border-r-0 h-10 px-1 text-xs">Frequency</TableHead>
+              <TableHead className="text-center font-bold border-r border-black last:border-r-0 h-10 px-1 text-xs">Connectivity</TableHead>
+              <TableHead className="text-center font-bold border-r border-black last:border-r-0 h-10 px-1 text-xs">Scenario</TableHead>
+              <TableHead className="text-center font-bold border-r border-black last:border-r-0 h-10 px-1 text-xs">Call Case</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {product.claimCodeList.map((claim) => (
+              <TableRow key={claim.id} className="border-b border-muted-foreground/20 hover:bg-muted/30">
+                <TableCell className="text-left border-r border-muted-foreground/20 last:border-r-0 p-2 break-words align-top text-xs">{claim.seqNo}</TableCell>
+                <TableCell className="text-left border-r border-muted-foreground/20 last:border-r-0 p-2 break-words align-top text-xs">{claim.claimType}</TableCell>
+                <TableCell className="text-left border-r border-muted-foreground/20 last:border-r-0 p-2 break-words align-top text-xs">{claim.claimGroup}</TableCell>
+                <TableCell className="text-left border-r border-muted-foreground/20 last:border-r-0 p-2 break-words align-top text-xs">{claim.claimCode}</TableCell>
+                <TableCell className="text-left border-r border-muted-foreground/20 last:border-r-0 p-2 break-words align-top text-xs">{claim.frequency}</TableCell>
+                <TableCell className="text-left border-r border-muted-foreground/20 last:border-r-0 p-2 break-words align-top text-xs">{claim.connectivity}</TableCell>
+                <TableCell className="text-left border-r border-muted-foreground/20 last:border-r-0 p-2 break-words align-top text-xs">{claim.scenario}</TableCell>
+                <TableCell className="text-left border-r border-muted-foreground/20 last:border-r-0 p-2 break-words align-top text-xs">{claim.callCase}</TableCell>
               </TableRow>
-            </TableHeader>
-            <TableBody>
-              {product.claimCodeList.map((claim) => (
-                <TableRow key={claim.id}>
-                  <TableCell>{claim.seqNo}</TableCell>
-                  <TableCell>{claim.claimType}</TableCell>
-                  <TableCell>{claim.claimGroup}</TableCell>
-                  <TableCell className="max-w-[500px] whitespace-normal">{claim.claimCode}</TableCell>
-                  <TableCell>{claim.frequency}</TableCell>
-                  <TableCell>{claim.connectivity}</TableCell>
-                  <TableCell>{claim.scenario}</TableCell>
-                  <TableCell>{claim.callCase}</TableCell>
+            ))}
+            {product.claimCodeList.length === 0 && (
+                <TableRow>
+                    <TableCell colSpan={8} className="h-24 text-center text-muted-foreground">
+                        No results found.
+                    </TableCell>
                 </TableRow>
-              ))}
-            </TableBody>
-        </table>
-        <ScrollBar orientation="horizontal" />
-      </ScrollArea>
+            )}
+          </TableBody>
+        </Table>
+      </div>
     </GroupBox>
   );
 }
