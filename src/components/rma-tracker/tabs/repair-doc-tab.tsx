@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from "next/link";
@@ -25,9 +26,9 @@ export function RepairDocTab({ selectedProduct }: RepairDocTabProps) {
   ];
 
   return (
-    <ScrollArea className="h-full">
-      <div className="p-4 space-y-4">
-        {/* Existing Repair Report Box */}
+    <ScrollArea className="h-full w-full min-w-0">
+      <div className="p-4 space-y-4 min-w-0">
+        {/* Repair Report Box */}
         <GroupBox title="Repair Report">
             <div className="p-6 text-center">
                 <Button asChild variant="link" className="text-primary text-lg font-bold">
@@ -44,10 +45,10 @@ export function RepairDocTab({ selectedProduct }: RepairDocTabProps) {
         <GroupBox title="Attachment List" contentClassName="p-0" collapsible={true}>
           <ScrollArea className="h-60 w-full">
             <Table className="table-fixed w-full border-collapse min-w-[1000px]">
-              <TableHeader className="bg-muted sticky top-0 z-10">
+              <TableHeader className="bg-muted sticky top-0 z-10 shadow-sm">
                 <TableRow className="border-b border-black hover:bg-muted">
                   {attachmentHeaders.map((header) => (
-                    <TableHead key={header} className="text-center font-bold h-10 px-2 text-xs text-black">
+                    <TableHead key={header} className="text-center font-bold h-10 px-2 text-xs text-black border-none">
                       {header}
                     </TableHead>
                   ))}
@@ -80,10 +81,10 @@ export function RepairDocTab({ selectedProduct }: RepairDocTabProps) {
         <GroupBox title="On Site History" contentClassName="p-0" collapsible={true}>
           <ScrollArea className="h-60 w-full">
             <Table className="table-fixed w-full border-collapse min-w-[2400px]">
-              <TableHeader className="bg-muted sticky top-0 z-10">
+              <TableHeader className="bg-muted sticky top-0 z-10 shadow-sm">
                 <TableRow className="border-b border-black hover:bg-muted">
                   {onSiteHeaders.map((header) => (
-                    <TableHead key={header} className="text-center font-bold h-10 px-2 text-xs text-black">
+                    <TableHead key={header} className="text-center font-bold h-10 px-2 text-xs text-black border-none">
                       {header}
                     </TableHead>
                   ))}
