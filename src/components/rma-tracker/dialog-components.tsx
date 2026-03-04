@@ -14,7 +14,7 @@ import { AlertDialog, AlertDialogAction, AlertDialogContent, AlertDialogDescript
 export function InfoLinkButton({ label, value }: { label: string, value?: string }) {
     return (
         <div className="space-y-1">
-            <Label>{label}</Label>
+            <Label className="font-bold text-black">{label}</Label>
             <div className="relative">
                 <Input disabled value={value} />
                 <AlertDialog>
@@ -44,7 +44,7 @@ export function DatePickerField({ label, dateVal, showTime = false, disabled = f
 
     return (
         <div className="space-y-1">
-            <Label>{label}</Label>
+            <Label className="font-bold text-black">{label}</Label>
             <Popover>
               <PopoverTrigger asChild disabled={disabled}>
                 <Button variant="outline" className={cn("w-full justify-start text-left font-normal bg-card disabled:opacity-70 disabled:cursor-not-allowed", !date && "text-muted-foreground")}>

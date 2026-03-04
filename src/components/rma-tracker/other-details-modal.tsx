@@ -20,13 +20,13 @@ export function OtherDetailsModal({ rmaInfo, chargeFee }: OtherDetailsModalProps
       {/* RMA Info Section */}
       <GroupBox title="RMA Info" contentClassName="p-3">
         <div className="grid grid-cols-2 gap-x-4 gap-y-3">
-          <div className="space-y-1"><Label>Customer P/N</Label><Input value={rmaInfo.customerPN} disabled /></div>
-          <div className="space-y-1"><Label>Apply Qty</Label><Input value={rmaInfo.applyQty} disabled /></div>
+          <div className="space-y-1"><Label className="font-bold text-black">Customer P/N</Label><Input value={rmaInfo.customerPN} disabled /></div>
+          <div className="space-y-1"><Label className="font-bold text-black">Apply Qty</Label><Input value={rmaInfo.applyQty} disabled /></div>
           
           <DatePickerField label="Closed Date" dateVal={rmaInfo.closedDate} disabled />
-          <div className="space-y-1"><Label>Transfer RMA number</Label><Input value={rmaInfo.transferRmaNumber} disabled /></div>
+          <div className="space-y-1"><Label className="font-bold text-black">Transfer RMA number</Label><Input value={rmaInfo.transferRmaNumber} disabled /></div>
           
-          <div className="space-y-1"><Label>Charge Fee</Label><Input value={chargeFee?.toFixed(2) || '0.00'} disabled /></div>
+          <div className="space-y-1"><Label className="font-bold text-black">Charge Fee</Label><Input value={chargeFee?.toFixed(2) || '0.00'} disabled /></div>
         </div>
       </GroupBox>
 
@@ -34,7 +34,7 @@ export function OtherDetailsModal({ rmaInfo, chargeFee }: OtherDetailsModalProps
       <GroupBox title="Fedex Label" contentClassName="p-3">
         <div className="grid grid-cols-2 gap-x-4 gap-y-3">
             <div className="space-y-1">
-                <Label>Service Type</Label>
+                <Label className="font-bold text-black">Service Type</Label>
                 <Select defaultValue={rmaInfo.serviceType}>
                     <SelectTrigger><SelectValue/></SelectTrigger>
                     <SelectContent>
@@ -44,7 +44,7 @@ export function OtherDetailsModal({ rmaInfo, chargeFee }: OtherDetailsModalProps
                 </Select>
             </div>
              <div className="space-y-1">
-                <Label>Signature Option</Label>
+                <Label className="font-bold text-black">Signature Option</Label>
                 <Select defaultValue={rmaInfo.signatureOption}>
                     <SelectTrigger><SelectValue/></SelectTrigger>
                     <SelectContent>
@@ -53,9 +53,9 @@ export function OtherDetailsModal({ rmaInfo, chargeFee }: OtherDetailsModalProps
                     </SelectContent>
                 </Select>
             </div>
-            <div className="space-y-1"><Label>FedEx No</Label><Input value={rmaInfo.fedexNo} disabled /></div>
+            <div className="space-y-1"><Label className="font-bold text-black">FedEx No</Label><Input value={rmaInfo.fedexNo} disabled /></div>
              <div className="space-y-1">
-                <Label>Reason Code</Label>
+                <Label className="font-bold text-black">Reason Code</Label>
                 <Select defaultValue={rmaInfo.reasonCode}>
                     <SelectTrigger><SelectValue/></SelectTrigger>
                     <SelectContent>
@@ -66,8 +66,8 @@ export function OtherDetailsModal({ rmaInfo, chargeFee }: OtherDetailsModalProps
             </div>
         </div>
         <div className="grid grid-cols-1 gap-y-3 mt-3">
-          <div className="space-y-1"><Label>FedEx URL</Label><Textarea value={rmaInfo.fedexUrl} rows={2} disabled /></div>
-          <div className="space-y-1"><Label>FedEx Message</Label><Textarea value={rmaInfo.fedexMessage} rows={2} disabled /></div>
+          <div className="space-y-1"><Label className="font-bold text-black">FedEx URL</Label><Textarea value={rmaInfo.fedexUrl} rows={2} disabled /></div>
+          <div className="space-y-1"><Label className="font-bold text-black">FedEx Message</Label><Textarea value={rmaInfo.fedexMessage} rows={2} disabled /></div>
         </div>
       </GroupBox>
 
