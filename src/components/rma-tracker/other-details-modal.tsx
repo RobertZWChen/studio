@@ -6,7 +6,6 @@ import { GroupBox } from "@/components/rma-tracker/group-box";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Checkbox } from "@/components/ui/checkbox";
 import { Textarea } from "@/components/ui/textarea";
 import { DatePickerField, InfoLinkButton } from "./dialog-components";
 import React from "react";
@@ -28,12 +27,6 @@ export function OtherDetailsModal({ rmaInfo }: OtherDetailsModalProps) {
           <div className="space-y-1"><Label>Transfer RMA number</Label><Input value={rmaInfo.transferRmaNumber} disabled /></div>
           
           <div className="space-y-1"><Label>Charge Fee</Label><Input value={rmaInfo.chargeFee?.toFixed(2)} disabled /></div>
-          <div className="flex items-end pb-1">
-            <div className="flex items-center space-x-2">
-                <Checkbox id="cid" defaultChecked={rmaInfo.cid} disabled />
-                <Label htmlFor="cid" className="font-bold">CID</Label>
-            </div>
-          </div>
         </div>
       </GroupBox>
 
