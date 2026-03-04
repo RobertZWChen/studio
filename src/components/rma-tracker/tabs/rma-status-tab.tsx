@@ -76,7 +76,11 @@ export function RmaStatusTab({ data, selectedProduct, onOpenModal, textModalCont
                         />
                     </div>
                     <div id="section-claim-code" className="scroll-mt-32">
-                        <ClaimCodeList product={selectedProduct} />
+                        <ClaimCodeList 
+                            product={selectedProduct} 
+                            onOpenModal={onOpenModal}
+                            textModalContent={textModalContent}
+                        />
                     </div>
                     <div id="section-ship-in" className="scroll-mt-32">
                         <ShipInInfo shippingInfo={selectedProduct.shipInInfo} />
