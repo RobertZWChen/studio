@@ -30,7 +30,7 @@ export function TimelineNav() {
         <div className="absolute top-[10px] left-[calc(50%/9)] right-[calc(50%/9)] h-[2px] bg-primary/20 z-0" />
         
         {steps.map((step, index) => (
-          <div key={step.id} className="flex-1 flex flex-col items-center group relative z-10">
+          <div key={step.id} className="flex-1 flex flex-col items-center group relative z-10 min-w-0">
             <div className="flex items-center w-full justify-center">
               {/* Point Circle */}
               <button
@@ -53,8 +53,18 @@ export function TimelineNav() {
             </div>
 
             {/* Label centered under circle */}
-            <div className="mt-2 px-1">
-              <span className="text-[9px] font-bold text-center text-muted-foreground tracking-tighter leading-tight block max-w-[65px] group-hover:text-primary transition-colors">
+            <div className="mt-2 px-1 w-full flex justify-center items-center min-w-0">
+              <span 
+                className="font-medium text-center text-muted-foreground group-hover:text-primary transition-colors block"
+                style={{ 
+                  fontSize: 'clamp(12px, 1.1vw, 15px)', 
+                  lineHeight: '1.2',
+                  maxWidth: '100%',
+                  whiteSpace: 'nowrap',
+                  overflow: 'hidden',
+                  textOverflow: 'ellipsis'
+                }}
+              >
                 {step.label}
               </span>
             </div>
