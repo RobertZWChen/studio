@@ -50,8 +50,8 @@ export function SupportSiteTab({ rmaData, selectedProduct, onOpenModal, textModa
             collapsible={false} 
             className="text-black w-full max-w-full min-w-0 overflow-hidden shadow-md"
           >
-            {/* ScrollArea provides the horizontal scrollbar at the bottom to keep table in viewport */}
-            <ScrollArea className="h-[480px] w-full border-t border-b border-black ssv-scroll-x">
+            {/* Height reduced to h-[190px] to show only two rows of data */}
+            <ScrollArea className="h-[190px] w-full border-t border-b border-black ssv-scroll-x">
               <Table className={cn("table-fixed w-full caption-bottom text-sm min-w-[1400px] border-collapse ssv-table")}>
                 <TableHeader className="sticky top-0 z-10 bg-muted">
                   <TableRow className="hover:bg-muted border-b-2 border-black">
