@@ -15,14 +15,15 @@ interface SupportSiteTabProps {
 }
 
 export function SupportSiteTab({ rmaData, selectedProduct, onOpenModal, textModalContent }: SupportSiteTabProps) {
-  // 定義平均化的欄位寬度
+  // 定義平均化的欄位寬度，新增 Estimated Complete Date
   const columns = [
     { label: "Item", width: "w-16" },
     { label: "RMA No.", width: "w-36" },
     { label: "Serial Number", width: "w-48" },
     { label: "Product", width: "w-48" },
     { label: "Receive Date", width: "w-36" },
-    { label: "Complete Date", width: "w-48" },
+    { label: "Estimated Complete Date", width: "w-48" },
+    { label: "Complete Date", width: "w-52" },
     { label: "Repair Status", width: "w-80" },
     { label: "Forwarder", width: "w-44" },
     { label: "Tracking No.", width: "w-52" },
@@ -45,13 +46,13 @@ export function SupportSiteTab({ rmaData, selectedProduct, onOpenModal, textModa
           <GroupBox 
             title="Support Site View" 
             contentClassName="p-0" 
-            collapsible={true} 
+            collapsible={false} 
             className="text-black w-full max-w-full min-w-0 overflow-hidden shadow-md"
           >
             {/* 使用 ScrollArea 提供底部左右移動條 */}
             <ScrollArea className="h-80 w-full border-t border-b border-black ssv-scroll-x">
               {/* 設定 min-w 確保當欄位總和超過框框時出現捲軸 */}
-              <Table className={cn("table-fixed w-full caption-bottom text-sm min-w-[1400px] border-collapse ssv-table")}>
+              <Table className={cn("table-fixed w-full caption-bottom text-sm min-w-[1600px] border-collapse ssv-table")}>
                 <TableHeader className="sticky top-0 z-10 bg-muted">
                   <TableRow className="hover:bg-muted border-b-2 border-black">
                     {columns.map((col) => (
@@ -79,10 +80,12 @@ export function SupportSiteTab({ rmaData, selectedProduct, onOpenModal, textModa
                       <Input readOnly value="2025/8/29" className={cellInputClass} />
                     </TableCell>
                     <TableCell className="p-1 border-none">
+                      <Input readOnly value="2025/8/33" className={cellInputClass} />
+                    </TableCell>
+                    <TableCell className="p-1 border-none">
                       <Input readOnly value="2025/9/12  07:31:00" className={cellInputClass} />
                     </TableCell>
                     <TableCell className="p-1 border-none">
-                      {/* Repair Status 支援滑鼠橫向捲動與點擊彈窗 */}
                       <Input 
                           readOnly 
                           value={repairStatusValue} 
@@ -104,7 +107,6 @@ export function SupportSiteTab({ rmaData, selectedProduct, onOpenModal, textModa
                       </div>
                     </TableCell>
                     <TableCell className="p-1 border-none">
-                      {/* Memo 支援滑鼠橫向捲動與點擊彈窗 */}
                       <Input 
                           readOnly 
                           value={memoValue} 
