@@ -60,7 +60,14 @@ export default function RmaTrackerPage() {
       case "Repair Doc.":
         return <RepairDocTab selectedProduct={selectedProduct} />;
       case "Support Site":
-        return <SupportSiteTab rmaData={data} selectedProduct={selectedProduct} />;
+        return (
+          <SupportSiteTab 
+            rmaData={data} 
+            selectedProduct={selectedProduct} 
+            onOpenModal={handleOpenModal}
+            textModalContent={textModalContent}
+          />
+        );
       case "Business Log":
         return <BusinessLogTab selectedProduct={selectedProduct} />;
       default:
