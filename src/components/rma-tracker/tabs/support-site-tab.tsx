@@ -32,8 +32,9 @@ export function SupportSiteTab({ rmaData, selectedProduct }: SupportSiteTabProps
   const multiLineCellClass = "flex flex-col justify-center px-3 py-1 bg-card border border-muted rounded-md text-black h-12 text-[10px] leading-tight w-full";
 
   return (
-    <div className="flex-1 w-full max-w-full min-w-0 overflow-hidden flex flex-col bg-background">
-      <ScrollArea className="flex-1 w-full">
+    <div className="flex-1 w-full max-w-full min-w-0 overflow-x-hidden flex flex-col bg-background">
+      {/* (A) Constrained parent container for Support Site tab */}
+      <ScrollArea className="flex-1 w-full min-w-0">
         <div className="p-4 w-full max-w-full min-w-0 overflow-hidden space-y-4">
           <GroupBox 
             title="Support Site View" 
@@ -41,8 +42,9 @@ export function SupportSiteTab({ rmaData, selectedProduct }: SupportSiteTabProps
             collapsible={true} 
             className="text-black w-full max-w-full min-w-0 overflow-hidden shadow-md"
           >
-            <ScrollArea className="h-80 w-full border-t border-b border-black">
-              <Table className={cn("table-fixed w-full caption-bottom text-sm min-w-[2200px] border-collapse")}>
+            {/* (B) Dedicated horizontal-scroll wrapper matching KBO pattern */}
+            <ScrollArea className="supportSiteViewTableScroll h-80 w-full border-t border-b border-black">
+              <Table className={cn("supportSiteViewTable table-fixed w-full caption-bottom text-sm min-w-[2200px] border-collapse")}>
                 <TableHeader className="sticky top-0 z-10 bg-muted">
                   <TableRow className="hover:bg-muted border-b-2 border-black">
                     {headers.map((header) => (
@@ -84,7 +86,7 @@ export function SupportSiteTab({ rmaData, selectedProduct }: SupportSiteTabProps
                       <Input readOnly value="2025/9/12  07:31:00" className={cellInputClass} />
                     </TableCell>
                     
-                    {/* Repair Status: Single line with scroll access via main horizontal scrollbar */}
+                    {/* Repair Status */}
                     <TableCell className="p-1 border-none">
                       <Input 
                           readOnly 
