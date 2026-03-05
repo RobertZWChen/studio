@@ -26,7 +26,7 @@ export function SupportSiteTab({ rmaData, selectedProduct, onOpenModal, textModa
     { label: "Repair Status", width: "w-80" },
     { label: "Forwarder", width: "w-44" },
     { label: "Tracking No.", width: "w-52" },
-    { label: "Memo", width: "w-28" }
+    { label: "Memo", width: "w-64" }
   ];
 
   // 標準單行輸入框樣式：支援內部滑鼠橫向捲動
@@ -36,6 +36,7 @@ export function SupportSiteTab({ rmaData, selectedProduct, onOpenModal, textModa
   const multiLineCellClass = "flex flex-col justify-center px-3 py-1 bg-card border border-muted rounded-md text-black h-12 text-[10px] leading-tight w-full overflow-hidden";
 
   const repairStatusValue = "Thanks for your inquiry! The repair process has completed and your product has been shipped";
+  const memoValue = "Original S/N: T6YVMX00N619BF7";
 
   return (
     <div className="flex-1 w-full max-w-full min-w-0 overflow-hidden flex flex-col bg-background">
@@ -103,7 +104,14 @@ export function SupportSiteTab({ rmaData, selectedProduct, onOpenModal, textModa
                       </div>
                     </TableCell>
                     <TableCell className="p-1 border-none">
-                      <Input readOnly value="" className={cellInputClass} />
+                      {/* Memo 支援滑鼠橫向捲動與點擊彈窗 */}
+                      <Input 
+                          readOnly 
+                          value={memoValue} 
+                          onClick={() => onOpenModal("Memo", textModalContent(memoValue))}
+                          className={cn(cellInputClass, "cursor-pointer hover:bg-muted/30")} 
+                          title={memoValue}
+                      />
                     </TableCell>
                   </TableRow>
                 </TableBody>
