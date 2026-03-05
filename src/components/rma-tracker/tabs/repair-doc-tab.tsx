@@ -25,138 +25,132 @@ export function RepairDocTab({ selectedProduct }: RepairDocTabProps) {
   ];
 
   return (
-    <div className="flex-1 min-w-0 w-full max-w-full overflow-hidden flex flex-col">
-      <ScrollArea className="flex-1 w-full min-w-0">
-        <div className="p-4 space-y-4 w-full max-w-full min-w-0 overflow-x-hidden flex flex-col">
-          {/* Repair Report Box */}
-          <GroupBox title="Repair Report" className="w-full max-w-full min-w-0 overflow-hidden">
-              <div className="p-6 text-center">
-                  <Button asChild variant="link" className="text-primary text-lg font-bold">
-                      <Link href="/repair-report-placeholder" target="_blank" rel="noopener noreferrer">
-                      Report
-                      <ExternalLink className="ml-2 h-5 w-5" />
-                      </Link>
-                  </Button>
-                  <p className="text-muted-foreground mt-2">Click the link above to open the PDF Repair Report in a new tab.</p>
-              </div>
-          </GroupBox>
+    <main className="h-full overflow-y-auto scroll-smooth">
+      <div className="p-4 space-y-4">
+        {/* Repair Report Box */}
+        <GroupBox title="Repair Report">
+            <div className="p-6 text-center">
+                <Button asChild variant="link" className="text-primary text-lg font-bold">
+                    <Link href="/repair-report-placeholder" target="_blank" rel="noopener noreferrer">
+                    Report
+                    <ExternalLink className="ml-2 h-5 w-5" />
+                    </Link>
+                </Button>
+                <p className="text-muted-foreground mt-2">Click the link above to open the PDF Repair Report in a new tab.</p>
+            </div>
+        </GroupBox>
 
-          {/* Attachment List Box */}
-          <GroupBox title="Attachment List" contentClassName="p-0" collapsible={true} className="w-full max-w-full min-w-0 overflow-hidden">
-            <ScrollArea className="h-60 w-full min-w-0">
-              <div className="w-full min-w-0">
-                <Table className="table-fixed w-full border-collapse min-w-[1000px]">
-                  <TableHeader className="bg-muted sticky top-0 z-10">
-                    <TableRow className="border-b border-black hover:bg-muted">
-                      {attachmentHeaders.map((header) => (
-                        <TableHead key={header} className="text-center font-bold h-10 px-2 text-xs text-black border-none">
-                          {header}
-                        </TableHead>
-                      ))}
-                    </TableRow>
-                  </TableHeader>
-                  <TableBody>
-                    {selectedProduct.attachmentList.map((item) => (
-                      <TableRow key={item.id} className="border-b border-muted-foreground/20 hover:bg-muted/30">
-                        <TableCell className="p-1 border-none">
-                          <Input readOnly value={item.fileName} className="text-left bg-card h-8 border-muted text-black" title={item.fileName} />
-                        </TableCell>
-                        <TableCell className="p-1 border-none">
-                          <Input readOnly value={item.type} className="text-left bg-card h-8 border-muted text-black" title={item.type} />
-                        </TableCell>
-                        <TableCell className="p-1 border-none">
-                          <Input readOnly value={item.comment} className="text-left bg-card h-8 border-muted text-black" title={item.comment} />
-                        </TableCell>
-                        <TableCell className="p-1 border-none">
-                          <Input readOnly value={item.createDate} className="text-left bg-card h-8 border-muted text-black" title={item.createDate} />
-                        </TableCell>
-                      </TableRow>
-                    ))}
-                  </TableBody>
-                </Table>
-              </div>
-              <ScrollBar orientation="horizontal" />
-            </ScrollArea>
-          </GroupBox>
+        {/* Attachment List Box */}
+        <GroupBox title="Attachment List" contentClassName="p-0" collapsible={true} className="text-black">
+          <ScrollArea className="h-60 w-full border-t border-b border-black">
+            <Table className="table-fixed w-full caption-bottom text-sm min-w-[1000px] border-collapse">
+              <TableHeader className="bg-muted sticky top-0 z-10 shadow-sm">
+                <TableRow className="hover:bg-muted border-b-2 border-black">
+                  {attachmentHeaders.map((header) => (
+                    <TableHead key={header} className="text-center font-bold h-10 px-2 text-xs border-none text-black">
+                      {header}
+                    </TableHead>
+                  ))}
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {selectedProduct.attachmentList.map((item) => (
+                  <TableRow key={item.id} className="border-b border-muted-foreground/20 hover:bg-muted/30">
+                    <TableCell className="p-1 border-none">
+                      <Input readOnly value={item.fileName} className="text-left bg-card h-8 border-muted text-black" title={item.fileName} />
+                    </TableCell>
+                    <TableCell className="p-1 border-none">
+                      <Input readOnly value={item.type} className="text-left bg-card h-8 border-muted text-black" title={item.type} />
+                    </TableCell>
+                    <TableCell className="p-1 border-none">
+                      <Input readOnly value={item.comment} className="text-left bg-card h-8 border-muted text-black" title={item.comment} />
+                    </TableCell>
+                    <TableCell className="p-1 border-none">
+                      <Input readOnly value={item.createDate} className="text-left bg-card h-8 border-muted text-black" title={item.createDate} />
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+            <ScrollBar orientation="horizontal" />
+          </ScrollArea>
+        </GroupBox>
 
-          {/* On Site History Box */}
-          <GroupBox title="On Site History" contentClassName="p-0" collapsible={true} className="w-full max-w-full min-w-0 overflow-hidden">
-            <ScrollArea className="h-60 w-full min-w-0">
-              <div className="w-full min-w-0">
-                <Table className="table-fixed w-full border-collapse min-w-[2400px]">
-                  <TableHeader className="bg-muted sticky top-0 z-10">
-                    <TableRow className="border-b border-black hover:bg-muted">
-                      {onSiteHeaders.map((header) => (
-                        <TableHead key={header} className="text-center font-bold h-10 px-2 text-xs text-black border-none">
-                          {header}
-                        </TableHead>
-                      ))}
-                    </TableRow>
-                  </TableHeader>
-                  <TableBody>
-                    {selectedProduct.onSiteHistory.map((item) => (
-                      <TableRow key={item.id} className="border-b border-muted-foreground/20 hover:bg-muted/30">
-                        <TableCell className="p-1 border-none">
-                          <Input readOnly value={item.seqNo} className="text-left bg-card h-8 border-muted text-black" title={item.seqNo} />
-                        </TableCell>
-                        <TableCell className="p-1 border-none">
-                          <Input readOnly value={item.type} className="text-left bg-card h-8 border-muted text-black" title={item.type} />
-                        </TableCell>
-                        <TableCell className="p-1 border-none">
-                          <Input readOnly value={item.orgAppliedSn} className="text-left bg-card h-8 border-muted text-black" title={item.orgAppliedSn} />
-                        </TableCell>
-                        <TableCell className="p-1 border-none">
-                          <Input readOnly value={item.contactDateTime} className="text-left bg-card h-8 border-muted text-black" title={item.contactDateTime} />
-                        </TableCell>
-                        <TableCell className="p-1 border-none">
-                          <Input readOnly value={item.contactResult} className="text-left bg-card h-8 border-muted text-black" title={item.contactResult} />
-                        </TableCell>
-                        <TableCell className="p-1 border-none">
-                          <Input readOnly value={item.appointmentDateTime} className="text-left bg-card h-8 border-muted text-black" title={item.appointmentDateTime} />
-                        </TableCell>
-                        <TableCell className="p-1 border-none">
-                          <Input readOnly value={item.onSiteDistance} className="text-left bg-card h-8 border-muted text-black" title={item.onSiteDistance} />
-                        </TableCell>
-                        <TableCell className="p-1 border-none">
-                          <Input readOnly value={item.appointmentTimes} className="text-left bg-card h-8 border-muted text-black" title={item.appointmentTimes} />
-                        </TableCell>
-                        <TableCell className="p-1 border-none">
-                          <Input readOnly value={item.postponeReason} className="text-left bg-card h-8 border-muted text-black" title={item.postponeReason} />
-                        </TableCell>
-                        <TableCell className="p-1 border-none">
-                          <Input readOnly value={item.reScheduleReason} className="text-left bg-card h-8 border-muted text-black" title={item.reScheduleReason} />
-                        </TableCell>
-                        <TableCell className="p-1 border-none">
-                          <Input readOnly value={item.onSiteDateTime} className="text-left bg-card h-8 border-muted text-black" title={item.onSiteDateTime} />
-                        </TableCell>
-                        <TableCell className="p-1 border-none">
-                          <Input readOnly value={item.arriveDateTime} className="text-left bg-card h-8 border-muted text-black" title={item.arriveDateTime} />
-                        </TableCell>
-                        <TableCell className="p-1 border-none">
-                          <Input readOnly value={item.finishedDateTime} className="text-left bg-card h-8 border-muted text-black" title={item.finishedDateTime} />
-                        </TableCell>
-                        <TableCell className="p-1 border-none">
-                          <Input readOnly value={item.onSiteResult} className="text-left bg-card h-8 border-muted text-black" title={item.onSiteResult} />
-                        </TableCell>
-                        <TableCell className="p-1 border-none">
-                          <Input readOnly value={item.onSiteTimes} className="text-left bg-card h-8 border-muted text-black" title={item.onSiteTimes} />
-                        </TableCell>
-                        <TableCell className="p-1 border-none">
-                          <Input readOnly value={item.engineer} className="text-left bg-card h-8 border-muted text-black" title={item.engineer} />
-                        </TableCell>
-                        <TableCell className="p-1 border-none">
-                          <Input readOnly value={item.approvalStatus} className="text-left bg-card h-8 border-muted text-black" title={item.approvalStatus} />
-                        </TableCell>
-                      </TableRow>
-                    ))}
-                  </TableBody>
-                </Table>
-              </div>
-              <ScrollBar orientation="horizontal" />
-            </ScrollArea>
-          </GroupBox>
-        </div>
-      </ScrollArea>
-    </div>
+        {/* On Site History Box */}
+        <GroupBox title="On Site History" contentClassName="p-0" collapsible={true} className="text-black">
+          <ScrollArea className="h-60 w-full border-t border-b border-black">
+            <Table className="table-fixed w-full caption-bottom text-sm min-w-[2400px] border-collapse">
+              <TableHeader className="bg-muted sticky top-0 z-10 shadow-sm">
+                <TableRow className="hover:bg-muted border-b-2 border-black">
+                  {onSiteHeaders.map((header) => (
+                    <TableHead key={header} className="text-center font-bold h-10 px-2 text-xs border-none text-black">
+                      {header}
+                    </TableHead>
+                  ))}
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {selectedProduct.onSiteHistory.map((item) => (
+                  <TableRow key={item.id} className="border-b border-muted-foreground/20 hover:bg-muted/30">
+                    <TableCell className="p-1 border-none">
+                      <Input readOnly value={item.seqNo} className="text-left bg-card h-8 border-muted text-black" title={item.seqNo} />
+                    </TableCell>
+                    <TableCell className="p-1 border-none">
+                      <Input readOnly value={item.type} className="text-left bg-card h-8 border-muted text-black" title={item.type} />
+                    </TableCell>
+                    <TableCell className="p-1 border-none">
+                      <Input readOnly value={item.orgAppliedSn} className="text-left bg-card h-8 border-muted text-black" title={item.orgAppliedSn} />
+                    </TableCell>
+                    <TableCell className="p-1 border-none">
+                      <Input readOnly value={item.contactDateTime} className="text-left bg-card h-8 border-muted text-black" title={item.contactDateTime} />
+                    </TableCell>
+                    <TableCell className="p-1 border-none">
+                      <Input readOnly value={item.contactResult} className="text-left bg-card h-8 border-muted text-black" title={item.contactResult} />
+                    </TableCell>
+                    <TableCell className="p-1 border-none">
+                      <Input readOnly value={item.appointmentDateTime} className="text-left bg-card h-8 border-muted text-black" title={item.appointmentDateTime} />
+                    </TableCell>
+                    <TableCell className="p-1 border-none">
+                      <Input readOnly value={item.onSiteDistance} className="text-left bg-card h-8 border-muted text-black" title={item.onSiteDistance} />
+                    </TableCell>
+                    <TableCell className="p-1 border-none">
+                      <Input readOnly value={item.appointmentTimes} className="text-left bg-card h-8 border-muted text-black" title={item.appointmentTimes} />
+                    </TableCell>
+                    <TableCell className="p-1 border-none">
+                      <Input readOnly value={item.postponeReason} className="text-left bg-card h-8 border-muted text-black" title={item.postponeReason} />
+                    </TableCell>
+                    <TableCell className="p-1 border-none">
+                      <Input readOnly value={item.reScheduleReason} className="text-left bg-card h-8 border-muted text-black" title={item.reScheduleReason} />
+                    </TableCell>
+                    <TableCell className="p-1 border-none">
+                      <Input readOnly value={item.onSiteDateTime} className="text-left bg-card h-8 border-muted text-black" title={item.onSiteDateTime} />
+                    </TableCell>
+                    <TableCell className="p-1 border-none">
+                      <Input readOnly value={item.arriveDateTime} className="text-left bg-card h-8 border-muted text-black" title={item.arriveDateTime} />
+                    </TableCell>
+                    <TableCell className="p-1 border-none">
+                      <Input readOnly value={item.finishedDateTime} className="text-left bg-card h-8 border-muted text-black" title={item.finishedDateTime} />
+                    </TableCell>
+                    <TableCell className="p-1 border-none">
+                      <Input readOnly value={item.onSiteResult} className="text-left bg-card h-8 border-muted text-black" title={item.onSiteResult} />
+                    </TableCell>
+                    <TableCell className="p-1 border-none">
+                      <Input readOnly value={item.onSiteTimes} className="text-left bg-card h-8 border-muted text-black" title={item.onSiteTimes} />
+                    </TableCell>
+                    <TableCell className="p-1 border-none">
+                      <Input readOnly value={item.engineer} className="text-left bg-card h-8 border-muted text-black" title={item.engineer} />
+                    </TableCell>
+                    <TableCell className="p-1 border-none">
+                      <Input readOnly value={item.approvalStatus} className="text-left bg-card h-8 border-muted text-black" title={item.approvalStatus} />
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+            <ScrollBar orientation="horizontal" />
+          </ScrollArea>
+        </GroupBox>
+      </div>
+    </main>
   );
 }
