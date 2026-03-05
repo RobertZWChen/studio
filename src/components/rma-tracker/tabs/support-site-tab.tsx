@@ -27,7 +27,7 @@ export function SupportSiteTab({ rmaData, selectedProduct, onOpenModal, textModa
       receiveDate: "2025/8/29",
       estimatedCompleteDate: "2025/8/33",
       completeDate: "2025/9/12 07:31:00",
-      repairStatus: "Thanks for your inquiry! The repair process has completed and your product has been shipped",
+      repairStatus: "Thanks for your inquiry! The repair process has completed and your product has been shipped. All functional tests have passed and the device has been securely packaged for return delivery. Please monitor the tracking number for real-time updates.",
       forwarderIn: "FEDEX_US",
       forwarderOut: "FEDEX_US",
       trackingIn: "791905862250",
@@ -35,11 +35,6 @@ export function SupportSiteTab({ rmaData, selectedProduct, onOpenModal, textModa
       memo: "Original S/N: T6YVMX00N619BF7"
     }
   ];
-
-  const handleOpenDetailModal = (e: React.MouseEvent, title: string, content: string) => {
-    e.stopPropagation(); // Prevent accordion from toggling
-    onOpenModal(title, textModalContent(content));
-  };
 
   return (
     <div className="flex-1 w-full max-w-full min-w-0 overflow-hidden flex flex-col bg-background">
@@ -66,7 +61,7 @@ export function SupportSiteTab({ rmaData, selectedProduct, onOpenModal, textModa
                           {/* 1. Identifiers (Left Section) */}
                           <div className="md:col-span-3 space-y-1 pr-4">
                             <div className="flex items-center gap-2">
-                              <span className="bg-primary/10 text-primary text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">
+                              <span className="bg-primary/10 text-primary text-[10px] font-bold px-2 py-0.5 rounded-full">
                                 Item #{record.item}
                               </span>
                             </div>
@@ -80,7 +75,7 @@ export function SupportSiteTab({ rmaData, selectedProduct, onOpenModal, textModa
 
                           {/* 2. Product Model */}
                           <div className="md:col-span-3 border-l-0 md:border-l border-border/50 md:pl-4">
-                            <Label className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider block mb-1 flex items-center gap-1">
+                            <Label className="text-[10px] font-bold text-muted-foreground block mb-1 flex items-center gap-1">
                               <Package className="h-3 w-3 text-primary" /> Product Model
                             </Label>
                             <div className="text-sm font-bold text-foreground line-clamp-2" title={record.product}>
@@ -90,7 +85,7 @@ export function SupportSiteTab({ rmaData, selectedProduct, onOpenModal, textModa
 
                           {/* 3. Receive Date */}
                           <div className="md:col-span-2 border-l-0 md:border-l border-border/50 md:pl-4">
-                            <Label className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider block mb-1 flex items-center gap-1">
+                            <Label className="text-[10px] font-bold text-muted-foreground block mb-1 flex items-center gap-1">
                               <CalendarDays className="h-3 w-3 text-primary" /> Receive Date
                             </Label>
                             <div className="text-sm font-bold text-foreground">
@@ -100,7 +95,7 @@ export function SupportSiteTab({ rmaData, selectedProduct, onOpenModal, textModa
 
                           {/* 4. Estimated Complete Date */}
                           <div className="md:col-span-2 border-l-0 md:border-l border-border/50 md:pl-4">
-                            <Label className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider block mb-1 flex items-center gap-1">
+                            <Label className="text-[10px] font-bold text-muted-foreground block mb-1 flex items-center gap-1">
                               <CalendarDays className="h-3 w-3 text-accent" /> Estimated Complete Date
                             </Label>
                             <div className="text-sm font-bold text-foreground">
@@ -110,7 +105,7 @@ export function SupportSiteTab({ rmaData, selectedProduct, onOpenModal, textModa
 
                           {/* 5. Complete Date */}
                           <div className="md:col-span-2 border-l-0 md:border-l border-border/50 md:pl-4">
-                            <Label className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider block mb-1 flex items-center gap-1">
+                            <Label className="text-[10px] font-bold text-muted-foreground block mb-1 flex items-center gap-1">
                               <CalendarDays className="h-3 w-3 text-primary" /> Complete Date
                             </Label>
                             <div className="text-sm font-bold text-foreground">
@@ -129,15 +124,14 @@ export function SupportSiteTab({ rmaData, selectedProduct, onOpenModal, textModa
                         </div>
                         
                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                          {/* Repair Status */}
-                          <div className="bg-card p-4 rounded-xl border border-border/50 shadow-sm transition-transform hover:scale-[1.01]">
-                            <Label className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest block mb-2">
+                          {/* Repair Status - Expanded height with internal scroll */}
+                          <div className="bg-card p-4 rounded-xl border border-border/50 shadow-sm transition-transform hover:scale-[1.01] flex flex-col h-full">
+                            <Label className="text-[10px] font-bold text-muted-foreground block mb-2">
                               Repair Status
                             </Label>
                             <div 
-                              className="text-sm font-medium line-clamp-2 text-foreground hover:text-primary transition-colors cursor-help" 
-                              title={record.repairStatus}
-                              onClick={(e) => handleOpenDetailModal(e, "Repair Status", record.repairStatus)}
+                              className="text-sm font-medium text-foreground max-h-32 overflow-y-auto pr-2 custom-scrollbar" 
+                              style={{ scrollbarWidth: 'thin' }}
                             >
                               {record.repairStatus}
                             </div>
@@ -145,7 +139,7 @@ export function SupportSiteTab({ rmaData, selectedProduct, onOpenModal, textModa
 
                           {/* Logistics - Forwarder */}
                           <div className="bg-card p-4 rounded-xl border border-border/50 shadow-sm transition-transform hover:scale-[1.01]">
-                            <Label className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest block mb-2 flex items-center gap-1">
+                            <Label className="text-[10px] font-bold text-muted-foreground block mb-2 flex items-center gap-1">
                               <Truck className="h-3 w-3 text-primary" /> Forwarder
                             </Label>
                             <div className="space-y-1">
@@ -160,7 +154,7 @@ export function SupportSiteTab({ rmaData, selectedProduct, onOpenModal, textModa
 
                           {/* Logistics - Tracking No */}
                           <div className="bg-card p-4 rounded-xl border border-border/50 shadow-sm transition-transform hover:scale-[1.01]">
-                            <Label className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest block mb-2 flex items-center gap-1">
+                            <Label className="text-[10px] font-bold text-muted-foreground block mb-2 flex items-center gap-1">
                               <Hash className="h-3 w-3 text-primary" /> Tracking No.
                             </Label>
                             <div className="space-y-1">
@@ -175,13 +169,12 @@ export function SupportSiteTab({ rmaData, selectedProduct, onOpenModal, textModa
 
                           {/* Memo */}
                           <div className="bg-card p-4 rounded-xl border border-border/50 shadow-sm transition-transform hover:scale-[1.01]">
-                            <Label className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest block mb-2 flex items-center gap-1">
+                            <Label className="text-[10px] font-bold text-muted-foreground block mb-2 flex items-center gap-1">
                               <ClipboardList className="h-3 w-3 text-primary" /> Memo
                             </Label>
                             <div 
-                              className="text-xs font-medium line-clamp-2 text-foreground/80 italic cursor-help" 
+                              className="text-xs font-medium line-clamp-2 text-foreground/80 italic" 
                               title={record.memo}
-                              onClick={(e) => handleOpenDetailModal(e, "Memo", record.memo)}
                             >
                               {record.memo}
                             </div>
