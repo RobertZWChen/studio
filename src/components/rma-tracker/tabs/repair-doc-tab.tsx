@@ -8,7 +8,7 @@ import { GroupBox } from "../group-box";
 import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Input } from "@/components/ui/input";
-import type { Product } from "@/lib/rma-data";
+import type { Product, OnSiteHistoryItem } from "@/lib/rma-data";
 import { cn } from "@/lib/utils";
 
 interface RepairDocTabProps {
@@ -24,6 +24,17 @@ export function RepairDocTab({ selectedProduct }: RepairDocTabProps) {
     "Arrive Date/Time", "Finished Date/Time", "On Site Result", 
     "On Site Times", "Engineer", "Approval Status"
   ];
+
+  // Calculate Summary metrics
+  const history = selectedProduct.onSiteHistory;
+  const contactTimes = history.filter(h => h.contactDateTime && h.contactDateTime.trim() !== "").length;
+  const appointmentTimes = history.filter(h => h.type === 'Appointment').length;
+  const onSiteTimes = history.filter(h => h.type === 'On Site').length;
+  const arriveTimes = history.filter(h => h.arriveDateTime && h.arriveDateTime.trim() !== "").length;
+  
+  const lastRecord = history.length > 0 ? history[history.length - 1] : null;
+  const engineer = lastRecord?.engineer || "-";
+  const stopReason = lastRecord?.postponeReason || lastRecord?.reScheduleReason || "-";
 
   return (
     <main className="flex-1 min-w-0 overflow-y-auto w-full h-full bg-background scroll-smooth">
@@ -41,7 +52,7 @@ export function RepairDocTab({ selectedProduct }: RepairDocTabProps) {
             </div>
         </GroupBox>
 
-        {/* Attachment List Box - Fixed height and matching scroll behavior */}
+        {/* Attachment List Box */}
         <GroupBox title="Attachment List" contentClassName="p-0" collapsible={true} className="text-black w-full max-w-full min-w-0 overflow-hidden">
           <ScrollArea className="h-60 w-full border-t border-b border-black">
             <Table className={cn("table-fixed w-full caption-bottom text-sm min-w-[1000px] border-collapse")}>
@@ -94,8 +105,47 @@ export function RepairDocTab({ selectedProduct }: RepairDocTabProps) {
           </ScrollArea>
         </GroupBox>
 
-        {/* On Site History Box - EXACTLY mirrors KBO pattern from RMA Status */}
+        {/* On Site History Box */}
         <GroupBox title="On Site History" contentClassName="p-0" collapsible={true} className="text-black w-full max-w-full min-w-0 overflow-hidden">
+          {/* History Summary Section */}
+          <div className="p-4 space-y-4 bg-card border-b border-black">
+            <div className="flex items-center gap-2">
+              <div className="w-1.5 h-4 bg-primary rounded-full" />
+              <h4 className="text-sm font-bold text-foreground">Summary</h4>
+            </div>
+            
+            {/* Metric Cards Grid */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              {[
+                { label: "Contact Times", value: contactTimes },
+                { label: "Appointment Times", value: appointmentTimes },
+                { label: "On Site Times", value: onSiteTimes },
+                { label: "Arrive Times", value: arriveTimes },
+              ].map((metric) => (
+                <div key={metric.label} className="bg-muted/30 border border-border/50 rounded-xl p-4 shadow-sm hover:shadow-md transition-all duration-200">
+                  <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest mb-1">
+                    {metric.label}
+                  </p>
+                  <p className="text-2xl font-bold text-primary">
+                    {metric.value}
+                  </p>
+                </div>
+              ))}
+            </div>
+
+            {/* Info Rows */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="bg-muted/10 rounded-lg p-3 border-l-4 border-primary/40 shadow-sm">
+                <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest mb-1">Engineer</p>
+                <p className="text-sm font-bold text-foreground">{engineer}</p>
+              </div>
+              <div className="bg-muted/10 rounded-lg p-3 border-l-4 border-accent/40 shadow-sm">
+                <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest mb-1">Stop Reason</p>
+                <p className="text-sm font-medium text-foreground italic">{stopReason}</p>
+              </div>
+            </div>
+          </div>
+
           <ScrollArea className="h-60 w-full border-t border-b border-black">
             <Table className={cn("table-fixed w-full caption-bottom text-sm min-w-[2400px] border-collapse")}>
               <TableHeader className="bg-muted sticky top-0 z-10 shadow-sm">
