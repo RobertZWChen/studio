@@ -4,7 +4,7 @@
 import { cn } from "@/lib/utils";
 
 const steps = [
-  { id: "section-rma-info", label: "Rma Info" },
+  { id: "section-rma-info", label: "RMA Info" },
   { id: "section-repair-info", label: "Repair Info" },
   { id: "section-claim-code", label: "Claim Code" },
   { id: "section-ship-in", label: "Ship In" },
