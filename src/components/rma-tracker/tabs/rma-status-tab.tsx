@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import type { RmaData, Product } from "@/lib/rma-data";
-import { ChevronUp, ChevronDown, ExternalLink } from "lucide-react";
+import { ChevronUp, ChevronDown } from "lucide-react";
 import { RmaInfoGroup } from "@/components/rma-tracker/rma-info-group";
 import { CustomerInfoGroup } from "@/components/rma-tracker/customer-info-group";
 import { RepairInfoSection } from "@/components/rma-tracker/repair-details";
@@ -16,8 +16,6 @@ import { FinalTest } from "../final-test";
 import { EtaBlock } from "../eta-block";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { TimelineNav } from "../timeline-nav";
-import { GroupBox } from "../group-box";
-import { Button } from "@/components/ui/button";
 import { QuotationInvoiceModal } from "../quotation-invoice-modal";
 
 interface RmaStatusTabProps {
@@ -96,18 +94,8 @@ export function RmaStatusTab({ data, selectedProduct, onOpenModal, textModalCont
                     <ShipInInfo shippingInfo={selectedProduct.shipInInfo} />
                 </div>
 
-                <div id="section-quotation" className="scroll-mt-32 space-y-2">
-                    <RepairQuotation product={selectedProduct} />
-                    <div className="flex justify-end">
-                        <Button
-                            variant="outline"
-                            className="text-primary font-bold flex items-center border-heavy"
-                            onClick={handleOpenQuotation}
-                        >
-                            <ExternalLink className="h-4 w-4 mr-2" />
-                            Open Quotation Details
-                        </Button>
-                    </div>
+                <div id="section-quotation" className="scroll-mt-32">
+                    <RepairQuotation product={selectedProduct} onOpenDetails={handleOpenQuotation} />
                 </div>
 
                 <div id="section-kbo" className="scroll-mt-32">
