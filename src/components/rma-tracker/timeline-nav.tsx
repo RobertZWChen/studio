@@ -9,7 +9,7 @@ const steps = [
   { id: "section-claim-code", label: "Claim Code" },
   { id: "section-ship-in", label: "Ship In" },
   { id: "section-quotation", label: "Quotation" },
-  { id: "section-kbo", label: "Kbo" },
+  { id: "section-kbo", label: "KBO" },
   { id: "section-repair-detail", label: "Repair Detail" },
   { id: "section-final-test", label: "Final Test" },
   { id: "section-ship-out", label: "Ship Out" },
