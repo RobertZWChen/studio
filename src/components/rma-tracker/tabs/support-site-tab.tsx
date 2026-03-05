@@ -18,7 +18,6 @@ interface SupportSiteTabProps {
 
 export function SupportSiteTab({ rmaData, selectedProduct, onOpenModal, textModalContent }: SupportSiteTabProps) {
   // Mocking the list based on existing data for demonstration of "multiple records" logic
-  // In a full implementation, this would map over a specific array from rmaData
   const records = [
     {
       item: "1",
@@ -61,7 +60,7 @@ export function SupportSiteTab({ rmaData, selectedProduct, onOpenModal, textModa
                   >
                     <AccordionTrigger className="hover:no-underline p-0 group">
                       <div className="flex flex-col lg:flex-row w-full text-left">
-                        {/* Summary Header: Key information visible at a glance */}
+                        {/* Summary Header: Product & Date Info (Always Visible) */}
                         <div className="grid grid-cols-1 md:grid-cols-12 gap-4 p-4 w-full items-center">
                           
                           {/* 1. Identifiers (Left Section) */}
@@ -79,60 +78,43 @@ export function SupportSiteTab({ rmaData, selectedProduct, onOpenModal, textModa
                             </div>
                           </div>
 
-                          {/* 2. Repair Status (Middle Section) */}
+                          {/* 2. Product Model */}
                           <div className="md:col-span-3 border-l-0 md:border-l border-border/50 md:pl-4">
-                            <Label className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider block mb-1">
-                              Repair Status
+                            <Label className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider block mb-1 flex items-center gap-1">
+                              <Package className="h-3 w-3 text-primary" /> Product Model
                             </Label>
-                            <div 
-                              className="text-sm font-medium line-clamp-2 text-foreground group-hover:text-primary transition-colors cursor-help" 
-                              title={record.repairStatus}
-                              onClick={(e) => handleOpenDetailModal(e, "Repair Status", record.repairStatus)}
-                            >
-                              {record.repairStatus}
+                            <div className="text-sm font-bold text-foreground line-clamp-2" title={record.product}>
+                              {record.product}
                             </div>
                           </div>
 
-                          {/* 3. Logistics (Right Sections) */}
+                          {/* 3. Receive Date */}
                           <div className="md:col-span-2 border-l-0 md:border-l border-border/50 md:pl-4">
                             <Label className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider block mb-1 flex items-center gap-1">
-                              <Truck className="h-3 w-3" /> Forwarder
+                              <CalendarDays className="h-3 w-3 text-primary" /> Receive Date
                             </Label>
-                            <div className="space-y-0.5">
-                              <div className="text-[11px] font-medium text-foreground whitespace-nowrap">
-                                <span className="text-muted-foreground">IN:</span> {record.forwarderIn}
-                              </div>
-                              <div className="text-[11px] font-medium text-foreground whitespace-nowrap">
-                                <span className="text-muted-foreground">OUT:</span> {record.forwarderOut}
-                              </div>
+                            <div className="text-sm font-bold text-foreground">
+                              {record.receiveDate}
                             </div>
                           </div>
 
+                          {/* 4. Estimated Complete Date */}
                           <div className="md:col-span-2 border-l-0 md:border-l border-border/50 md:pl-4">
                             <Label className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider block mb-1 flex items-center gap-1">
-                              <Hash className="h-3 w-3" /> Tracking
+                              <CalendarDays className="h-3 w-3 text-accent" /> Estimated Complete Date
                             </Label>
-                            <div className="space-y-0.5">
-                              <div className="text-[11px] font-medium text-primary hover:underline cursor-pointer truncate" title={record.trackingIn}>
-                                <span className="text-muted-foreground">IN:</span> {record.trackingIn}
-                              </div>
-                              <div className="text-[11px] font-medium text-primary hover:underline cursor-pointer truncate" title={record.trackingOut}>
-                                <span className="text-muted-foreground">OUT:</span> {record.trackingOut}
-                              </div>
+                            <div className="text-sm font-bold text-foreground">
+                              {record.estimatedCompleteDate}
                             </div>
                           </div>
 
-                          {/* 4. Memo (Far Right) */}
+                          {/* 5. Complete Date */}
                           <div className="md:col-span-2 border-l-0 md:border-l border-border/50 md:pl-4">
                             <Label className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider block mb-1 flex items-center gap-1">
-                              <ClipboardList className="h-3 w-3" /> Memo
+                              <CalendarDays className="h-3 w-3 text-primary" /> Complete Date
                             </Label>
-                            <div 
-                              className="text-[11px] font-medium line-clamp-2 text-foreground/80 italic cursor-help" 
-                              title={record.memo}
-                              onClick={(e) => handleOpenDetailModal(e, "Memo", record.memo)}
-                            >
-                              {record.memo}
+                            <div className="text-sm font-bold text-foreground">
+                              {record.completeDate}
                             </div>
                           </div>
                         </div>
@@ -147,43 +129,61 @@ export function SupportSiteTab({ rmaData, selectedProduct, onOpenModal, textModa
                         </div>
                         
                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                          {/* Product Info */}
-                          <div className="bg-card p-4 rounded-xl border border-border/50 shadow-sm transition-transform hover:scale-[1.02]">
+                          {/* Repair Status */}
+                          <div className="bg-card p-4 rounded-xl border border-border/50 shadow-sm transition-transform hover:scale-[1.01]">
+                            <Label className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest block mb-2">
+                              Repair Status
+                            </Label>
+                            <div 
+                              className="text-sm font-medium line-clamp-2 text-foreground hover:text-primary transition-colors cursor-help" 
+                              title={record.repairStatus}
+                              onClick={(e) => handleOpenDetailModal(e, "Repair Status", record.repairStatus)}
+                            >
+                              {record.repairStatus}
+                            </div>
+                          </div>
+
+                          {/* Logistics - Forwarder */}
+                          <div className="bg-card p-4 rounded-xl border border-border/50 shadow-sm transition-transform hover:scale-[1.01]">
                             <Label className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest block mb-2 flex items-center gap-1">
-                              <Package className="h-3 w-3 text-primary" /> Product Model
+                              <Truck className="h-3 w-3 text-primary" /> Forwarder
                             </Label>
-                            <div className="text-sm font-bold text-foreground break-words leading-tight">
-                              {record.product}
+                            <div className="space-y-1">
+                              <div className="text-xs font-medium text-foreground">
+                                <span className="text-muted-foreground mr-1">IN:</span> {record.forwarderIn}
+                              </div>
+                              <div className="text-xs font-medium text-foreground">
+                                <span className="text-muted-foreground mr-1">OUT:</span> {record.forwarderOut}
+                              </div>
                             </div>
                           </div>
 
-                          {/* Receive Date */}
-                          <div className="bg-card p-4 rounded-xl border border-border/50 shadow-sm transition-transform hover:scale-[1.02]">
+                          {/* Logistics - Tracking No */}
+                          <div className="bg-card p-4 rounded-xl border border-border/50 shadow-sm transition-transform hover:scale-[1.01]">
                             <Label className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest block mb-2 flex items-center gap-1">
-                              <CalendarDays className="h-3 w-3 text-primary" /> Receive Date
+                              <Hash className="h-3 w-3 text-primary" /> Tracking No.
                             </Label>
-                            <div className="text-sm font-bold text-foreground">
-                              {record.receiveDate}
+                            <div className="space-y-1">
+                              <div className="text-xs font-medium text-primary hover:underline cursor-pointer truncate" title={record.trackingIn}>
+                                <span className="text-muted-foreground mr-1">IN:</span> {record.trackingIn}
+                              </div>
+                              <div className="text-xs font-medium text-primary hover:underline cursor-pointer truncate" title={record.trackingOut}>
+                                <span className="text-muted-foreground mr-1">OUT:</span> {record.trackingOut}
+                              </div>
                             </div>
                           </div>
 
-                          {/* Estimated Completion */}
-                          <div className="bg-card p-4 rounded-xl border border-border/50 shadow-sm transition-transform hover:scale-[1.02]">
-                            <Label className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest block mb-2 flex items-center gap-1 text-accent">
-                              <CalendarDays className="h-3 w-3" /> Estimated Completion
+                          {/* Memo */}
+                          <div className="bg-card p-4 rounded-xl border border-border/50 shadow-sm transition-transform hover:scale-[1.01]">
+                            <Label className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest block mb-2 flex items-center gap-1">
+                              <ClipboardList className="h-3 w-3 text-primary" /> Memo
                             </Label>
-                            <div className="text-sm font-bold text-foreground">
-                              {record.estimatedCompleteDate}
-                            </div>
-                          </div>
-
-                          {/* Complete Date */}
-                          <div className="bg-card p-4 rounded-xl border border-border/50 shadow-sm transition-transform hover:scale-[1.02]">
-                            <Label className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest block mb-2 flex items-center gap-1 text-primary">
-                              <CalendarDays className="h-3 w-3" /> Final Ship Date
-                            </Label>
-                            <div className="text-sm font-bold text-foreground">
-                              {record.completeDate}
+                            <div 
+                              className="text-xs font-medium line-clamp-2 text-foreground/80 italic cursor-help" 
+                              title={record.memo}
+                              onClick={(e) => handleOpenDetailModal(e, "Memo", record.memo)}
+                            >
+                              {record.memo}
                             </div>
                           </div>
                         </div>
