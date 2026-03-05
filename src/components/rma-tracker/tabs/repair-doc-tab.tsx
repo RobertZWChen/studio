@@ -27,7 +27,7 @@ export function RepairDocTab({ selectedProduct }: RepairDocTabProps) {
   return (
     <main className="flex-1 min-w-0 overflow-hidden flex flex-col">
       <ScrollArea className="flex-1 w-full">
-        <div className="p-4 space-y-4 w-full min-w-0">
+        <div className="p-4 space-y-4 w-full min-w-0 overflow-hidden">
           {/* Repair Report Box */}
           <GroupBox title="Repair Report">
               <div className="p-6 text-center">
@@ -43,12 +43,12 @@ export function RepairDocTab({ selectedProduct }: RepairDocTabProps) {
 
           {/* Attachment List Box */}
           <GroupBox title="Attachment List" contentClassName="p-0" collapsible={true} className="text-black">
-            <ScrollArea className="h-60 w-full">
-              <Table className="table-fixed w-full border-collapse min-w-[1000px]">
+            <ScrollArea className="h-60 w-full border-t border-b border-black">
+              <Table className={cn("table-fixed w-full caption-bottom text-sm min-w-[1000px] border-collapse")}>
                 <TableHeader className="bg-muted sticky top-0 z-10">
-                  <TableRow className="border-b border-black hover:bg-muted">
+                  <TableRow className="border-b-2 border-black hover:bg-muted">
                     {attachmentHeaders.map((header) => (
-                      <TableHead key={header} className="text-center font-bold h-10 px-2 text-xs text-black">
+                      <TableHead key={header} className="text-center font-bold h-10 px-2 text-xs border-none text-black">
                         {header}
                       </TableHead>
                     ))}
@@ -89,12 +89,12 @@ export function RepairDocTab({ selectedProduct }: RepairDocTabProps) {
 
           {/* On Site History Box */}
           <GroupBox title="On Site History" contentClassName="p-0" collapsible={true} className="text-black">
-            <ScrollArea className="h-60 w-full">
-              <Table className="table-fixed w-full border-collapse min-w-[2400px]">
+            <ScrollArea className="h-60 w-full border-t border-b border-black">
+              <Table className={cn("table-fixed w-full caption-bottom text-sm min-w-[2400px] border-collapse")}>
                 <TableHeader className="bg-muted sticky top-0 z-10">
-                  <TableRow className="border-b border-black hover:bg-muted">
+                  <TableRow className="border-b-2 border-black hover:bg-muted">
                     {onSiteHeaders.map((header) => (
-                      <TableHead key={header} className="text-center font-bold h-10 px-2 text-xs text-black">
+                      <TableHead key={header} className="text-center font-bold h-10 px-2 text-xs border-none text-black">
                         {header}
                       </TableHead>
                     ))}
