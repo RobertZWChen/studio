@@ -46,45 +46,66 @@ const maskSn = (sn: string) => {
 export function SupportSiteTab({ rmaData, selectedProduct }: SupportSiteTabProps) {
   const receiveDate = formatReceiveDate(rmaData);
 
+  const cellBoxClass = "flex flex-col justify-center px-3 py-1 min-h-[32px] bg-card border border-muted rounded-md text-sm text-black w-full";
+  const headerClass = "text-center font-bold h-10 px-2 text-xs text-black";
+
   return (
     <ScrollArea className="h-full">
       <div className="p-4">
         <GroupBox title="Support Site View" contentClassName="p-0">
             <div className="border-t">
-              <Table>
-                  <TableHeader>
-                      <TableRow>
-                          <TableHead>Item</TableHead>
-                          <TableHead>RMA No.</TableHead>
-                          <TableHead>Serial Number</TableHead>
-                          <TableHead>Product</TableHead>
-                          <TableHead>Receive Date</TableHead>
-                          <TableHead>Complete Date</TableHead>
-                          <TableHead>Repair Status</TableHead>
-                          <TableHead>Forwarder</TableHead>
-                          <TableHead>Tracking No.</TableHead>
+              <Table className="border-collapse">
+                  <TableHeader className="bg-muted">
+                      <TableRow className="border-b border-black hover:bg-muted">
+                          <TableHead className={headerClass}>Item</TableHead>
+                          <TableHead className={headerClass}>RMA No.</TableHead>
+                          <TableHead className={headerClass}>Serial Number</TableHead>
+                          <TableHead className={headerClass}>Product</TableHead>
+                          <TableHead className={headerClass}>Receive Date</TableHead>
+                          <TableHead className={headerClass}>Complete Date</TableHead>
+                          <TableHead className={headerClass}>Repair Status</TableHead>
+                          <TableHead className={headerClass}>Forwarder</TableHead>
+                          <TableHead className={headerClass}>Tracking No.</TableHead>
                       </TableRow>
                   </TableHeader>
                   <TableBody>
                       {selectedProduct && (
-                          <TableRow key={selectedProduct.id}>
-                              <TableCell>1</TableCell>
-                              <TableCell>{rmaData.rmaInfo.rmaNo}</TableCell>
-                              <TableCell>{maskSn(selectedProduct.sn)}</TableCell>
-                              <TableCell>
+                          <TableRow key={selectedProduct.id} className="border-b border-muted-foreground/20 hover:bg-muted/30">
+                              <TableCell className="p-1 border-none">
+                                <div className={cellBoxClass}>1</div>
+                              </TableCell>
+                              <TableCell className="p-1 border-none">
+                                <div className={cellBoxClass}>{rmaData.rmaInfo.rmaNo}</div>
+                              </TableCell>
+                              <TableCell className="p-1 border-none">
+                                <div className={cellBoxClass}>{maskSn(selectedProduct.sn)}</div>
+                              </TableCell>
+                              <TableCell className="p-1 border-none">
+                                <div className={cellBoxClass}>
                                   <div>[Gaming NB]</div>
                                   <div>{selectedProduct.model}</div>
+                                </div>
                               </TableCell>
-                              <TableCell>{receiveDate}</TableCell>
-                              <TableCell>{formatCompleteDate(selectedProduct)}</TableCell>
-                              <TableCell>{getRepairStatusText(selectedProduct.status)}</TableCell>
-                              <TableCell>
-                                <div>IN: {selectedProduct.shipInInfo.forwarder}</div>
-                                {selectedProduct.status === 'CLOSED' && <div>OUT: {selectedProduct.shipOutInfo.forwarder}</div>}
+                              <TableCell className="p-1 border-none">
+                                <div className={cellBoxClass}>{receiveDate}</div>
                               </TableCell>
-                              <TableCell>
-                                <div>IN: {selectedProduct.shipInInfo.trackingNo}</div>
-                                {selectedProduct.status === 'CLOSED' && <div>OUT: {selectedProduct.shipOutInfo.trackingNo}</div>}
+                              <TableCell className="p-1 border-none">
+                                <div className={cellBoxClass}>{formatCompleteDate(selectedProduct)}</div>
+                              </TableCell>
+                              <TableCell className="p-1 border-none">
+                                <div className={cellBoxClass}>{getRepairStatusText(selectedProduct.status)}</div>
+                              </TableCell>
+                              <TableCell className="p-1 border-none">
+                                <div className={cellBoxClass}>
+                                  <div>IN: {selectedProduct.shipInInfo.forwarder}</div>
+                                  {selectedProduct.status === 'CLOSED' && <div>OUT: {selectedProduct.shipOutInfo.forwarder}</div>}
+                                </div>
+                              </TableCell>
+                              <TableCell className="p-1 border-none">
+                                <div className={cellBoxClass}>
+                                  <div>IN: {selectedProduct.shipInInfo.trackingNo}</div>
+                                  {selectedProduct.status === 'CLOSED' && <div>OUT: {selectedProduct.shipOutInfo.trackingNo}</div>}
+                                </div>
                               </TableCell>
                           </TableRow>
                       )}
