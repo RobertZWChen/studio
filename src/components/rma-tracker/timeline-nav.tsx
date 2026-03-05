@@ -4,12 +4,12 @@
 import { cn } from "@/lib/utils";
 
 const steps = [
-  { id: "section-rma-info", label: "RMA Info" },
+  { id: "section-rma-info", label: "Rma Info" },
   { id: "section-repair-info", label: "Repair Info" },
   { id: "section-claim-code", label: "Claim Code" },
   { id: "section-ship-in", label: "Ship In" },
   { id: "section-quotation", label: "Quotation" },
-  { id: "section-kbo", label: "KBO" },
+  { id: "section-kbo", label: "Kbo" },
   { id: "section-repair-detail", label: "Repair Detail" },
   { id: "section-final-test", label: "Final Test" },
   { id: "section-ship-out", label: "Ship Out" },
@@ -54,7 +54,7 @@ export function TimelineNav() {
 
             {/* Label centered under circle */}
             <div className="mt-2 px-1">
-              <span className="text-[9px] font-bold text-center text-muted-foreground uppercase tracking-tighter leading-tight block max-w-[65px] group-hover:text-primary transition-colors">
+              <span className="text-[9px] font-bold text-center text-muted-foreground tracking-tighter leading-tight block max-w-[65px] group-hover:text-primary transition-colors">
                 {step.label}
               </span>
             </div>
