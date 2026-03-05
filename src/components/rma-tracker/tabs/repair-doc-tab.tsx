@@ -108,25 +108,25 @@ export function RepairDocTab({ selectedProduct }: RepairDocTabProps) {
         {/* On Site History Box */}
         <GroupBox title="On Site History" contentClassName="p-0" collapsible={true} className="text-black w-full max-w-full min-w-0 overflow-hidden">
           {/* History Summary Section */}
-          <div className="p-4 space-y-4 bg-card border-b border-black">
+          <div className="p-3 space-y-3 bg-card border-b border-black">
             <div className="flex items-center gap-2">
               <div className="w-1.5 h-4 bg-primary rounded-full" />
               <h4 className="text-sm font-bold text-foreground">Summary</h4>
             </div>
             
             {/* Metric Cards Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
               {[
                 { label: "Contact Times", value: contactTimes },
                 { label: "Appointment Times", value: appointmentTimes },
                 { label: "On Site Times", value: onSiteTimes },
                 { label: "Arrive Times", value: arriveTimes },
               ].map((metric) => (
-                <div key={metric.label} className="bg-muted/30 border border-border/50 rounded-xl p-4 shadow-sm hover:shadow-md transition-all duration-200">
-                  <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest mb-1">
+                <div key={metric.label} className="bg-muted/30 border border-border/50 rounded-lg py-3 px-[14px] shadow-sm hover:shadow-md transition-all duration-200 min-h-[72px] flex flex-col justify-center">
+                  <p className="text-[10px] font-bold text-muted-foreground mb-0.5">
                     {metric.label}
                   </p>
-                  <p className="text-2xl font-bold text-primary">
+                  <p className="text-xl font-bold text-primary leading-none">
                     {metric.value}
                   </p>
                 </div>
@@ -134,16 +134,16 @@ export function RepairDocTab({ selectedProduct }: RepairDocTabProps) {
             </div>
 
             {/* Info Rows */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div className="bg-muted/10 rounded-lg p-3 border-l-4 border-primary/40 shadow-sm">
-                <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest mb-1">Engineer</p>
-                <p className={cn("text-sm font-bold", engineer === "-" ? "text-muted-foreground/60" : "text-foreground")}>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <div className="bg-muted/10 rounded-lg py-2 px-[14px] border-l-4 border-primary/40 shadow-sm min-h-[56px] flex flex-col justify-center">
+                <p className="text-[10px] font-bold text-muted-foreground mb-0.5">Engineer</p>
+                <p className={cn("text-sm font-bold leading-tight", engineer === "-" ? "text-muted-foreground/60" : "text-foreground")}>
                   {engineer}
                 </p>
               </div>
-              <div className="bg-muted/10 rounded-lg p-3 border-l-4 border-accent/40 shadow-sm">
-                <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest mb-1">Stop Reason</p>
-                <p className={cn("text-sm font-medium italic", stopReason === "-" ? "text-muted-foreground/60" : "text-foreground")}>
+              <div className="bg-muted/10 rounded-lg py-2 px-[14px] border-l-4 border-accent/40 shadow-sm min-h-[56px] flex flex-col justify-center">
+                <p className="text-[10px] font-bold text-muted-foreground mb-0.5">Stop Reason</p>
+                <p className={cn("text-sm font-medium italic leading-tight", stopReason === "-" ? "text-muted-foreground/60" : "text-foreground")}>
                   {stopReason}
                 </p>
               </div>
