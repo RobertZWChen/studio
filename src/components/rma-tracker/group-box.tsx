@@ -18,15 +18,15 @@ interface GroupBoxProps {
 export function GroupBox({ title, children, className, contentClassName, collapsible = false, defaultOpen = true }: GroupBoxProps) {
   const [isOpen, setIsOpen] = useState(defaultOpen);
 
-  const headerStyles = "relative w-full bg-muted py-2 font-bold rounded-t-md text-black border-b border-black text-center text-lg";
+  const headerStyles = "relative w-full bg-muted py-2 font-bold rounded-t-md text-black border-b border-black text-center text-lg shrink-0";
 
   if (!collapsible) {
     return (
-      <div className={cn("border-heavy rounded-lg bg-card shadow", className)}>
+      <div className={cn("border-heavy rounded-lg bg-card shadow w-full max-w-full min-w-0 overflow-hidden flex flex-col", className)}>
         <div className={headerStyles}>
           {title}
         </div>
-        <div className={cn("p-4", contentClassName)}>
+        <div className={cn("p-4 w-full max-w-full min-w-0 overflow-hidden", contentClassName)}>
           {children}
         </div>
       </div>
@@ -34,17 +34,17 @@ export function GroupBox({ title, children, className, contentClassName, collaps
   }
 
   return (
-    <Collapsible open={isOpen} onOpenChange={setIsOpen} className={cn("border-heavy rounded-lg bg-card shadow", className)}>
+    <Collapsible open={isOpen} onOpenChange={setIsOpen} className={cn("border-heavy rounded-lg bg-card shadow w-full max-w-full min-w-0 overflow-hidden flex flex-col", className)}>
         <CollapsibleTrigger asChild>
-            <div role="button" className={cn("flex items-center justify-center cursor-pointer", headerStyles)}>
+            <div role="button" className={cn("flex items-center justify-center cursor-pointer shrink-0", headerStyles)}>
                 {title}
                 <div className="absolute right-2 flex items-center">
                     {isOpen ? <ChevronUp className="h-5 w-5" /> : <ChevronDown className="h-5 w-5" />}
                 </div>
             </div>
         </CollapsibleTrigger>
-      <CollapsibleContent>
-        <div className={cn("p-4", contentClassName)}>
+      <CollapsibleContent className="w-full max-w-full min-w-0 overflow-hidden">
+        <div className={cn("p-4 w-full max-w-full min-w-0 overflow-hidden", contentClassName)}>
             {children}
         </div>
       </CollapsibleContent>
