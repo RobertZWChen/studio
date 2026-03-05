@@ -43,7 +43,7 @@ export function BusinessLogTab({ selectedProduct, onOpenModal, textModalContent 
             collapsible={true} 
             className="text-black w-full max-w-full min-w-0 overflow-hidden"
           >
-            <ScrollArea className="h-72 w-full border-t border-b border-black">
+            <ScrollArea className="h-[700px] w-full border-t border-b border-black">
               <Table className={cn("table-fixed w-full caption-bottom text-sm min-w-[1400px] border-collapse")}>
                 <TableHeader className="bg-muted">
                   <TableRow className="hover:bg-muted border-b-2 border-black">
