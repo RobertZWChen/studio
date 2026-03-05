@@ -1,8 +1,10 @@
+
 "use client";
 
 import { GroupBox } from "../group-box";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { ScrollArea } from "@/components/ui/scroll-area";
+import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area";
+import { Input } from "@/components/ui/input";
 import type { Product, RmaData } from "@/lib/rma-data";
 import { format } from "date-fns";
 import { cn } from "@/lib/utils";
@@ -47,81 +49,84 @@ const maskSn = (sn: string) => {
 export function SupportSiteTab({ rmaData, selectedProduct }: SupportSiteTabProps) {
   const receiveDate = formatReceiveDate(rmaData);
 
-  // Base styles for the input-like cell box
-  const baseBoxClass = "flex w-full bg-card border border-muted rounded-md text-sm text-black px-3 py-1 box-border";
-  
-  // Specific styles for different column types
-  const standardCellClass = cn(baseBoxClass, "h-10 items-center overflow-x-auto whitespace-nowrap");
-  const multiLineCellClass = cn(baseBoxClass, "h-12 flex-col justify-center overflow-y-auto whitespace-normal");
-  const repairStatusCellClass = cn(baseBoxClass, "flex-col justify-start max-h-[80px] min-h-[40px] overflow-y-auto whitespace-normal py-2");
+  const headers = [
+    "Item",
+    "RMA No.",
+    "Serial Number",
+    "Product",
+    "Receive Date",
+    "Complete Date",
+    "Repair Status",
+    "Forwarder",
+    "Tracking No."
+  ];
 
-  const headerClass = "text-center font-bold h-10 px-2 text-xs text-black sticky top-0 bg-muted z-10";
+  // Common style for input-like boxes that match Repair Detail List
+  const cellInputClass = "text-left bg-card h-8 border-muted text-black";
+  const multiLineCellClass = "flex flex-col justify-center px-3 py-1 bg-card border border-muted rounded-md text-sm text-black min-h-8";
 
   return (
-    <ScrollArea className="h-full">
-      <div className="p-4">
-        <GroupBox title="Support Site View" contentClassName="p-0">
-            <div className="border-t">
-              <Table className="border-collapse table-fixed w-full">
-                  <TableHeader className="bg-muted">
-                      <TableRow className="border-b border-black hover:bg-muted">
-                          <TableHead className={cn(headerClass, "w-16")}>Item</TableHead>
-                          <TableHead className={cn(headerClass, "w-32")}>RMA No.</TableHead>
-                          <TableHead className={cn(headerClass, "w-48")}>Serial Number</TableHead>
-                          <TableHead className={cn(headerClass, "w-48")}>Product</TableHead>
-                          <TableHead className={cn(headerClass, "w-32")}>Receive Date</TableHead>
-                          <TableHead className={cn(headerClass, "w-32")}>Complete Date</TableHead>
-                          <TableHead className={cn(headerClass, "w-64")}>Repair Status</TableHead>
-                          <TableHead className={cn(headerClass, "w-48")}>Forwarder</TableHead>
-                          <TableHead className={cn(headerClass, "w-48")}>Tracking No.</TableHead>
-                      </TableRow>
-                  </TableHeader>
-                  <TableBody>
-                      {selectedProduct && (
-                          <TableRow key={selectedProduct.id} className="border-b border-muted-foreground/20 hover:bg-muted/30">
-                              <TableCell className="p-1 border-none align-top">
-                                <div className={standardCellClass} title="1">1</div>
-                              </TableCell>
-                              <TableCell className="p-1 border-none align-top">
-                                <div className={standardCellClass} title={rmaData.rmaInfo.rmaNo}>{rmaData.rmaInfo.rmaNo}</div>
-                              </TableCell>
-                              <TableCell className="p-1 border-none align-top">
-                                <div className={standardCellClass} title={selectedProduct.sn}>{maskSn(selectedProduct.sn)}</div>
-                              </TableCell>
-                              <TableCell className="p-1 border-none align-top">
-                                <div className={multiLineCellClass}>
-                                  <div className="font-bold">[Gaming NB]</div>
-                                  <div className="truncate">{selectedProduct.model}</div>
-                                </div>
-                              </TableCell>
-                              <TableCell className="p-1 border-none align-top">
-                                <div className={standardCellClass} title={receiveDate}>{receiveDate}</div>
-                              </TableCell>
-                              <TableCell className="p-1 border-none align-top">
-                                <div className={standardCellClass} title={formatCompleteDate(selectedProduct)}>{formatCompleteDate(selectedProduct)}</div>
-                              </TableCell>
-                              <TableCell className="p-1 border-none align-top">
-                                <div className={repairStatusCellClass}>
-                                  {getRepairStatusText(selectedProduct.status)}
-                                </div>
-                              </TableCell>
-                              <TableCell className="p-1 border-none align-top">
-                                <div className={multiLineCellClass}>
-                                  <div className="truncate">IN: {selectedProduct.shipInInfo.forwarder}</div>
-                                  {selectedProduct.status === 'CLOSED' && <div className="truncate">OUT: {selectedProduct.shipOutInfo.forwarder}</div>}
-                                </div>
-                              </TableCell>
-                              <TableCell className="p-1 border-none align-top">
-                                <div className={multiLineCellClass}>
-                                  <div className="truncate">IN: {selectedProduct.shipInInfo.trackingNo}</div>
-                                  {selectedProduct.status === 'CLOSED' && <div className="truncate">OUT: {selectedProduct.shipOutInfo.trackingNo}</div>}
-                                </div>
-                              </TableCell>
-                          </TableRow>
-                      )}
-                  </TableBody>
-              </Table>
-            </div>
+    <ScrollArea className="h-full w-full">
+      <div className="p-4 w-full max-w-full min-w-0 overflow-hidden">
+        <GroupBox title="Support Site View" contentClassName="p-0" collapsible={true} className="text-black">
+          <ScrollArea className="h-72 w-full border-t border-b border-black">
+            <Table className={cn("table-fixed w-full caption-bottom text-sm min-w-[1800px] border-collapse")}>
+              <TableHeader className="sticky top-0 z-10 bg-muted">
+                <TableRow className="hover:bg-muted border-b-2 border-black">
+                  {headers.map((header) => (
+                    <TableHead key={header} className="text-center font-bold h-10 px-2 text-xs border-none text-black">
+                      {header}
+                    </TableHead>
+                  ))}
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {selectedProduct && (
+                  <TableRow className="border-b border-muted-foreground/20 hover:bg-muted/30">
+                    <TableCell className="p-1 border-none">
+                      <Input readOnly value="1" className={cellInputClass} />
+                    </TableCell>
+                    <TableCell className="p-1 border-none">
+                      <Input readOnly value={rmaData.rmaInfo.rmaNo} className={cellInputClass} title={rmaData.rmaInfo.rmaNo} />
+                    </TableCell>
+                    <TableCell className="p-1 border-none">
+                      <Input readOnly value={maskSn(selectedProduct.sn)} className={cellInputClass} title={selectedProduct.sn} />
+                    </TableCell>
+                    <TableCell className="p-1 border-none">
+                      <div className={cn(multiLineCellClass, "h-12")}>
+                        <div className="font-bold text-[10px] leading-tight text-primary">[Gaming NB]</div>
+                        <div className="truncate text-xs">{selectedProduct.model}</div>
+                      </div>
+                    </TableCell>
+                    <TableCell className="p-1 border-none">
+                      <Input readOnly value={receiveDate} className={cellInputClass} />
+                    </TableCell>
+                    <TableCell className="p-1 border-none">
+                      <Input readOnly value={formatCompleteDate(selectedProduct)} className={cellInputClass} />
+                    </TableCell>
+                    <TableCell className="p-1 border-none">
+                      <div className={cn(multiLineCellClass, "h-12 overflow-y-auto whitespace-normal py-1 text-xs leading-tight")}>
+                        {getRepairStatusText(selectedProduct.status)}
+                      </div>
+                    </TableCell>
+                    <TableCell className="p-1 border-none">
+                      <div className={cn(multiLineCellClass, "h-12 text-[10px] leading-tight")}>
+                        <div className="truncate font-medium">IN: {selectedProduct.shipInInfo.forwarder}</div>
+                        {selectedProduct.status === 'CLOSED' && <div className="truncate font-medium">OUT: {selectedProduct.shipOutInfo.forwarder}</div>}
+                      </div>
+                    </TableCell>
+                    <TableCell className="p-1 border-none">
+                      <div className={cn(multiLineCellClass, "h-12 text-[10px] leading-tight")}>
+                        <div className="truncate font-medium">IN: {selectedProduct.shipInInfo.trackingNo}</div>
+                        {selectedProduct.status === 'CLOSED' && <div className="truncate font-medium">OUT: {selectedProduct.shipOutInfo.trackingNo}</div>}
+                      </div>
+                    </TableCell>
+                  </TableRow>
+                )}
+              </TableBody>
+            </Table>
+            <ScrollBar orientation="horizontal" />
+          </ScrollArea>
         </GroupBox>
       </div>
     </ScrollArea>
