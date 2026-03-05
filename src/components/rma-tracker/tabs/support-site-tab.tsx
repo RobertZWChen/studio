@@ -15,7 +15,7 @@ interface SupportSiteTabProps {
 }
 
 export function SupportSiteTab({ rmaData, selectedProduct, onOpenModal, textModalContent }: SupportSiteTabProps) {
-  // 定義平均化的欄位寬度，新增 Estimated Complete Date
+  // Define averaged column widths
   const columns = [
     { label: "Item", width: "w-16" },
     { label: "RMA No.", width: "w-36" },
@@ -30,11 +30,11 @@ export function SupportSiteTab({ rmaData, selectedProduct, onOpenModal, textModa
     { label: "Memo", width: "w-64" }
   ];
 
-  // 標準單行輸入框樣式：支援內部滑鼠橫向捲動
-  const cellInputClass = "text-left bg-card h-8 border-muted text-black overflow-x-auto whitespace-nowrap w-full";
+  // Standard single-line input style with internal mouse scroll support and no visible scrollbar
+  const cellInputClass = "text-left bg-card h-8 border-muted text-black overflow-x-auto whitespace-nowrap w-full [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden";
   
-  // 多行資訊樣式 (用於 Forwarder 與 Tracking No.)
-  const multiLineCellClass = "flex flex-col justify-center px-3 py-1 bg-card border border-muted rounded-md text-black h-12 text-[10px] leading-tight w-full overflow-hidden";
+  // Multi-line cell style for Forwarder and Tracking No.
+  const multiLineCellClass = "flex flex-col justify-center px-3 py-1 bg-card border border-muted rounded-md text-black h-12 text-[10px] leading-tight w-full overflow-hidden shrink-0";
 
   const repairStatusValue = "Thanks for your inquiry! The repair process has completed and your product has been shipped";
   const memoValue = "Original S/N: T6YVMX00N619BF7";
@@ -49,9 +49,8 @@ export function SupportSiteTab({ rmaData, selectedProduct, onOpenModal, textModa
             collapsible={false} 
             className="text-black w-full max-w-full min-w-0 overflow-hidden shadow-md"
           >
-            {/* 使用 ScrollArea 提供底部左右移動條 */}
+            {/* ScrollArea provides the horizontal scrollbar at the bottom */}
             <ScrollArea className="h-80 w-full border-t border-b border-black ssv-scroll-x">
-              {/* 設定 min-w 確保當欄位總和超過框框時出現捲軸 */}
               <Table className={cn("table-fixed w-full caption-bottom text-sm min-w-[1600px] border-collapse ssv-table")}>
                 <TableHeader className="sticky top-0 z-10 bg-muted">
                   <TableRow className="hover:bg-muted border-b-2 border-black">
@@ -86,34 +85,34 @@ export function SupportSiteTab({ rmaData, selectedProduct, onOpenModal, textModa
                       <Input readOnly value="2025/9/12  07:31:00" className={cellInputClass} />
                     </TableCell>
                     <TableCell className="p-1 border-none">
-                      <Input 
-                          readOnly 
-                          value={repairStatusValue} 
+                      <div 
                           onClick={() => onOpenModal("Repair Status", textModalContent(repairStatusValue))}
-                          className={cn(cellInputClass, "cursor-pointer hover:bg-muted/30")} 
+                          className={cn(cellInputClass, "cursor-pointer hover:bg-muted/30 flex items-center px-3 border rounded-md")} 
                           title={repairStatusValue}
-                      />
+                      >
+                        {repairStatusValue}
+                      </div>
                     </TableCell>
                     <TableCell className="p-1 border-none">
                       <div className={multiLineCellClass}>
                         <div className="truncate font-bold">IN: FEDEX_US</div>
-                        <div className="truncate font-bold">OUT: FEDEX_US</div>
+                        <div className="truncate font-bold mt-0.5">OUT: FEDEX_US</div>
                       </div>
                     </TableCell>
                     <TableCell className="p-1 border-none">
                       <div className={multiLineCellClass}>
                         <div className="truncate font-bold">IN: 791905862250</div>
-                        <div className="truncate font-bold">OUT: 884310251916</div>
+                        <div className="truncate font-bold mt-0.5">OUT: 884310251916</div>
                       </div>
                     </TableCell>
                     <TableCell className="p-1 border-none">
-                      <Input 
-                          readOnly 
-                          value={memoValue} 
+                      <div 
                           onClick={() => onOpenModal("Memo", textModalContent(memoValue))}
-                          className={cn(cellInputClass, "cursor-pointer hover:bg-muted/30")} 
+                          className={cn(cellInputClass, "cursor-pointer hover:bg-muted/30 flex items-center px-3 border rounded-md")} 
                           title={memoValue}
-                      />
+                      >
+                        {memoValue}
+                      </div>
                     </TableCell>
                   </TableRow>
                 </TableBody>
