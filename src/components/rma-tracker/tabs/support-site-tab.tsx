@@ -28,23 +28,25 @@ export function SupportSiteTab({ rmaData, selectedProduct }: SupportSiteTabProps
   ];
 
   // Common style for input-like boxes that match Repair Detail List
-  const cellInputClass = "text-left bg-card h-8 border-muted text-black truncate w-full";
-  const multiLineCellClass = "flex flex-col justify-center px-3 py-1 bg-card border border-muted rounded-md text-black h-12 text-[10px] leading-tight w-full";
+  // PART 4: Ensure cell boxes are constrained and don't expand ancestors
+  const cellInputClass = "text-left bg-card h-8 border-muted text-black truncate w-full max-w-full min-w-0";
+  const multiLineCellClass = "flex flex-col justify-center px-3 py-1 bg-card border border-muted rounded-md text-black h-12 text-[10px] leading-tight w-full max-w-full min-w-0 overflow-hidden";
 
   return (
-    <div className="flex-1 w-full max-w-full min-w-0 overflow-x-hidden flex flex-col bg-background">
-      {/* (A) Constrained parent container for Support Site tab */}
-      <ScrollArea className="flex-1 w-full min-w-0">
-        <div className="p-4 w-full max-w-full min-w-0 overflow-hidden space-y-4">
+    /* PART 1: Lock the Support Site tab content area width */
+    <div className="flex-1 w-full max-w-full min-w-0 overflow-hidden flex flex-col bg-background">
+      <main className="flex-1 w-full max-w-full min-w-0 overflow-y-auto overflow-x-hidden">
+        <div className="p-4 w-full max-w-full min-w-0 space-y-4">
+          {/* PART 2: Constrain the Support Site View panel itself */}
           <GroupBox 
             title="Support Site View" 
             contentClassName="p-0" 
             collapsible={true} 
             className="text-black w-full max-w-full min-w-0 overflow-hidden shadow-md"
           >
-            {/* (B) Dedicated horizontal-scroll wrapper matching KBO pattern */}
-            <ScrollArea className="supportSiteViewTableScroll h-80 w-full border-t border-b border-black">
-              <Table className={cn("supportSiteViewTable table-fixed w-full caption-bottom text-sm min-w-[2200px] border-collapse")}>
+            {/* PART 3: Put the TABLE inside a scroll wrapper (scroll only inside panel) */}
+            <ScrollArea className="h-80 w-full border-t border-b border-black ssv-scroll-x">
+              <Table className={cn("table-fixed w-full caption-bottom text-sm min-w-[2200px] border-collapse ssv-table")}>
                 <TableHeader className="sticky top-0 z-10 bg-muted">
                   <TableRow className="hover:bg-muted border-b-2 border-black">
                     {headers.map((header) => (
@@ -123,7 +125,7 @@ export function SupportSiteTab({ rmaData, selectedProduct }: SupportSiteTabProps
             </ScrollArea>
           </GroupBox>
         </div>
-      </ScrollArea>
+      </main>
     </div>
   );
 }
