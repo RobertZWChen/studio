@@ -25,11 +25,11 @@ export function RepairDocTab({ selectedProduct }: RepairDocTabProps) {
   ];
 
   return (
-    <main className="flex-1 min-w-0 overflow-hidden flex flex-col">
-      <ScrollArea className="flex-1 w-full">
-        <div className="p-4 space-y-4 w-full min-w-0 overflow-hidden">
+    <div className="flex-1 min-w-0 overflow-hidden flex flex-col w-full h-full">
+      <ScrollArea className="flex-1 w-full h-full">
+        <div className="p-4 space-y-4 w-full max-w-full min-w-0 overflow-hidden">
           {/* Repair Report Box */}
-          <GroupBox title="Repair Report">
+          <GroupBox title="Repair Report" className="w-full max-w-full">
               <div className="p-6 text-center">
                   <Button asChild variant="link" className="text-primary text-lg font-bold">
                       <Link href="/repair-report-placeholder" target="_blank" rel="noopener noreferrer">
@@ -42,8 +42,8 @@ export function RepairDocTab({ selectedProduct }: RepairDocTabProps) {
           </GroupBox>
 
           {/* Attachment List Box */}
-          <GroupBox title="Attachment List" contentClassName="p-0" collapsible={true} className="text-black">
-            <ScrollArea className="h-60 w-full border-t border-b border-black">
+          <GroupBox title="Attachment List" contentClassName="p-0" collapsible={true} className="text-black w-full max-w-full">
+            <ScrollArea className="h-60 w-full border-t border-b border-black overflow-hidden min-w-0">
               <Table className={cn("table-fixed w-full caption-bottom text-sm min-w-[1000px] border-collapse")}>
                 <TableHeader className="bg-muted sticky top-0 z-10">
                   <TableRow className="border-b-2 border-black hover:bg-muted">
@@ -88,8 +88,8 @@ export function RepairDocTab({ selectedProduct }: RepairDocTabProps) {
           </GroupBox>
 
           {/* On Site History Box */}
-          <GroupBox title="On Site History" contentClassName="p-0" collapsible={true} className="text-black">
-            <ScrollArea className="h-60 w-full border-t border-b border-black">
+          <GroupBox title="On Site History" contentClassName="p-0" collapsible={true} className="text-black w-full max-w-full">
+            <ScrollArea className="h-60 w-full border-t border-b border-black overflow-hidden min-w-0">
               <Table className={cn("table-fixed w-full caption-bottom text-sm min-w-[2400px] border-collapse")}>
                 <TableHeader className="bg-muted sticky top-0 z-10">
                   <TableRow className="border-b-2 border-black hover:bg-muted">
@@ -163,6 +163,6 @@ export function RepairDocTab({ selectedProduct }: RepairDocTabProps) {
           </GroupBox>
         </div>
       </ScrollArea>
-    </main>
+    </div>
   );
 }
