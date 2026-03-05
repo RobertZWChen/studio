@@ -94,7 +94,7 @@ export function RepairDocTab({ selectedProduct }: RepairDocTabProps) {
             </ScrollArea>
           </GroupBox>
 
-          {/* On Site History Box */}
+          {/* On Site History Box - Synchronized with KBO pattern */}
           <GroupBox title="On Site History" contentClassName="p-0" collapsible={true} className="text-black w-full max-w-full">
             <ScrollArea className="h-60 w-full border-t border-b border-black overflow-hidden min-w-0">
               <Table className={cn("table-fixed w-full caption-bottom text-sm min-w-[2400px] border-collapse")}>
