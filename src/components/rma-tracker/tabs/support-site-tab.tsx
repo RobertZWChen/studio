@@ -15,20 +15,20 @@ interface SupportSiteTabProps {
 }
 
 export function SupportSiteTab({ rmaData, selectedProduct, onOpenModal, textModalContent }: SupportSiteTabProps) {
-  const headers = [
-    "Item",
-    "RMA No.",
-    "Serial Number",
-    "Product",
-    "Receive Date",
-    "Complete Date",
-    "Repair Status",
-    "Forwarder",
-    "Tracking No.",
-    "Memo"
+  const columns = [
+    { label: "Item", width: "w-12" },
+    { label: "RMA No.", width: "w-28" },
+    { label: "Serial Number", width: "w-40" },
+    { label: "Product", width: "w-40" },
+    { label: "Receive Date", width: "w-28" },
+    { label: "Complete Date", width: "w-44" },
+    { label: "Repair Status", width: "flex-1 min-w-[200px]" },
+    { label: "Forwarder", width: "w-32" },
+    { label: "Tracking No.", width: "w-40" },
+    { label: "Memo", width: "w-20" }
   ];
 
-  // Common style for input-like boxes that match Repair Detail List
+  // Common style for input-like boxes
   const cellInputClass = "text-left bg-card h-8 border-muted text-black truncate w-full max-w-full min-w-0";
   const multiLineCellClass = "flex flex-col justify-center px-3 py-1 bg-card border border-muted rounded-md text-black h-12 text-[10px] leading-tight w-full max-w-full min-w-0 overflow-hidden";
 
@@ -45,12 +45,12 @@ export function SupportSiteTab({ rmaData, selectedProduct, onOpenModal, textModa
             className="text-black w-full max-w-full min-w-0 overflow-hidden shadow-md"
           >
             <ScrollArea className="h-80 w-full border-t border-b border-black ssv-scroll-x">
-              <Table className={cn("table-fixed w-full caption-bottom text-sm min-w-[2200px] border-collapse ssv-table")}>
+              <Table className={cn("table-fixed w-full caption-bottom text-sm min-w-[1200px] border-collapse ssv-table")}>
                 <TableHeader className="sticky top-0 z-10 bg-muted">
                   <TableRow className="hover:bg-muted border-b-2 border-black">
-                    {headers.map((header) => (
-                      <TableHead key={header} className="text-center font-bold h-10 px-2 text-xs border-none text-black">
-                        {header}
+                    {columns.map((col) => (
+                      <TableHead key={col.label} className={cn("text-center font-bold h-10 px-2 text-xs border-none text-black", col.width)}>
+                        {col.label}
                       </TableHead>
                     ))}
                   </TableRow>
