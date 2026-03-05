@@ -61,10 +61,10 @@ export function SupportSiteTab({ rmaData, selectedProduct, onOpenModal, textModa
                       <Input readOnly value="1" className={cellInputClass} />
                     </TableCell>
                     <TableCell className="p-1 border-none">
-                      <Input readOnly value="USBVT81287" className={cellInputClass} title="USBVT81287" />
+                      <Input readOnly value="****T81287" className={cellInputClass} title="****T81287" />
                     </TableCell>
                     <TableCell className="p-1 border-none">
-                      <Input readOnly value="*******0036950A" className={cellInputClass} title="*******0036950A" />
+                      <Input readOnly value="SCNRKD00036950A" className={cellInputClass} title="SCNRKD00036950A" />
                     </TableCell>
                     <TableCell className="p-1 border-none">
                       <Input readOnly value="[Gaming NB]G614JIR" className={cellInputClass} title="[Gaming NB]G614JIR" />
