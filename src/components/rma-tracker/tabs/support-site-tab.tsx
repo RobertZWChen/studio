@@ -1,4 +1,3 @@
-
 "use client";
 
 import React from "react";
@@ -7,7 +6,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { Label } from "@/components/ui/label";
 import type { Product, RmaData } from "@/lib/rma-data";
 import { cn } from "@/lib/utils";
-import { Info, Truck, Hash, ClipboardList, CalendarDays, Package, ExternalLink } from "lucide-react";
+import { Truck, Hash, ClipboardList, CalendarDays, Package } from "lucide-react";
 
 interface SupportSiteTabProps {
   rmaData: RmaData;
@@ -27,14 +26,18 @@ export function SupportSiteTab({ rmaData, selectedProduct, onOpenModal, textModa
       receiveDate: "2025/8/29",
       estimatedCompleteDate: "2025/8/33",
       completeDate: "2025/9/12 07:31:00",
-      repairStatus: "Thanks for your inquiry! The repair process has completed and your product has been shipped. All functional tests have passed and the device has been securely packaged for return delivery. Please monitor the tracking number for real-time updates.",
+      repairStatus: "Thanks for your inquiry! The repair process has completed and your product has been shipped. All functional tests have passed and the device has been securely packaged for return delivery. Please monitor the tracking number for real-time updates. The device was handled by technician Huy Ngo and passed all quality assurance checks before dispatching via FedEx Ground.",
       forwarderIn: "FEDEX_US",
       forwarderOut: "FEDEX_US",
       trackingIn: "791905862250",
       trackingOut: "884310251916",
-      memo: "Original S/N: T6YVMX00N619BF7"
+      memo: "Original S/N: T6YVMX00N619BF7. Replaced LCD-LCD cover and bezel. Keyboard replaced."
     }
   ];
+
+  // Common label style for consistent hierarchy
+  const fieldLabelClass = "text-[13px] font-bold text-black block mb-1.5 flex items-center gap-1.5";
+  const fieldValueClass = "text-sm font-normal text-foreground/80";
 
   return (
     <div className="flex-1 w-full max-w-full min-w-0 overflow-hidden flex flex-col bg-background">
@@ -53,85 +56,81 @@ export function SupportSiteTab({ rmaData, selectedProduct, onOpenModal, textModa
                     value={`item-${index}`}
                     className="border border-border rounded-xl bg-card shadow-sm hover:shadow-md transition-all duration-200 overflow-hidden"
                   >
-                    <AccordionTrigger className="hover:no-underline p-0 group">
+                    <AccordionTrigger className="hover:no-underline p-0 group [&[data-state=open]]:bg-muted/10">
                       <div className="flex flex-col lg:flex-row w-full text-left">
-                        {/* Summary Header: Product & Date Info (Always Visible) */}
-                        <div className="grid grid-cols-1 md:grid-cols-12 gap-4 p-4 w-full items-center">
+                        {/* Summary Header: Always Visible Fields */}
+                        <div className="grid grid-cols-1 md:grid-cols-12 gap-4 p-4 w-full items-start">
                           
-                          {/* 1. Identifiers (Left Section) */}
-                          <div className="md:col-span-3 space-y-1 pr-4">
-                            <div className="flex items-center gap-2">
+                          {/* Identifiers Section */}
+                          <div className="md:col-span-3 space-y-3 pr-4">
+                            <div className="flex items-center gap-2 mb-1">
                               <span className="bg-primary/10 text-primary text-[10px] font-bold px-2 py-0.5 rounded-full">
                                 Item #{record.item}
                               </span>
                             </div>
-                            <div className="font-bold text-sm text-foreground truncate" title={record.rmaNo}>
-                              RMA: {record.rmaNo}
+                            <div>
+                                <Label className={fieldLabelClass}>RMA No.</Label>
+                                <div className={fieldValueClass}>{record.rmaNo}</div>
                             </div>
-                            <div className="text-xs text-muted-foreground font-medium truncate" title={record.sn}>
-                              SN: {record.sn}
+                            <div>
+                                <Label className={fieldLabelClass}>Serial Number</Label>
+                                <div className={fieldValueClass}>{record.sn}</div>
                             </div>
                           </div>
 
-                          {/* 2. Product Model */}
+                          {/* Product Model */}
                           <div className="md:col-span-3 border-l-0 md:border-l border-border/50 md:pl-4">
-                            <Label className="text-[10px] font-bold text-muted-foreground block mb-1 flex items-center gap-1">
-                              <Package className="h-3 w-3 text-primary" /> Product Model
+                            <Label className={fieldLabelClass}>
+                              <Package className="h-3.5 w-3.5 text-primary" /> Product Model
                             </Label>
-                            <div className="text-sm font-bold text-foreground line-clamp-2" title={record.product}>
+                            <div className={cn(fieldValueClass, "line-clamp-3")}>
                               {record.product}
                             </div>
                           </div>
 
-                          {/* 3. Receive Date */}
-                          <div className="md:col-span-2 border-l-0 md:border-l border-border/50 md:pl-4">
-                            <Label className="text-[10px] font-bold text-muted-foreground block mb-1 flex items-center gap-1">
-                              <CalendarDays className="h-3 w-3 text-primary" /> Receive Date
-                            </Label>
-                            <div className="text-sm font-bold text-foreground">
-                              {record.receiveDate}
+                          {/* Dates Grid */}
+                          <div className="md:col-span-6 grid grid-cols-1 sm:grid-cols-3 gap-4 border-l-0 md:border-l border-border/50 md:pl-4">
+                            <div>
+                              <Label className={fieldLabelClass}>
+                                <CalendarDays className="h-3.5 w-3.5 text-primary" /> Receive Date
+                              </Label>
+                              <div className={fieldValueClass}>
+                                {record.receiveDate}
+                              </div>
+                            </div>
+                            <div>
+                              <Label className={fieldLabelClass}>
+                                <CalendarDays className="h-3.5 w-3.5 text-primary" /> Estimated Complete Date
+                              </Label>
+                              <div className={fieldValueClass}>
+                                {record.estimatedCompleteDate}
+                              </div>
+                            </div>
+                            <div>
+                              <Label className={fieldLabelClass}>
+                                <CalendarDays className="h-3.5 w-3.5 text-primary" /> Complete Date
+                              </Label>
+                              <div className={fieldValueClass}>
+                                {record.completeDate}
+                              </div>
                             </div>
                           </div>
 
-                          {/* 4. Estimated Complete Date */}
-                          <div className="md:col-span-2 border-l-0 md:border-l border-border/50 md:pl-4">
-                            <Label className="text-[10px] font-bold text-muted-foreground block mb-1 flex items-center gap-1">
-                              <CalendarDays className="h-3 w-3 text-accent" /> Estimated Complete Date
-                            </Label>
-                            <div className="text-sm font-bold text-foreground">
-                              {record.estimatedCompleteDate}
-                            </div>
-                          </div>
-
-                          {/* 5. Complete Date */}
-                          <div className="md:col-span-2 border-l-0 md:border-l border-border/50 md:pl-4">
-                            <Label className="text-[10px] font-bold text-muted-foreground block mb-1 flex items-center gap-1">
-                              <CalendarDays className="h-3 w-3 text-primary" /> Complete Date
-                            </Label>
-                            <div className="text-sm font-bold text-foreground">
-                              {record.completeDate}
-                            </div>
-                          </div>
                         </div>
                       </div>
                     </AccordionTrigger>
 
                     <AccordionContent className="bg-muted/30 border-t border-border/50">
                       <div className="p-6">
-                        <div className="flex items-center gap-2 mb-4">
-                          <Info className="h-4 w-4 text-primary" />
-                          <h4 className="text-sm font-bold text-foreground">Detailed Information</h4>
-                        </div>
-                        
                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                          
                           {/* Repair Status - Expanded height with internal scroll */}
-                          <div className="bg-card p-4 rounded-xl border border-border/50 shadow-sm transition-transform hover:scale-[1.01] flex flex-col h-full">
-                            <Label className="text-[10px] font-bold text-muted-foreground block mb-2">
+                          <div className="bg-card p-4 rounded-xl border border-border/50 shadow-sm transition-transform hover:scale-[1.01] flex flex-col h-[180px]">
+                            <Label className={fieldLabelClass}>
                               Repair Status
                             </Label>
                             <div 
-                              className="text-sm font-medium text-foreground max-h-32 overflow-y-auto pr-2 custom-scrollbar" 
-                              style={{ scrollbarWidth: 'thin' }}
+                              className="text-sm font-normal text-foreground/80 overflow-y-auto pr-2 custom-scrollbar h-full"
                             >
                               {record.repairStatus}
                             </div>
@@ -139,46 +138,52 @@ export function SupportSiteTab({ rmaData, selectedProduct, onOpenModal, textModa
 
                           {/* Logistics - Forwarder */}
                           <div className="bg-card p-4 rounded-xl border border-border/50 shadow-sm transition-transform hover:scale-[1.01]">
-                            <Label className="text-[10px] font-bold text-muted-foreground block mb-2 flex items-center gap-1">
-                              <Truck className="h-3 w-3 text-primary" /> Forwarder
+                            <Label className={fieldLabelClass}>
+                              <Truck className="h-3.5 w-3.5 text-primary" /> Forwarder
                             </Label>
-                            <div className="space-y-1">
-                              <div className="text-xs font-medium text-foreground">
-                                <span className="text-muted-foreground mr-1">IN:</span> {record.forwarderIn}
+                            <div className="space-y-2 pt-1">
+                              <div className="text-xs font-medium text-foreground flex items-center gap-2">
+                                <span className="bg-muted px-1.5 py-0.5 rounded text-[10px] text-muted-foreground w-8 text-center">IN</span> 
+                                <span className={fieldValueClass}>{record.forwarderIn}</span>
                               </div>
-                              <div className="text-xs font-medium text-foreground">
-                                <span className="text-muted-foreground mr-1">OUT:</span> {record.forwarderOut}
+                              <div className="text-xs font-medium text-foreground flex items-center gap-2">
+                                <span className="bg-muted px-1.5 py-0.5 rounded text-[10px] text-muted-foreground w-8 text-center">OUT</span> 
+                                <span className={fieldValueClass}>{record.forwarderOut}</span>
                               </div>
                             </div>
                           </div>
 
                           {/* Logistics - Tracking No */}
                           <div className="bg-card p-4 rounded-xl border border-border/50 shadow-sm transition-transform hover:scale-[1.01]">
-                            <Label className="text-[10px] font-bold text-muted-foreground block mb-2 flex items-center gap-1">
-                              <Hash className="h-3 w-3 text-primary" /> Tracking No.
+                            <Label className={fieldLabelClass}>
+                              <Hash className="h-3.5 w-3.5 text-primary" /> Tracking No.
                             </Label>
-                            <div className="space-y-1">
-                              <div className="text-xs font-medium text-primary hover:underline cursor-pointer truncate" title={record.trackingIn}>
-                                <span className="text-muted-foreground mr-1">IN:</span> {record.trackingIn}
+                            <div className="space-y-2 pt-1">
+                              <div className="text-xs font-medium flex items-center gap-2">
+                                <span className="bg-muted px-1.5 py-0.5 rounded text-[10px] text-muted-foreground w-8 text-center">IN</span>
+                                <span className="text-primary hover:underline cursor-pointer truncate text-sm" title={record.trackingIn}>
+                                  {record.trackingIn}
+                                </span>
                               </div>
-                              <div className="text-xs font-medium text-primary hover:underline cursor-pointer truncate" title={record.trackingOut}>
-                                <span className="text-muted-foreground mr-1">OUT:</span> {record.trackingOut}
+                              <div className="text-xs font-medium flex items-center gap-2">
+                                <span className="bg-muted px-1.5 py-0.5 rounded text-[10px] text-muted-foreground w-8 text-center">OUT</span>
+                                <span className="text-primary hover:underline cursor-pointer truncate text-sm" title={record.trackingOut}>
+                                  {record.trackingOut}
+                                </span>
                               </div>
                             </div>
                           </div>
 
                           {/* Memo */}
-                          <div className="bg-card p-4 rounded-xl border border-border/50 shadow-sm transition-transform hover:scale-[1.01]">
-                            <Label className="text-[10px] font-bold text-muted-foreground block mb-2 flex items-center gap-1">
-                              <ClipboardList className="h-3 w-3 text-primary" /> Memo
+                          <div className="bg-card p-4 rounded-xl border border-border/50 shadow-sm transition-transform hover:scale-[1.01] flex flex-col h-[180px]">
+                            <Label className={fieldLabelClass}>
+                              <ClipboardList className="h-3.5 w-3.5 text-primary" /> Memo
                             </Label>
-                            <div 
-                              className="text-xs font-medium line-clamp-2 text-foreground/80 italic" 
-                              title={record.memo}
-                            >
+                            <div className="text-sm font-normal text-foreground/80 overflow-y-auto pr-2 custom-scrollbar h-full">
                               {record.memo}
                             </div>
                           </div>
+
                         </div>
                       </div>
                     </AccordionContent>
