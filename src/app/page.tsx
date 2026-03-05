@@ -69,7 +69,13 @@ export default function RmaTrackerPage() {
           />
         );
       case "Business Log":
-        return <BusinessLogTab selectedProduct={selectedProduct} />;
+        return (
+          <BusinessLogTab 
+            selectedProduct={selectedProduct} 
+            onOpenModal={handleOpenModal}
+            textModalContent={textModalContent}
+          />
+        );
       default:
         return null;
     }
