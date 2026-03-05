@@ -637,7 +637,9 @@ function generateRepairDetailData(productId: number, sn: string): RepairDetailIt
 function generateBusinessLogData(productId: number, sn: string): BusinessLogItem[] {
     const operators = ["Agent-Smith", "Tech-01", "Tech-02", "John Doe", "Jane Doe", "Robert Chen", "JimmyYan", "Huy Ngo"];
     
-    const logs = [];
+    const logs: BusinessLogItem[] = [];
+    
+    // Original initial logs
     logs.push({
         id: `${productId}-1`,
         time: `2024-07-15 11:45:03`,
@@ -674,6 +676,138 @@ function generateBusinessLogData(productId: number, sn: string): BusinessLogItem
         manipulateObjects: sn,
         description: 'Status changed to Case Closed'
     });
+
+    // Appended logs from user task
+    const newLogs: Omit<BusinessLogItem, 'id'>[] = [
+        {
+          "time":"2025-11-05 15:54:07",
+          "operator":"RobertZW Chen(陳子文)",
+          "operating":"view",
+          "operatingUnit":"RMA",
+          "manipulateObjects":"USBVT81287",
+          "description":""
+        },
+        {
+          "time":"2025-11-05 06:38:31",
+          "operator":"RobertZW Chen(陳子文)",
+          "operating":"view",
+          "operatingUnit":"RMA",
+          "manipulateObjects":"USBVT81287",
+          "description":""
+        },
+        {
+          "time":"2025-11-05 05:55:33",
+          "operator":"RobertZW Chen(陳子文)",
+          "operating":"view",
+          "operatingUnit":"RMA",
+          "manipulateObjects":"USBVT81287",
+          "description":""
+        },
+        {
+          "time":"2025-11-05 05:50:54",
+          "operator":"RobertZW Chen(陳子文)",
+          "operating":"view",
+          "operatingUnit":"RMA",
+          "manipulateObjects":"USBVT81287",
+          "description":""
+        },
+        {
+          "time":"2025-09-29 12:10:23",
+          "operator":"Lemar T.",
+          "operating":"view",
+          "operatingUnit":"RMA",
+          "manipulateObjects":"USBVT81287",
+          "description":""
+        },
+        {
+          "time":"2025-09-11 11:27:53",
+          "operator":"Jeffrey G.",
+          "operating":"view",
+          "operatingUnit":"RMA",
+          "manipulateObjects":"USBVT81287",
+          "description":""
+        },
+        {
+          "time":"2025-09-01 11:17:01",
+          "operator":"Lemar T.",
+          "operating":"view",
+          "operatingUnit":"RMA",
+          "manipulateObjects":"USBVT81287",
+          "description":""
+        },
+        {
+          "time":"2025-08-21 16:35:00",
+          "operator":"Raheim R.",
+          "operating":"view",
+          "operatingUnit":"RMA",
+          "manipulateObjects":"USBVT81287",
+          "description":""
+        },
+        {
+          "time":"2025-08-21 16:35:00",
+          "operator":"Raheim R.",
+          "operating":"Fedex",
+          "operatingUnit":"RMA",
+          "manipulateObjects":"USBVT81287",
+          "description":""
+        },
+        {
+          "time":"2025-08-21 16:35:00",
+          "operator":"Raheim R.",
+          "operating":"Create FedEx Label",
+          "operatingUnit":"RMA",
+          "manipulateObjects":"USBVT81287",
+          "description":"The Rma Create FedEx Success."
+        },
+        {
+          "time":"2025-08-21 16:34:51",
+          "operator":"Raheim R.",
+          "operating":"view",
+          "operatingUnit":"RMA",
+          "manipulateObjects":"USBVT81287",
+          "description":""
+        },
+        {
+          "time":"2025-08-21 16:34:48",
+          "operator":"Raheim R.",
+          "operating":"view",
+          "operatingUnit":"RMA",
+          "manipulateObjects":"USBVT81287",
+          "description":""
+        },
+        {
+          "time":"2025-08-21 16:34:40",
+          "operator":"Raheim R.",
+          "operating":"auto create RMA",
+          "operatingUnit":"RMA",
+          "manipulateObjects":"USBVT81287",
+          "description":"ClaimGroup = External mechanism parts and appearance problem\nClaimCode = Cosmetic parts or Keycap has (Scratch, Crack, Dent, Bump, Dirty, Paint peeling off) or Loose / missing screws\nFrequency = null\nConnectivity = null\nScenario = null\nAccessory = null"
+        },
+        {
+          "time":"2025-08-21 16:34:40",
+          "operator":"Raheim R.",
+          "operating":"add",
+          "operatingUnit":"RMA",
+          "manipulateObjects":"USBVT81287",
+          "description":""
+        },
+        {
+          "time":"2025-08-21 16:33:34",
+          "operator":"Raheim R.",
+          "operating":"Claim Code Get Api Info",
+          "operatingUnit":"RMA",
+          "manipulateObjects":"USBVT81287",
+          "description":"request = {\"serialNo\":\"SCNRKD00036950A\",\"country\":\"US\",\"description\":\"WARRANTY STATUS:IW PRODUCT ISSUE: Device dropped-Screen bent with chips\"}\n\nresponse = {\"code\":\"success\",\"message\":\"Success\",\"data\":{\"claimInfoResponse\":[{\"group\":\"NBEG00\",\"code\":\"NBEG01\",\"claimFrequency\":{\"necessary\":0}},{\"group\":\"NBEG00\",\"code\":\"NBEG02\",\"claimFrequency\":{\"necessary\":0}},{\"group\":\"NBEG00\",\"code\":\"NBEG05\",\"claimFrequency\":{\"necessary\":0}},{\"group\":\"NBEG00\",\"code\":\"NBEG06\",\"claimFrequency\":{\"necessary\":0}}]}}\n\nCost 882 milliseconds"
+        }
+    ];
+
+    newLogs.forEach((item, idx) => {
+        logs.push({
+            id: `${productId}-append-${idx}`,
+            ...item
+        });
+    });
+
     return logs;
 };
 
