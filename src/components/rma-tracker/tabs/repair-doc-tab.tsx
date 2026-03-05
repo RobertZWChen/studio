@@ -81,6 +81,13 @@ export function RepairDocTab({ selectedProduct }: RepairDocTabProps) {
                       </TableCell>
                     </TableRow>
                   ))}
+                  {selectedProduct.attachmentList.length === 0 && (
+                    <TableRow>
+                      <TableCell colSpan={4} className="h-24 text-center text-muted-foreground border-none">
+                        No results found.
+                      </TableCell>
+                    </TableRow>
+                  )}
                 </TableBody>
               </Table>
               <ScrollBar orientation="horizontal" />
@@ -156,6 +163,13 @@ export function RepairDocTab({ selectedProduct }: RepairDocTabProps) {
                       </TableCell>
                     </TableRow>
                   ))}
+                  {selectedProduct.onSiteHistory.length === 0 && (
+                    <TableRow>
+                      <TableCell colSpan={17} className="h-24 text-center text-muted-foreground border-none">
+                        No results found.
+                      </TableCell>
+                    </TableRow>
+                  )}
                 </TableBody>
               </Table>
               <ScrollBar orientation="horizontal" />
