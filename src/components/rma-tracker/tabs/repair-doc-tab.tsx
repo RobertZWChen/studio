@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from "next/link";
@@ -41,7 +42,7 @@ export function RepairDocTab({ selectedProduct }: RepairDocTabProps) {
               </div>
           </GroupBox>
 
-          {/* Attachment List Box */}
+          {/* Attachment List Box - Matches KBO scroll behavior */}
           <GroupBox title="Attachment List" contentClassName="p-0" collapsible={true} className="text-black w-full max-w-full">
             <ScrollArea className="h-60 w-full border-t border-b border-black overflow-hidden min-w-0">
               <Table className={cn("table-fixed w-full caption-bottom text-sm min-w-[1000px] border-collapse")}>
@@ -94,7 +95,7 @@ export function RepairDocTab({ selectedProduct }: RepairDocTabProps) {
             </ScrollArea>
           </GroupBox>
 
-          {/* On Site History Box - Synchronized with KBO pattern */}
+          {/* On Site History Box - EXACTLY mirrors KBO pattern */}
           <GroupBox title="On Site History" contentClassName="p-0" collapsible={true} className="text-black w-full max-w-full">
             <ScrollArea className="h-60 w-full border-t border-b border-black overflow-hidden min-w-0">
               <Table className={cn("table-fixed w-full caption-bottom text-sm min-w-[2400px] border-collapse")}>
