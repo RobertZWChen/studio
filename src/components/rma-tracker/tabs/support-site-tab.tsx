@@ -6,7 +6,6 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area";
 import { Input } from "@/components/ui/input";
 import type { Product, RmaData } from "@/lib/rma-data";
-import { format } from "date-fns";
 import { cn } from "@/lib/utils";
 
 interface SupportSiteTabProps {
@@ -14,41 +13,7 @@ interface SupportSiteTabProps {
   selectedProduct: Product;
 }
 
-const formatReceiveDate = (rmaData: RmaData) => {
-    const receiveMessage = rmaData.messageTransData.find(m => m.messageType === 'EMAIL_en-US_RECEIVE');
-    return receiveMessage ? format(new Date(receiveMessage.createDate), 'yyyy/MM/dd') : 'N/A';
-};
-
-const formatCompleteDate = (product: Product) => {
-    if (product.status === 'CLOSED' && product.shipOutInfo.pickupDateTime) {
-        return format(new Date(product.shipOutInfo.pickupDateTime), 'yyyy/MM/dd HH:mm');
-    }
-    return '';
-};
-
-const getRepairStatusText = (status: Product['status']) => {
-    switch(status) {
-        case 'CLOSED':
-            return 'Thanks for your inquiry! The repair process has completed and your product has been shipped.';
-        case 'FINALTEST':
-            return 'Your product is in final testing.';
-        case 'IN_REPAIR':
-            return 'Your product is currently being repaired.';
-        case 'PENDING':
-            return 'Your repair request is pending.';
-        default:
-            return status;
-    }
-};
-
-const maskSn = (sn: string) => {
-    if (sn.length <= 7) return sn;
-    return `*******${sn.substring(7)}`;
-}
-
 export function SupportSiteTab({ rmaData, selectedProduct }: SupportSiteTabProps) {
-  const receiveDate = formatReceiveDate(rmaData);
-
   const headers = [
     "Item",
     "RMA No.",
@@ -58,19 +23,20 @@ export function SupportSiteTab({ rmaData, selectedProduct }: SupportSiteTabProps
     "Complete Date",
     "Repair Status",
     "Forwarder",
-    "Tracking No."
+    "Tracking No.",
+    "Memo"
   ];
 
   // Common style for input-like boxes that match Repair Detail List
-  const cellInputClass = "text-left bg-card h-8 border-muted text-black";
-  const multiLineCellClass = "flex flex-col justify-center px-3 py-1 bg-card border border-muted rounded-md text-sm text-black min-h-8";
+  const cellInputClass = "text-left bg-card h-8 border-muted text-black truncate";
+  const multiLineCellClass = "flex flex-col justify-center px-3 py-1 bg-card border border-muted rounded-md text-black h-12 text-[10px] leading-tight";
 
   return (
     <ScrollArea className="h-full w-full">
       <div className="p-4 w-full max-w-full min-w-0 overflow-hidden">
-        <GroupBox title="Support Site View" contentClassName="p-0" collapsible={true} className="text-black">
-          <ScrollArea className="h-72 w-full border-t border-b border-black">
-            <Table className={cn("table-fixed w-full caption-bottom text-sm min-w-[1800px] border-collapse")}>
+        <GroupBox title="Support Site View" contentClassName="p-0" collapsible={true} className="text-black w-full">
+          <ScrollArea className="h-80 w-full border-t border-b border-black">
+            <Table className={cn("table-fixed w-full caption-bottom text-sm min-w-[2200px] border-collapse")}>
               <TableHeader className="sticky top-0 z-10 bg-muted">
                 <TableRow className="hover:bg-muted border-b-2 border-black">
                   {headers.map((header) => (
@@ -81,48 +47,68 @@ export function SupportSiteTab({ rmaData, selectedProduct }: SupportSiteTabProps
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {selectedProduct && (
-                  <TableRow className="border-b border-muted-foreground/20 hover:bg-muted/30">
-                    <TableCell className="p-1 border-none">
-                      <Input readOnly value="1" className={cellInputClass} />
-                    </TableCell>
-                    <TableCell className="p-1 border-none">
-                      <Input readOnly value={rmaData.rmaInfo.rmaNo} className={cellInputClass} title={rmaData.rmaInfo.rmaNo} />
-                    </TableCell>
-                    <TableCell className="p-1 border-none">
-                      <Input readOnly value={maskSn(selectedProduct.sn)} className={cellInputClass} title={selectedProduct.sn} />
-                    </TableCell>
-                    <TableCell className="p-1 border-none">
-                      <div className={cn(multiLineCellClass, "h-12")}>
-                        <div className="font-bold text-[10px] leading-tight text-primary">[Gaming NB]</div>
-                        <div className="truncate text-xs">{selectedProduct.model}</div>
-                      </div>
-                    </TableCell>
-                    <TableCell className="p-1 border-none">
-                      <Input readOnly value={receiveDate} className={cellInputClass} />
-                    </TableCell>
-                    <TableCell className="p-1 border-none">
-                      <Input readOnly value={formatCompleteDate(selectedProduct)} className={cellInputClass} />
-                    </TableCell>
-                    <TableCell className="p-1 border-none">
-                      <div className={cn(multiLineCellClass, "h-12 overflow-y-auto whitespace-normal py-1 text-xs leading-tight")}>
-                        {getRepairStatusText(selectedProduct.status)}
-                      </div>
-                    </TableCell>
-                    <TableCell className="p-1 border-none">
-                      <div className={cn(multiLineCellClass, "h-12 text-[10px] leading-tight")}>
-                        <div className="truncate font-medium">IN: {selectedProduct.shipInInfo.forwarder}</div>
-                        {selectedProduct.status === 'CLOSED' && <div className="truncate font-medium">OUT: {selectedProduct.shipOutInfo.forwarder}</div>}
-                      </div>
-                    </TableCell>
-                    <TableCell className="p-1 border-none">
-                      <div className={cn(multiLineCellClass, "h-12 text-[10px] leading-tight")}>
-                        <div className="truncate font-medium">IN: {selectedProduct.shipInInfo.trackingNo}</div>
-                        {selectedProduct.status === 'CLOSED' && <div className="truncate font-medium">OUT: {selectedProduct.shipOutInfo.trackingNo}</div>}
-                      </div>
-                    </TableCell>
-                  </TableRow>
-                )}
+                <TableRow className="border-b border-muted-foreground/20 hover:bg-muted/30">
+                  {/* Item: 1 */}
+                  <TableCell className="p-1 border-none">
+                    <Input readOnly value="1" className={cellInputClass} />
+                  </TableCell>
+                  
+                  {/* RMA No.: USBVT81287 */}
+                  <TableCell className="p-1 border-none">
+                    <Input readOnly value="USBVT81287" className={cellInputClass} title="USBVT81287" />
+                  </TableCell>
+                  
+                  {/* Serial Number: *******0036950A */}
+                  <TableCell className="p-1 border-none">
+                    <Input readOnly value="*******0036950A" className={cellInputClass} title="SCNRKD00036950A" />
+                  </TableCell>
+                  
+                  {/* Product: [Gaming NB]G614JIR */}
+                  <TableCell className="p-1 border-none">
+                    <Input readOnly value="[Gaming NB]G614JIR" className={cellInputClass} title="G614JIR-XS96" />
+                  </TableCell>
+                  
+                  {/* Receive Date: 2025/8/29 */}
+                  <TableCell className="p-1 border-none">
+                    <Input readOnly value="2025/8/29" className={cellInputClass} />
+                  </TableCell>
+                  
+                  {/* Complete Date: 2025/9/12 07:31:00 */}
+                  <TableCell className="p-1 border-none">
+                    <Input readOnly value="2025/9/12  07:31:00" className={cellInputClass} />
+                  </TableCell>
+                  
+                  {/* Repair Status: Long text */}
+                  <TableCell className="p-1 border-none">
+                    <Input 
+                        readOnly 
+                        value="Thanks for your inquiry! The repair process has completed and your product has been shipped" 
+                        className={cellInputClass} 
+                        title="Thanks for your inquiry! The repair process has completed and your product has been shipped"
+                    />
+                  </TableCell>
+                  
+                  {/* Forwarder: IN/OUT */}
+                  <TableCell className="p-1 border-none">
+                    <div className={multiLineCellClass}>
+                      <div className="truncate font-bold">IN: FEDEX_US</div>
+                      <div className="truncate font-bold">OUT: FEDEX_US</div>
+                    </div>
+                  </TableCell>
+                  
+                  {/* Tracking No.: IN/OUT */}
+                  <TableCell className="p-1 border-none">
+                    <div className={multiLineCellClass}>
+                      <div className="truncate font-bold">IN: 791905862250</div>
+                      <div className="truncate font-bold">OUT: 884310251916</div>
+                    </div>
+                  </TableCell>
+
+                  {/* Memo: Empty */}
+                  <TableCell className="p-1 border-none">
+                    <Input readOnly value="" className={cellInputClass} />
+                  </TableCell>
+                </TableRow>
               </TableBody>
             </Table>
             <ScrollBar orientation="horizontal" />
