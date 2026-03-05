@@ -8,7 +8,7 @@ import { GroupBox } from "../group-box";
 import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Input } from "@/components/ui/input";
-import type { Product, OnSiteHistoryItem } from "@/lib/rma-data";
+import type { Product } from "@/lib/rma-data";
 import { cn } from "@/lib/utils";
 
 interface RepairDocTabProps {
@@ -137,11 +137,15 @@ export function RepairDocTab({ selectedProduct }: RepairDocTabProps) {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="bg-muted/10 rounded-lg p-3 border-l-4 border-primary/40 shadow-sm">
                 <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest mb-1">Engineer</p>
-                <p className="text-sm font-bold text-foreground">{engineer}</p>
+                <p className={cn("text-sm font-bold", engineer === "-" ? "text-muted-foreground/60" : "text-foreground")}>
+                  {engineer}
+                </p>
               </div>
               <div className="bg-muted/10 rounded-lg p-3 border-l-4 border-accent/40 shadow-sm">
                 <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest mb-1">Stop Reason</p>
-                <p className="text-sm font-medium text-foreground italic">{stopReason}</p>
+                <p className={cn("text-sm font-medium italic", stopReason === "-" ? "text-muted-foreground/60" : "text-foreground")}>
+                  {stopReason}
+                </p>
               </div>
             </div>
           </div>
