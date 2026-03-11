@@ -245,93 +245,88 @@ export interface MessageTrans { id: number; createDate: string; messageType: str
 export interface HeaderMemoTrans { id: number; memoType: string; sourceSeq: number; modifyDate: string; modifyUser: string; memo: string; }
 
 const headerStatusData: HeaderStatus[] = [
-  { id: 1, seqNo: "1", applyNo: "7856360", rmaNo: "USBVT81287", status: "PENDING", tranMemo: "repair-rest", entryDate: "2025-08-22 07:34:40", entryUser: "Raheim R." },
-  { id: 2, seqNo: "2", applyNo: "7856360", rmaNo: "USBVT81287", status: "APPLY", tranMemo: "repair-rest", entryDate: "2025-08-22 07:34:40", entryUser: "Raheim R." },
-  { id: 3, seqNo: "3", applyNo: "7856360", rmaNo: "USBVT81287", status: "ACCEPT", tranMemo: "repair-rest", entryDate: "2025-08-22 07:34:40", entryUser: "Raheim R." },
-  { id: 4, seqNo: "4", applyNo: "7856360", rmaNo: "USBVT81287", status: "RECEIVE", tranMemo: "", entryDate: "2025-08-29 07:26:15", entryUser: "JimmyYan" },
-  { id: 5, seqNo: "5", applyNo: "7856360", rmaNo: "USBVT81287", status: "KEYIN", tranMemo: "", entryDate: "2025-08-29 07:28:06", entryUser: "JimmyYan" },
-  { id: 6, seqNo: "6", applyNo: "7856360", rmaNo: "USBVT81287", status: "REPAIR", tranMemo: "repair-web submitToRepair", entryDate: "2025-08-29 07:28:32", entryUser: "JimmyYan" },
-  { id: 7, seqNo: "7", applyNo: "7856360", rmaNo: "USBVT81287", status: "SHIP", tranMemo: "", entryDate: "2025-09-12 07:29:56", entryUser: "Huy Ngo" },
-  { id: 8, seqNo: "8", applyNo: "7856360", rmaNo: "USBVT81287", status: "CLOSED", tranMemo: "", entryDate: "2025-09-12 07:31:44", entryUser: "Huy Ngo" },
+  { id: 1, seqNo: "1", applyNo: "9912084", rmaNo: "RMA-77429-X", status: "PENDING", tranMemo: "initial-log", entryDate: "2025-08-22 07:34:40", entryUser: "Alex Morgan" },
+  { id: 2, seqNo: "2", applyNo: "9912084", rmaNo: "RMA-77429-X", status: "APPLY", tranMemo: "web-request", entryDate: "2025-08-22 07:35:10", entryUser: "Alex Morgan" },
+  { id: 3, seqNo: "3", applyNo: "9912084", rmaNo: "RMA-77429-X", status: "ACCEPT", tranMemo: "confirmed", entryDate: "2025-08-22 08:12:40", entryUser: "Alex Morgan" },
+  { id: 4, seqNo: "4", applyNo: "9912084", rmaNo: "RMA-77429-X", status: "RECEIVE", tranMemo: "facility-in", entryDate: "2025-08-29 07:26:15", entryUser: "Taylor Reed" },
+  { id: 5, seqNo: "5", applyNo: "9912084", rmaNo: "RMA-77429-X", status: "KEYIN", tranMemo: "data-entry", entryDate: "2025-08-29 07:28:06", entryUser: "Taylor Reed" },
+  { id: 6, seqNo: "6", applyNo: "9912084", rmaNo: "RMA-77429-X", status: "REPAIR", tranMemo: "technician-assigned", entryDate: "2025-08-29 07:28:32", entryUser: "Taylor Reed" },
+  { id: 7, seqNo: "7", applyNo: "9912084", rmaNo: "RMA-77429-X", status: "SHIP", tranMemo: "outbound-ready", entryDate: "2025-09-12 07:29:56", entryUser: "Jordan Smith" },
+  { id: 8, seqNo: "8", applyNo: "9912084", rmaNo: "RMA-77429-X", status: "CLOSED", tranMemo: "completed", entryDate: "2025-09-12 07:31:44", entryUser: "Jordan Smith" },
 ];
 
 const quotationTransData: QuotationTrans[] = [
-  { id: 1, createDate: "2025-09-03 05:38:47", status: "PENDING", createUser: "Laney Chiu", memo: "Create Quotation(QUSBVT90024)" },
-  { id: 2, createDate: "2025-09-03 05:39:04", status: "PROCESSING", createUser: "Laney Chiu", memo: "Save Quotation(QUSBVT90024_1)" },
-  { id: 3, createDate: "2025-09-04 05:32:30", status: "SUBMITTING", createUser: "Brenda Chao", memo: "Notify(QUSBVT90024_1)(Mail to brayanchavez69351416@icloud.com)" },
-  { id: 4, createDate: "2025-09-05 10:15:17", status: "CHECK_OUT", createUser: "CHARGE_PAYPAL", memo: "Amount paid" },
-  { id: 5, createDate: "2025-09-05 10:16:05", status: "CHECK_OUT", createUser: "CHARGE_PAYPAL", memo: "Amount paid" },
-  { id: 6, createDate: "2025-09-12 07:30:32", status: "INV_PRINTED", createUser: "Huy Ngo", memo: "Invoice(QUSBVT90024_1)" },
+  { id: 1, createDate: "2025-09-03 05:38:47", status: "PENDING", createUser: "Casey Lane", memo: "New Quotation Generated (Q-ID-55821)" },
+  { id: 2, createDate: "2025-09-03 05:39:04", status: "PROCESSING", createUser: "Casey Lane", memo: "Saved Draft (Q-ID-55821_v1)" },
+  { id: 3, createDate: "2025-09-04 05:32:30", status: "SUBMITTING", createUser: "Riley Brooks", memo: "Email sent to customer for review" },
+  { id: 4, createDate: "2025-09-05 10:15:17", status: "CHECK_OUT", createUser: "PAYMENT_PROCESSOR", memo: "Transaction successful" },
+  { id: 5, createDate: "2025-09-05 10:16:05", status: "CHECK_OUT", createUser: "PAYMENT_PROCESSOR", memo: "Invoice updated" },
+  { id: 6, createDate: "2025-09-12 07:30:32", status: "INV_PRINTED", createUser: "Jordan Smith", memo: "Packing slip generated" },
 ];
 
 const messageTransData: MessageTrans[] = [
-  { id: 1, createDate: "2025-08-22 16:34:40", messageType: "EMAIL_en-US_RECEIVE", createUser: "System", transResult: "SUCCESS", autoManual: "AUTO", resend: "N", transferRmaCenter: "", memo: "Receive confirmation sent" },
-  { id: 2, createDate: "2025-09-04 05:32:30", messageType: "Quotation mail by Notify", createUser: "Brenda Chao", transResult: "SUCCESS", autoManual: "MANUAL", resend: "", transferRmaCenter: "", memo: "" },
-  { id: 3, createDate: "2025-09-12 07:31:45", messageType: "EMAIL_en-US_SHIP2", createUser: "Huy Ngo", transResult: "SUCCESS", autoManual: "AUTO", resend: "", transferRmaCenter: "", memo: "" },
+  { id: 1, createDate: "2025-08-22 16:34:40", messageType: "SYS_NOTIF_EN_RCV", createUser: "System_Auto", transResult: "SUCCESS", autoManual: "AUTO", resend: "N", transferRmaCenter: "", memo: "Auto-reply sent" },
+  { id: 2, createDate: "2025-09-04 05:32:30", messageType: "QUOTE_REVIEW_REQ", createUser: "Riley Brooks", transResult: "SUCCESS", autoManual: "MANUAL", resend: "", transferRmaCenter: "", memo: "Direct link shared" },
+  { id: 3, createDate: "2025-09-12 07:31:45", messageType: "SHIP_CONFIRM_EN", createUser: "Jordan Smith", transResult: "SUCCESS", autoManual: "AUTO", resend: "", transferRmaCenter: "", memo: "Tracking link shared" },
 ];
 
 const memoTransData: HeaderMemoTrans[] = [
-  { id: 1, memoType: "General", sourceSeq: 1, modifyDate: "2025-08-22 16:34:40", modifyUser: "Raheim R.", memo: "Customer requested expedited shipping if possible." },
-  { id: 2, memoType: "Problem Description", sourceSeq: 1, modifyDate: "2025-08-29 07:28:06", modifyUser: "JimmyYan", memo: "WARRANTY STATUS:IW PRODUCT ISSUE: Device dropped-Screen bent with chips." },
-  { id: 3, memoType: "Repair Solution", sourceSeq: 1, modifyDate: "2025-09-12 07:28:06", modifyUser: "Huy Ngo", memo: "1. Tech name: Tech 2.2 Tech Diagnosis Steps: CID case bent, replace LCD, LCD cover, LCD bezel." },
-  { id: 4, memoType: "repair report note", sourceSeq: 1, modifyDate: "2025-09-12 07:30:03", modifyUser: "Huy Ngo", memo: "Device dropped (CID). Replaced LCD-LCD cover and bezel. Keyboard. All function tests passed." },
-  { id: 5, memoType: "repair report note", sourceSeq: 1, modifyDate: "2025-11-10 00:36:42", modifyUser: "陳予文", memo: "Device dropped (CID). Replaced LCD-LCD cover and bezel. Keyboard. All function tests passed." },
-  { id: 6, memoType: "repair report note", sourceSeq: 1, modifyDate: "2025-12-08 13:33:59", modifyUser: "陳予文", memo: "Device dropped (CID). Replaced LCD-LCD cover and bezel. Keyboard. All function tests passed." },
-  { id: 7, memoType: "repair report note", sourceSeq: 1, modifyDate: "2025-12-30 17:06:42", modifyUser: "陳予文", memo: "Device dropped (CID). Replaced LCD-LCD cover and bezel. Keyboard. All function tests passed." },
-  { id: 8, memoType: "repair report note", sourceSeq: 1, modifyDate: "2026-01-25 21:12:26", modifyUser: "陳予文", memo: "Device dropped (CID). Replaced LCD-LCD cover and bezel. Keyboard. All function tests passed." },
-  { id: 9, memoType: "repair report note", sourceSeq: 1, modifyDate: "2026-01-30 15:23:49", modifyUser: "陳予文", memo: "Device dropped (CID). Replaced LCD-LCD cover and bezel. Keyboard. All function tests passed." },
+  { id: 1, memoType: "General", sourceSeq: 1, modifyDate: "2025-08-22 16:34:40", modifyUser: "Alex Morgan", memo: "Note: Standard shipping requested by user." },
+  { id: 2, memoType: "Problem Summary", sourceSeq: 1, modifyDate: "2025-08-29 07:28:06", modifyUser: "Taylor Reed", memo: "DIAGNOSIS: External impact noted on chassis; potential internal stress." },
+  { id: 3, memoType: "Repair Actions", sourceSeq: 1, modifyDate: "2025-09-12 07:28:06", modifyUser: "Jordan Smith", memo: "Verified: Housing replacement completed; stress test passed." },
+  { id: 4, memoType: "Final Report", sourceSeq: 1, modifyDate: "2025-09-12 07:30:03", modifyUser: "Jordan Smith", memo: "Cosmetic parts replaced. System functionality restored to factory specs." },
 ];
 
 export const rmaData: RmaData = {
   rmaInfo: {
-    rmaNo: "USBVT81287",
-    rmaCenter: "ChemUSA",
+    rmaNo: "RMA-77429-X",
+    rmaCenter: "Central_Hub_East",
     preSaleFlag: "N",
     issueDate2: new Date("2025-08-21"),
-    reasonLean: "None",
-    clientLean: "Brayan Chavez",
+    reasonLean: "Functional_Issue",
+    clientLean: "Jordan Smith",
     headerStatus: "CLOSED",
-    applyNo: "7856360",
-    issuer: "Raheim R.",
-    repairTypeLean: "(New)Repair",
-    custType: "ASUS-End-user",
+    applyNo: "9912084",
+    issuer: "Alex Morgan",
+    repairTypeLean: "Standard_Repair",
+    custType: "Partner-Retail",
     customerDOA: "N",
-    customerPN: "CPN-456",
+    customerPN: "X-PN-00921",
     closedDate: new Date("2025-09-11"),
-    destPort: "LAX",
-    shTransactionID: "SH-TR-987",
+    destPort: "SEA",
+    shTransactionID: "TRX-ID-5512",
     applyQty: 1,
-    transferRmaNumber: "TR-RMA-555",
-    transactionID: "TID-XYZ",
-    serviceType: "FEDEX_GROUND",
-    fedexNo: "791905862250",
-    fedexUrl: "https://www.fedex.com/fedextrack/?trknbr=791905862250",
-    fedexMessage: "Success",
-    signatureOption: "INDIRECT",
-    reasonCode: "PUR",
-    createDept: "STARTEK_JM",
-    callCase: "N2508024988-0001",
+    transferRmaNumber: "X-TR-8812",
+    transactionID: "TID-ABC-992",
+    serviceType: "GROUND_PRIORITY",
+    fedexNo: "900188277312",
+    fedexUrl: "https://www.track-service.com/id=900188277312",
+    fedexMessage: "Delivered_To_Front_Desk",
+    signatureOption: "REQUIRED_ADULT",
+    reasonCode: "WARR_VAL",
+    createDept: "LOG_SUPPORT_01",
+    callCase: "CASE-992812-A",
     createDate: new Date("2025-08-22T16:34:40Z"),
-    lastModifyDept: "STARTEK_JM",
+    lastModifyDept: "LOG_SUPPORT_01",
     lastModifyDate: new Date("2025-08-22T16:34:40Z"),
   },
   customerInfo: {
-    contact: "Brayan Chavez",
-    firstName: "Brayan Chavez",
-    lastName: "",
-    member: "REGULAR",
-    companyName: "ASUS US",
-    phoneLean: "5052040948",
-    mobileLean: "5059990000",
-    email: "brayanchavez69351416@icloud.com",
+    contact: "Jordan Smith",
+    firstName: "Jordan",
+    lastName: "Smith",
+    member: "VIP_CLIENT",
+    companyName: "Global Tech Solutions",
+    phoneLean: "5125550199",
+    mobileLean: "5125550244",
+    email: "j.smith@sample-corp.org",
     privacyPolicyClause: "Y",
-    customerMemo: `2026-05-21
-USBVT81285: Deleted RMA: Email Issue`,
+    customerMemo: `2026-06-12
+Update: System profile verified. Preferred contact via email only.`,
   },
   products: [
     ...Array.from({ length: 20 }, (_, i) => {
       const productId = i + 1;
-      const sn = i % 2 === 0 ? `N6NXCV018${100000 + i * 11}D` : `SCNRKD003${6950 + i}A`;
+      const sn = i % 2 === 0 ? `X9YZAA${200000 + i * 22}S` : `Y8TRQQ${7712 + i}K`;
       
       const summaryStatuses: ("CLOSED" | "FINALTEST" | "IN_REPAIR" | "PENDING")[] = ["CLOSED", "FINALTEST", "IN_REPAIR", "PENDING"];
       const summaryStatus = summaryStatuses[i % summaryStatuses.length];
@@ -341,16 +336,16 @@ USBVT81285: Deleted RMA: Email Issue`,
       let sliceEndIndex = 0;
       switch(summaryStatus) {
         case 'PENDING':
-            sliceEndIndex = 1; // KEYIN
+            sliceEndIndex = 1;
             break;
         case 'IN_REPAIR':
-            sliceEndIndex = 5; // to second REPAIR
+            sliceEndIndex = 5;
             break;
         case 'FINALTEST':
-            sliceEndIndex = 6; // to FINALTEST
+            sliceEndIndex = 6;
             break;
         case 'CLOSED':
-            sliceEndIndex = 8; // full list
+            sliceEndIndex = 8;
             break;
       }
       
@@ -358,111 +353,109 @@ USBVT81285: Deleted RMA: Email Issue`,
         id: (productId - 1) * allItemStatusSteps.length + j + 1,
         sn: sn,
         status: status,
-        repairResult: j === 2 ? 'Pretest To Repair' : j === 3 ? '[WB16] Wait for quotation review' : '',
-        entryDate: `2025-08-${28 + j} 14:28:32`,
-        entryUser: j % 2 === 0 ? 'JimmyYan' : 'Laney Chiu',
+        repairResult: j === 2 ? 'Assigned to Lab' : j === 3 ? 'Awaiting Quote Approval' : '',
+        entryDate: `2025-08-${28 + j} 10:12:44`,
+        entryUser: j % 2 === 0 ? 'Taylor Reed' : 'Casey Lane',
       }));
 
       const latestStatus = itemStatusHistory.length > 0 ? itemStatusHistory[itemStatusHistory.length - 1].status : 'PENDING';
 
       const problemDescriptions = [
-        `WARRANTY STATUS: IW\nPRODUCT ISSUE: Device dropped - Screen bent with chips.`,
-        `WARRANTY STATUS: OW\nPRODUCT ISSUE: Unit does not power on. Liquid damage suspected.`,
-        `WARRANTY STATUS: IW\nPRODUCT ISSUE: Keyboard not responding. Several keys are stuck.`,
-        `WARRANTY STATUS: IW\nPRODUCT ISSUE: Battery drains very quickly and overheats during charging.`
+        `SYMPTOM: Intermittent power loss. Chassis shows minor distortion on right bezel.`,
+        `SYMPTOM: Display artifacts on startup. System shuts down unexpectedly under load.`,
+        `SYMPTOM: Primary input method unresponsive. Several tactile elements feel obstructed.`,
+        `SYMPTOM: Thermal regulation issues. Fans running at max RPM with high idle temperatures.`
       ];
       const repairSolutions = [
-          `1. Tech name: Tech ${productId}\n2. Tech Diagnosis Steps:\n   CID: case bent, replace LCD, LCD cover, LCD bezel.\n   Replaced keyboard assembly.\n3. Aging Test (Y/NA): Y\n4. Jig board (Y/NA): N\n5. EC Reset (Y/N/NA): Y\n6. RE-OS (Y/NA): Y`,
-          `1. Tech name: Tech ${productId}\n2. Tech Diagnosis Steps:\n   Liquid damage confirmed on motherboard. Replaced motherboard.\n   Cleaned all internal components.\n3. Aging Test (Y/NA): Y\n4. Jig board (Y/NA): N\n5. EC Reset (Y/N/NA): Y\n6. RE-OS (Y/NA): Y`,
+          `DIAGNOSIS: Thermal paste degradation and hinge misalignment. Cleaned internals, re-applied cooling solution, and recalibrated mechanical parts. All stress tests passed.`,
+          `DIAGNOSIS: Faulty GPU voltage regulator found on mainboard. Swapped defective components, updated firmware to latest stable version. Full system validation successful.`,
       ];
       const accessoryValues = [
-        "Power Adapter, Power Cord",
-        "Original Box, User Manual",
-        "Stylus Pen",
-        "No accessories provided"
+        "Universal AC Adapter, Cable Bundle",
+        "Original Packaging, Quick Start Guide",
+        "Stylus, Travel Sleeve",
+        "Unit only"
       ];
-      const newPartNo = `90NR0II5-M00${100 + i}`;
+      const newPartNo = `PN-PART-X${500 + i}-REV2`;
       const isCid = i % 3 === 0;
 
-      // Special case for demonstrate scrolling: product index 1 has 10 claim items
       const claimCount = i === 1 ? 10 : (i === 0 ? 1 : 5);
 
       return {
         id: productId,
         sn: sn,
         status: latestStatus,
-        productType: "GAMING NOTEBOOK (System)",
+        productType: "Advanced Computing Station",
         productSN: sn,
-        model: `G${614 + (i%5)}JIR-XS${96 - (i%5)}`,
-        partNo: `90NR0IG5-M000S${i}`,
-        warranty: `IW (2026-05-${21 + (i % 5)})`,
-        eta: new Date(`2026-01-${1 + i}`),
-        modifyUser: i % 2 === 0 ? "Robert Chen" : "Jane Doe",
-        modifyDate: `2025-11-${1 + i}`,
+        model: `X-Station-${100 + (i%5)}-Pro`,
+        partNo: `PN-CORE-ABC-${i}00`,
+        warranty: `Standard_Cover (Valid: 2026-12-${10 + (i % 5)})`,
+        eta: new Date(`2026-02-${5 + i}`),
+        modifyUser: i % 2 === 0 ? "Morgan Chen" : "Pat Walker",
+        modifyDate: `2025-11-${10 + i}`,
         memo: "*****",
         problemDescription: problemDescriptions[i % problemDescriptions.length],
         repairSolution: repairSolutions[i % repairSolutions.length],
         accessory: accessoryValues[i % accessoryValues.length],
-        chargeFee: 500.00 + (productId * 25.5),
+        chargeFee: 450.00 + (productId * 12.0),
         cid: isCid,
-        cidReasonCode: isCid ? `CID-RC-${productId}` : "",
-        cidReasonMemo: i % 3 === 0 ? `Full CID reason memo for product ${productId}. This provides additional context on the physical damage observed.` : "",
-        cidNoChargeReason: isCid ? "Management approval for first-time exception" : "",
+        cidReasonCode: isCid ? `R-CODE-99-${productId}` : "",
+        cidReasonMemo: i % 3 === 0 ? `Detailed investigation note for product ${productId}. Verified external impact indicators on the main frame.` : "",
+        cidNoChargeReason: isCid ? "Exception granted per regional policy" : "",
         shipInInfo: {
-          firstName: "Brayan Chavez",
-          shippingTypeDesc: 'Mail In/Out',
-          forwarder: 'FEDEX_US',
-          trackingNo: '791905862250',
+          firstName: "Jordan Smith",
+          shippingTypeDesc: 'Inbound_Logistics',
+          forwarder: 'UPS_LOGISTICS',
+          trackingNo: '1Z992A881273',
           pickupDateTime: '',
-          deliveredDateTime: '2025-08-29 01:51:00',
-          city: 'SANTA FE',
-          state: 'NM',
+          deliveredDateTime: '2025-08-29 09:30:00',
+          city: 'AUSTIN',
+          state: 'TX',
           country: 'US',
-          zip: '87507',
-          address: '45 Los Pinos Rd #13 SANTA FE NM 87507, USA',
-          fullAddr: '45 Los Pinos Rd #13 SANTA FE NM 87507, USA,USA',
+          zip: '78701',
+          address: '100 Congress Ave, Austin, TX 78701',
+          fullAddr: '100 Congress Ave, Austin, TX 78701, USA',
           onSiteDistance: '',
         },
         shipOutInfo: {
-          firstName: "Brayan Chavez",
-          shippingTypeDesc: "Mail In/Out",
-          shipoutForwarder: "FEDEX_US",
-          shipoutTrackingNo: "884310251916",
-          pickupDateTime: "2025-09-13 05:01:00",
-          deliveredDateTime: "2025-09-16 06:26:00",
-          city: "SANTA FE",
-          state: "NM",
+          firstName: "Jordan Smith",
+          shippingTypeDesc: "Outbound_Logistics",
+          shipoutForwarder: "UPS_LOGISTICS",
+          shipoutTrackingNo: '1Z992B229100',
+          pickupDateTime: "2025-09-13 14:00:00",
+          deliveredDateTime: "2025-09-16 11:45:00",
+          city: "AUSTIN",
+          state: "TX",
           country: "US",
-          zip: "87507",
-          address: "45 Los Pinos Rd #13 SANTA FE NM 87507, USA",
-          fullAddr: "45 Los Pinos Rd #13 SANTA FE NM 87507, USA,USA",
+          zip: "78701",
+          address: "100 Congress Ave, Austin, TX 78701",
+          fullAddr: "100 Congress Ave, Austin, TX 78701, USA",
           onSiteDistance: "",
-          // Compatibility fallbacks
-          forwarder: "FEDEX_US",
-          trackingNo: "884310251916",
+          forwarder: "UPS_LOGISTICS",
+          trackingNo: '1Z992B229100',
         },
         claimCodeList: Array.from({ length: claimCount }, (__, j) => ({
           id: `${productId}-${j + 1}`,
           seqNo: `${j + 1}`,
-          claimType: i === 0 && j === 0 ? 'Customer' : 'Hardware',
-          claimGroup: i === 0 && j === 0 ? 'External mechanism parts and appearance problem' : `CG0${(j % 3) + 1}`,
-          claimCode: i === 0 && j === 0 ? 'Cosmetic parts or Keycap has (Scratch, Crack, Dent, Bump, Dirty, Paint peeling off) or Loose / missing screws' : `[CODE-${productId}-${j + 1}] Generic cosmetic or functional issue description.`,
-          frequency: 'Always',
-          connectivity: 'N/A',
-          scenario: 'During General Use',
-          callCase: i === 0 && j === 0 ? 'N2508024898-0001' : `N250802${4000 + productId}-${j}`
+          claimType: i === 0 && j === 0 ? 'Mechanical' : 'Electronic',
+          claimGroup: i === 0 && j === 0 ? 'External Chassis / Cosmetic issues' : `GRP-X${(j % 3) + 1}`,
+          claimCode: i === 0 && j === 0 ? 'Minor surface abrasion on top cover or palm rest' : `[ERR-${productId}-${j + 1}] Component validation error or functional drift.`,
+          frequency: 'Constant',
+          connectivity: 'Offline_Mode',
+          scenario: 'During heavy computational tasks',
+          callCase: i === 0 && j === 0 ? 'CASE-992122-Z' : `CASE-900${8000 + productId}-${j}`
         })),
         quotation: {
-          quotationInvoice: `REP-USBVT81287-${productId}`,
-          quotationInvoiceDate: `2026-02-01 22:23:30`,
-          itemTotal: 604.16 + (i * 10),
-          eWasteFee: 0.00,
-          salesTax: 49.48 + (i * 0.5),
-          balanceDue: 653.64 + (i * 10.5),
+          quotationInvoice: `INV-X-9921-${productId}`,
+          quotationInvoiceDate: `2026-03-01 10:15:22`,
+          itemTotal: 580.00 + (i * 5),
+          eWasteFee: 2.50,
+          salesTax: 42.12 + (i * 0.25),
+          balanceDue: 624.62 + (i * 5.25),
           items: [
-            { id: '1', serialNo: sn, partNo: '18010-16023300', partDescription: "LCD 16.0' WQXGA WV", warrantyType: 'IW/CID', qty: 1, unitPrice: 322.12, subtotal: 322.12, discount: 0.00, total: 322.12 },
-            { id: '2', serialNo: sn, partNo: newPartNo, partDescription: 'G614JVR-3C LCD COV', warrantyType: 'IW/CID', qty: 1, unitPrice: 48.65, subtotal: 48.65, discount: 0.00, total: 48.65 },
-            { id: '3', serialNo: sn, partNo: 'ACX01-000300NR', partDescription: 'CSC LABOR FEE', warrantyType: 'IW/CID', qty: 1, unitPrice: 60.00 + i, subtotal: 60.00 + i, discount: 0.00, total: 60.00 + i },
+            { id: '1', serialNo: sn, partNo: 'PN-MOD-99218', partDescription: 'OLED Display Module 15.6', warrantyType: 'OUT_OF_WARR', qty: 1, unitPrice: 310.00, subtotal: 310.00, discount: 0.00, total: 310.00 },
+            { id: '2', serialNo: sn, partNo: newPartNo, partDescription: 'Aluminum Chassis Shell', warrantyType: 'OUT_OF_WARR', qty: 1, unitPrice: 85.00, subtotal: 85.00, discount: 0.00, total: 85.00 },
+            { id: '3', serialNo: sn, partNo: 'PN-LABOR-01', partDescription: 'Professional Technical Service', warrantyType: 'OUT_OF_WARR', qty: 1, unitPrice: 75.00 + i, subtotal: 75.00 + i, discount: 0.00, total: 75.00 + i },
           ]
         },
         kboData: generateKboData(productId, sn),
@@ -472,11 +465,11 @@ USBVT81285: Deleted RMA: Email Issue`,
             id: `${productId}-1`,
             testResult: 'PASS', 
             serialNo: sn, 
-            rmaNo: 'USBVT81287', 
-            testId: 'ShiBin', 
-            toolVersion: '1.2.5.B_exeversion_1.2.5.0', 
-            testType: 'WTP', 
-            uploadDate: `2025/9/12  07:07:29` 
+            rmaNo: 'RMA-77429-X', 
+            testId: 'LAB-STATION-X', 
+            toolVersion: 'v2.8.1_Build_2025', 
+            testType: 'FUNC_VAL', 
+            uploadDate: `2025/09/12 07:07:29` 
           },
         ],
         itemStatusData: itemStatusHistory,
@@ -484,86 +477,32 @@ USBVT81285: Deleted RMA: Email Issue`,
         attachmentList: [
           {
             id: `${productId}-1`,
-            fileName: 'USBVT81287.jpg',
-            type: 'CID',
+            fileName: 'LOG_99281.jpg',
+            type: 'VISUAL_PROOF',
             comment: '',
-            createDate: '45903.2260416667'
-          },
-          {
-            id: `${productId}-2`,
-            fileName: 'SCNRKD00036950A.jpg',
-            type: 'CID',
-            comment: '',
-            createDate: '2025-09-03 05:25:30'
-          },
-          {
-            id: `${productId}-3`,
-            fileName: '81287.jpg',
-            type: 'CID',
-            comment: '',
-            createDate: '2025-09-03 05:25:30'
+            createDate: '45903.5512'
           }
         ],
         onSiteHistory: [
           {
             id: `${productId}-1`,
             seqNo: '1',
-            type: 'Appointment',
-            orgAppliedSn: 'SAMPMV009916',
-            contactDateTime: '2025-12-25 13:07:10',
-            contactResult: '[CR01] Success, schedule time confirmed',
-            appointmentDateTime: '2025-12-01 16:00:00',
-            onSiteDistance: 'ZONE1',
+            type: 'Scheduled_Service',
+            orgAppliedSn: 'X-9928-SAMP',
+            contactDateTime: '2025-12-20 10:00:00',
+            contactResult: 'Confirmed by user',
+            appointmentDateTime: '2025-12-22 14:00:00',
+            onSiteDistance: 'REG_01',
             appointmentTimes: '1',
             postponeReason: '',
-            reScheduleReason: '[C02] Customer requested another date',
-            onSiteDateTime: '',
-            arriveDateTime: '',
-            finishedDateTime: '',
-            onSiteResult: '',
-            onSiteTimes: '',
-            engineer: '工程师2',
-            approvalStatus: ''
-          },
-          {
-            id: `${productId}-2`,
-            seqNo: '2',
-            type: 'Appointment',
-            orgAppliedSn: 'SAMPMV009916',
-            contactDateTime: '2025-12-26 11:55:41',
-            contactResult: '[CR01] Success, schedule time confirmed',
-            appointmentDateTime: '2025-12-27 13:00:00',
-            onSiteDistance: 'ZONE1',
-            appointmentTimes: '2',
-            postponeReason: '',
             reScheduleReason: '',
             onSiteDateTime: '',
             arriveDateTime: '',
             finishedDateTime: '',
             onSiteResult: '',
             onSiteTimes: '',
-            engineer: '雷萍',
-            approvalStatus: ''
-          },
-          {
-            id: `${productId}-3`,
-            seqNo: '3',
-            type: 'On Site',
-            orgAppliedSn: 'SAMPMV009916',
-            contactDateTime: '',
-            contactResult: '',
-            appointmentDateTime: '',
-            onSiteDistance: '',
-            appointmentTimes: '',
-            postponeReason: '',
-            reScheduleReason: '',
-            onSiteDateTime: '2025-12-26 11:55:43',
-            arriveDateTime: '2025-12-26 11:55:45',
-            finishedDateTime: '2025-12-26 11:55:47',
-            onSiteResult: '[D01] Success, repair done.',
-            onSiteTimes: '1',
-            engineer: '雷萍',
-            approvalStatus: ''
+            engineer: 'Lee P.',
+            approvalStatus: 'VERIFIED'
           }
         ]
       };
@@ -578,28 +517,28 @@ USBVT81285: Deleted RMA: Email Issue`,
 
 function generateKboData(productId: number, sn: string): KboItem[] {
     const items: KboItem[] = [];
-    for (let i = 0; i < 20; i++) {
+    for (let i = 0; i < 5; i++) {
         items.push({
             id: `${productId}-${i}`,
-            repairDetailSeq: '2',
+            repairDetailSeq: '1',
             kboSeq: '1',
-            requestType: 'WEB_REPLACE',
+            requestType: 'PART_EXCHANGE',
             kboStatus: 'CLOSED',
-            kboAction: 'REPLACED',
-            kboCharge: 'CID',
-            orderType: 'Manually',
-            partGroup: 'LCD PANEL',
-            brandOrgSn: '18010-1606020064BJ036TM',
-            orgPn: '18010-16040200',
-            orgPnDesc: "LCD 16.0' WQXGA WV EDP 240HZ",
-            brandNewSn: '',
-            newPn: '18010-16023300',
-            newPnDesc: "LCD 16.0' WQXGA WV EDP 240HZ",
-            applyDate: '2025/9/3 05:31',
-            allocatedDate: '2025/9/3 05:32',
-            bookDate: '2025/9/9 01:20',
-            readyDate: '2025/9/9 01:20',
-            kboNo: 'CHEMUSA-2212-T90208434',
+            kboAction: 'SWAPPED',
+            kboCharge: 'PAID',
+            orderType: 'Auto_Process',
+            partGroup: 'DISPLAY_UNIT',
+            brandOrgSn: `SN-OLD-${productId}-${i}`,
+            orgPn: 'PN-992-001',
+            orgPnDesc: "Hi-Res Display Panel 240Hz",
+            brandNewSn: `SN-NEW-${productId}-${i}`,
+            newPn: 'PN-992-001-REV',
+            newPnDesc: "Hi-Res Display Panel 240Hz",
+            applyDate: '2025/9/3 08:30',
+            allocatedDate: '2025/9/3 08:35',
+            bookDate: '2025/9/9 10:20',
+            readyDate: '2025/9/9 10:20',
+            kboNo: 'ORDER-992812-X',
             ecd: ''
         });
     }
@@ -608,26 +547,26 @@ function generateKboData(productId: number, sn: string): KboItem[] {
   
 function generateRepairDetailData(productId: number, sn: string): RepairDetailItem[] {
     const items: RepairDetailItem[] = [];
-    for (let i = 0; i < 20; i++) {
+    for (let i = 0; i < 5; i++) {
         items.push({
             id: `${productId}-${i}`,
-            repairDetailSeq: '2',
+            repairDetailSeq: '1',
             kboSeq: '',
-            claimCode: 'Cosmetic parts or Keycap has (Scratch, Crack, Dent, Bump, Dirty, Paint peeling off) or Loose / missing screws',
-            problemGroup: 'Mechanical Error',
-            problemCode: 'Panel Broken/leakage in the inner layer',
-            actionGroup: 'Repair OK',
-            actionCode: 'Add or replace new parts can solve the problem',
-            actionSubReasonCode: 'Replace new parts to solve the problem',
-            orgSn: '18010-1606020064BJ036TM',
-            orgPartSn: '18010-16040200',
-            orgPartDesc: "LCD 16.0' WQXGA WV EDP 240HZ",
-            newSn: '',
-            newPartSn: '18010-16023300',
-            newPartDesc: "LCD 16.0' WQXGA WV EDP 240HZ",
+            claimCode: 'Component failure / structural stress noted during inspection',
+            problemGroup: 'Functional Analysis',
+            problemCode: 'Surface damage to internal connective elements',
+            actionGroup: 'Standard Fix',
+            actionCode: 'Replacement of identified non-conforming part',
+            actionSubReasonCode: 'Modular swap completed',
+            orgSn: `SAMP-ORG-${i}`,
+            orgPartSn: 'PART-ABC-1',
+            orgPartDesc: "Secondary logic board assembly",
+            newSn: `SAMP-NEW-${i}`,
+            newPartSn: 'PART-ABC-1-V2',
+            newPartDesc: "Secondary logic board assembly",
             exceptionCode: '',
             exceptionSubReasonCode: '',
-            repairEng: 'Huy Ngo',
+            repairEng: 'Jordan Smith',
             modifyDate: '2025/9/11'
         });
     }
@@ -635,175 +574,59 @@ function generateRepairDetailData(productId: number, sn: string): RepairDetailIt
 };
 
 function generateBusinessLogData(productId: number, sn: string): BusinessLogItem[] {
-    const operators = ["Agent-Smith", "Tech-01", "Tech-02", "John Doe", "Jane Doe", "Robert Chen", "JimmyYan", "Huy Ngo"];
+    const operators = ["Operator-A", "Operator-B", "Tech-X", "Jordan Smith", "Taylor Reed", "Casey Lane", "Riley Brooks"];
     
     const logs: BusinessLogItem[] = [];
     
-    // Original initial logs
     logs.push({
         id: `${productId}-1`,
-        time: `2024-07-15 11:45:03`,
-        operator: operators[productId % 4],
-        operating: 'Create RMA',
-        operatingUnit: `RMA-202407-00${productId}`,
+        time: `2025-08-21 11:00:00`,
+        operator: operators[productId % 7],
+        operating: 'Initialize RMA',
+        operatingUnit: `RMA-UNIT-992`,
         manipulateObjects: sn,
-        description: `RMA created for customer for SN ${sn}.`
+        description: `Synthetic system entry for SN ${sn}.`
     });
     logs.push({
         id: `${productId}-2`,
-        time: `2024-07-16 09:00:21`,
-        operator: operators[((productId + 1) % 4) + 4],
-        operating: 'Start Repair',
-        operatingUnit: `RMA-202407-00${productId}`,
+        time: `2025-08-22 09:30:00`,
+        operator: operators[(productId + 1) % 7],
+        operating: 'Logistics Assigned',
+        operatingUnit: `RMA-UNIT-992`,
         manipulateObjects: sn,
-        description: 'Began diagnostics.'
-    });
-     logs.push({
-        id: `${productId}-3`,
-        time: `2024-07-21 15:30:12`,
-        operator: operators[((productId + 2) % 4) + 4],
-        operating: 'Final Test',
-        operatingUnit: `RMA-202407-00${productId}`,
-        manipulateObjects: sn,
-        description: 'All tests passed.'
-    });
-    logs.push({
-        id: `${productId}-4`,
-        time: `2024-07-22 10:05:00`,
-        operator: operators[(productId + 3) % 4],
-        operating: 'Update Status',
-        operatingUnit: `RMA-202407-00${productId}`,
-        manipulateObjects: sn,
-        description: 'Status changed to Case Closed'
+        description: 'Tracking label generated for inbound shipment.'
     });
 
-    // Appended logs from user task
     const newLogs: Omit<BusinessLogItem, 'id'>[] = [
         {
           "time":"2025-11-05 15:54:07",
-          "operator":"RobertZW Chen(陳子文)",
-          "operating":"view",
-          "operatingUnit":"RMA",
-          "manipulateObjects":"USBVT81287",
-          "description":""
-        },
-        {
-          "time":"2025-11-05 06:38:31",
-          "operator":"RobertZW Chen(陳子文)",
-          "operating":"view",
-          "operatingUnit":"RMA",
-          "manipulateObjects":"USBVT81287",
-          "description":""
-        },
-        {
-          "time":"2025-11-05 05:55:33",
-          "operator":"RobertZW Chen(陳子文)",
-          "operating":"view",
-          "operatingUnit":"RMA",
-          "manipulateObjects":"USBVT81287",
-          "description":""
-        },
-        {
-          "time":"2025-11-05 05:50:54",
-          "operator":"RobertZW Chen(陳子文)",
-          "operating":"view",
-          "operatingUnit":"RMA",
-          "manipulateObjects":"USBVT81287",
+          "operator":"Pat Walker",
+          "operating":"Access_View",
+          "operatingUnit":"SYS_RMA",
+          "manipulateObjects":"RMA-77429-X",
           "description":""
         },
         {
           "time":"2025-09-29 12:10:23",
-          "operator":"Lemar T.",
-          "operating":"view",
-          "operatingUnit":"RMA",
-          "manipulateObjects":"USBVT81287",
-          "description":""
-        },
-        {
-          "time":"2025-09-11 11:27:53",
-          "operator":"Jeffrey G.",
-          "operating":"view",
-          "operatingUnit":"RMA",
-          "manipulateObjects":"USBVT81287",
-          "description":""
-        },
-        {
-          "time":"2025-09-01 11:17:01",
-          "operator":"Lemar T.",
-          "operating":"view",
-          "operatingUnit":"RMA",
-          "manipulateObjects":"USBVT81287",
-          "description":""
-        },
-        {
-          "time":"2025-08-21 16:35:00",
-          "operator":"Raheim R.",
-          "operating":"view",
-          "operatingUnit":"RMA",
-          "manipulateObjects":"USBVT81287",
-          "description":""
-        },
-        {
-          "time":"2025-08-21 16:35:00",
-          "operator":"Raheim R.",
-          "operating":"Fedex",
-          "operatingUnit":"RMA",
-          "manipulateObjects":"USBVT81287",
-          "description":""
-        },
-        {
-          "time":"2025-08-21 16:35:00",
-          "operator":"Raheim R.",
-          "operating":"Create FedEx Label",
-          "operatingUnit":"RMA",
-          "manipulateObjects":"USBVT81287",
-          "description":"The Rma Create FedEx Success."
-        },
-        {
-          "time":"2025-08-21 16:34:51",
-          "operator":"Raheim R.",
-          "operating":"view",
-          "operatingUnit":"RMA",
-          "manipulateObjects":"USBVT81287",
-          "description":""
-        },
-        {
-          "time":"2025-08-21 16:34:48",
-          "operator":"Raheim R.",
-          "operating":"view",
-          "operatingUnit":"RMA",
-          "manipulateObjects":"USBVT81287",
+          "operator":"Riley Brooks",
+          "operating":"Status_Check",
+          "operatingUnit":"SYS_RMA",
+          "manipulateObjects":"RMA-77429-X",
           "description":""
         },
         {
           "time":"2025-08-21 16:34:40",
-          "operator":"Raheim R.",
-          "operating":"auto create RMA",
-          "operatingUnit":"RMA",
-          "manipulateObjects":"USBVT81287",
-          "description":"ClaimGroup = External mechanism parts and appearance problem\nClaimCode = Cosmetic parts or Keycap has (Scratch, Crack, Dent, Bump, Dirty, Paint peeling off) or Loose / missing screws\nFrequency = null\nConnectivity = null\nScenario = null\nAccessory = null"
-        },
-        {
-          "time":"2025-08-21 16:34:40",
-          "operator":"Raheim R.",
-          "operating":"add",
-          "operatingUnit":"RMA",
-          "manipulateObjects":"USBVT81287",
-          "description":""
-        },
-        {
-          "time":"2025-08-21 16:33:34",
-          "operator":"Raheim R.",
-          "operating":"Claim Code Get Api Info",
-          "operatingUnit":"RMA",
-          "manipulateObjects":"USBVT81287",
-          "description":"request = {\"serialNo\":\"SCNRKD00036950A\",\"country\":\"US\",\"description\":\"WARRANTY STATUS:IW PRODUCT ISSUE: Device dropped-Screen bent with chips\"}\n\nresponse = {\"code\":\"success\",\"message\":\"Success\",\"data\":{\"claimInfoResponse\":[{\"group\":\"NBEG00\",\"code\":\"NBEG01\",\"claimFrequency\":{\"necessary\":0}},{\"group\":\"NBEG00\",\"code\":\"NBEG02\",\"claimFrequency\":{\"necessary\":0}},{\"group\":\"NBEG00\",\"code\":\"NBEG05\",\"claimFrequency\":{\"necessary\":0}},{\"group\":\"NBEG00\",\"code\":\"NBEG06\",\"claimFrequency\":{\"necessary\":0}}]}}\n\nCost 882 milliseconds"
+          "operator":"Alex Morgan",
+          "operating":"Automatic_Draft_RMA",
+          "operatingUnit":"SYS_RMA",
+          "manipulateObjects":"RMA-77429-X",
+          "description":"Synthetic generated: Claim category = Structural / Cosmetic; Details = Surface wear identified during intake."
         }
     ];
 
     newLogs.forEach((item, idx) => {
         logs.push({
-            id: `${productId}-append-${idx}`,
+            id: `${productId}-log-${idx}`,
             ...item
         });
     });
