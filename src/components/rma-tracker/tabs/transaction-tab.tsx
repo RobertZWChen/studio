@@ -1,42 +1,20 @@
+
 "use client";
 
 import { GroupBox } from "../group-box";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area";
 import { Input } from "@/components/ui/input";
-import type { RmaData } from "@/lib/rma-data";
+import type { RmaData, Product } from "@/lib/rma-data";
 
 interface TransactionTabProps {
   rmaData: RmaData;
-  selectedProduct: any;
+  selectedProduct: Product;
 }
 
-export function TransactionTab({ rmaData }: TransactionTabProps) {
-    const { quotationTransData, messageTransData, memoTransData } = rmaData;
-
-    const headerStatusRows = [
-        { seqNo: "1", applyNo: "7856360", rmaNo: "USBVT81287", status: "PENDING", memo: "repair-rest", date: "2025-08-22 07:34:40", user: "Raheim R." },
-        { seqNo: "2", applyNo: "7856360", rmaNo: "USBVT81287", status: "APPLY", memo: "repair-rest", date: "2025-08-22 07:34:40", user: "Raheim R." },
-        { seqNo: "3", applyNo: "7856360", rmaNo: "USBVT81287", status: "ACCEPT", memo: "repair-rest", date: "2025-08-22 07:34:40", user: "Raheim R." },
-        { seqNo: "4", applyNo: "7856360", rmaNo: "USBVT81287", status: "RECEIVE", memo: "", date: "2025-08-29 07:26:15", user: "JimmyYan" },
-        { seqNo: "5", applyNo: "7856360", rmaNo: "USBVT81287", status: "KEYIN", memo: "", date: "2025-08-29 07:28:06", user: "JimmyYan" },
-        { seqNo: "6", applyNo: "7856360", rmaNo: "USBVT81287", status: "REPAIR", memo: "repair-web submitToRepair", date: "2025-08-29 07:28:32", user: "JimmyYan" },
-        { seqNo: "7", applyNo: "7856360", rmaNo: "USBVT81287", status: "SHIP", memo: "", date: "2025-09-12 07:29:56", user: "Huy Ngo" },
-        { seqNo: "8", applyNo: "7856360", rmaNo: "USBVT81287", status: "CLOSED", memo: "", date: "2025-09-12 07:31:44", user: "Huy Ngo" },
-    ];
-
-    const itemStatusRows = [
-        { rmaNo: "USBVT81287", sn: "SCNRKD00036950A", status: "KEYIN", memo: "90NR0IG5-M000S0", date: "2025-08-29 07:28:06", user: "JimmyYan" },
-        { rmaNo: "USBVT81287", sn: "SCNRKD00036950A", status: "PRETEST", memo: "", date: "2025-08-29 07:28:32", user: "JimmyYan" },
-        { rmaNo: "USBVT81287", sn: "SCNRKD00036950A", status: "REPAIR", memo: "Pretest To Repair", date: "2025-09-03 05:28:15", user: "Laney Chiu" },
-        { rmaNo: "USBVT81287", sn: "SCNRKD00036950A", status: "WAIT", memo: "[WB16] Wait for quotation review", date: "2025-09-03 05:38:47", user: "Laney Chiu" },
-        { rmaNo: "USBVT81287", sn: "SCNRKD00036950A", status: "REPAIR", memo: "RESUME", date: "2025-09-04 05:32:29", user: "Brenda Chao" },
-        { rmaNo: "USBVT81287", sn: "SCNRKD00036950A", status: "WAIT", memo: "[WF8] Wait for Customer Confirmation-Charge", date: "2025-09-04 05:32:29", user: "Brenda Chao" },
-        { rmaNo: "USBVT81287", sn: "SCNRKD00036950A", status: "REPAIR", memo: "RESUME", date: "2025-09-05 10:15:17", user: "CHARGE_PAYPAL" },
-        { rmaNo: "USBVT81287", sn: "SCNRKD00036950A", status: "FINALTEST", memo: "PASS", date: "2025-09-12 07:29:50", user: "Huy Ngo" },
-        { rmaNo: "USBVT81287", sn: "SCNRKD00036950A", status: "SHIP", memo: "", date: "2025-09-12 07:29:56", user: "Huy Ngo" },
-        { rmaNo: "USBVT81287", sn: "SCNRKD00036950A", status: "CLOSED", memo: "O-CID;", date: "2025-09-12 07:31:44", user: "Huy Ngo" },
-    ];
+export function TransactionTab({ rmaData, selectedProduct }: TransactionTabProps) {
+    const { quotationTransData, messageTransData, memoTransData, headerStatusData } = rmaData;
+    const itemStatusRows = selectedProduct.itemStatusData;
 
     return (
         <div className="flex-1 min-w-0 overflow-hidden flex flex-col">
@@ -57,7 +35,7 @@ export function TransactionTab({ rmaData }: TransactionTabProps) {
                                     </TableRow>
                                 </TableHeader>
                                 <TableBody>
-                                    {headerStatusRows.map((row, idx) => (
+                                    {headerStatusData.map((row, idx) => (
                                         <TableRow key={idx} className="border-b border-muted-foreground/20 hover:bg-muted/30">
                                             <TableCell className="p-1 border-none">
                                                 <Input readOnly value={row.seqNo} className="text-left bg-card h-8 border-muted text-black" title={row.seqNo} />
@@ -72,13 +50,13 @@ export function TransactionTab({ rmaData }: TransactionTabProps) {
                                                 <Input readOnly value={row.status} className="text-left bg-card h-8 border-muted text-black" title={row.status} />
                                             </TableCell>
                                             <TableCell className="p-1 border-none">
-                                                <Input readOnly value={row.memo} className="text-left bg-card h-8 border-muted text-black" title={row.memo} />
+                                                <Input readOnly value={row.tranMemo} className="text-left bg-card h-8 border-muted text-black" title={row.tranMemo} />
                                             </TableCell>
                                             <TableCell className="p-1 border-none">
-                                                <Input readOnly value={row.date} className="text-left bg-card h-8 border-muted text-black" title={row.date} />
+                                                <Input readOnly value={row.entryDate} className="text-left bg-card h-8 border-muted text-black" title={row.entryDate} />
                                             </TableCell>
                                             <TableCell className="p-1 border-none">
-                                                <Input readOnly value={row.user} className="text-left bg-card h-8 border-muted text-black" title={row.user} />
+                                                <Input readOnly value={row.entryUser} className="text-left bg-card h-8 border-muted text-black" title={row.entryUser} />
                                             </TableCell>
                                         </TableRow>
                                     ))}
@@ -105,7 +83,7 @@ export function TransactionTab({ rmaData }: TransactionTabProps) {
                                     {itemStatusRows.map((row, index) => (
                                         <TableRow key={index} className="border-b border-muted-foreground/20 hover:bg-muted/30">
                                             <TableCell className="p-1 border-none">
-                                                <Input readOnly value={row.rmaNo} className="text-left bg-card h-8 border-muted text-black" title={row.rmaNo} />
+                                                <Input readOnly value={rmaData.rmaInfo.rmaNo} className="text-left bg-card h-8 border-muted text-black" title={rmaData.rmaInfo.rmaNo} />
                                             </TableCell>
                                             <TableCell className="p-1 border-none">
                                                 <Input readOnly value={row.sn} className="text-left bg-card h-8 border-muted text-black" title={row.sn} />
@@ -114,13 +92,13 @@ export function TransactionTab({ rmaData }: TransactionTabProps) {
                                                 <Input readOnly value={row.status} className="text-left bg-card h-8 border-muted text-black" title={row.status} />
                                             </TableCell>
                                             <TableCell className="p-1 border-none">
-                                                <Input readOnly value={row.memo} className="text-left bg-card h-8 border-muted text-black" title={row.memo} />
+                                                <Input readOnly value={row.repairResult} className="text-left bg-card h-8 border-muted text-black" title={row.repairResult} />
                                             </TableCell>
                                             <TableCell className="p-1 border-none">
-                                                <Input readOnly value={row.date} className="text-left bg-card h-8 border-muted text-black" title={row.date} />
+                                                <Input readOnly value={row.entryDate} className="text-left bg-card h-8 border-muted text-black" title={row.entryDate} />
                                             </TableCell>
                                             <TableCell className="p-1 border-none">
-                                                <Input readOnly value={row.user} className="text-left bg-card h-8 border-muted text-black" title={row.user} />
+                                                <Input readOnly value={row.entryUser} className="text-left bg-card h-8 border-muted text-black" title={row.entryUser} />
                                             </TableCell>
                                         </TableRow>
                                     ))}

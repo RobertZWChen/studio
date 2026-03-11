@@ -1,3 +1,4 @@
+
 "use client";
 
 import React from "react";
@@ -7,6 +8,7 @@ import { Label } from "@/components/ui/label";
 import type { Product, RmaData } from "@/lib/rma-data";
 import { cn } from "@/lib/utils";
 import { Truck, Hash, ClipboardList, CalendarDays, Package } from "lucide-react";
+import { format } from "date-fns";
 
 interface SupportSiteTabProps {
   rmaData: RmaData;
@@ -16,22 +18,22 @@ interface SupportSiteTabProps {
 }
 
 export function SupportSiteTab({ rmaData, selectedProduct, onOpenModal, textModalContent }: SupportSiteTabProps) {
-  // Mocking the list based on existing data for demonstration of "multiple records" logic
+  // Generate dynamic record based on selectedProduct
   const records = [
     {
       item: "1",
-      rmaNo: "USBVT81287",
-      sn: "SCNRKD00036950A",
-      product: "[Gaming NB]G614JIR",
-      receiveDate: "2025/8/29",
-      estimatedCompleteDate: "2025/8/33",
-      completeDate: "2025/9/12 07:31:00",
-      repairStatus: "Thanks for your inquiry! The repair process has completed and your product has been shipped. All functional tests have passed and the device has been securely packaged for return delivery. Please monitor the tracking number for real-time updates. The device was handled by technician Huy Ngo and passed all quality assurance checks before dispatching via FedEx Ground.",
-      forwarderIn: "FEDEX_US",
-      forwarderOut: "FEDEX_US",
-      trackingIn: "791905862250",
-      trackingOut: "884310251916",
-      memo: "Original S/N: T6YVMX00N619BF7. Replaced LCD-LCD cover and bezel. Keyboard replaced."
+      rmaNo: rmaData.rmaInfo.rmaNo,
+      sn: selectedProduct.sn,
+      product: selectedProduct.model,
+      receiveDate: selectedProduct.shipInInfo.deliveredDateTime?.split(' ')[0] || "N/A",
+      estimatedCompleteDate: format(selectedProduct.eta, "yyyy/MM/dd"),
+      completeDate: selectedProduct.shipOutInfo.deliveredDateTime || "In Progress",
+      repairStatus: selectedProduct.repairSolution || "Processing repair...",
+      forwarderIn: selectedProduct.shipInInfo.forwarder,
+      forwarderOut: selectedProduct.shipOutInfo.shipoutForwarder || "N/A",
+      trackingIn: selectedProduct.shipInInfo.trackingNo,
+      trackingOut: selectedProduct.shipOutInfo.shipoutTrackingNo || "Pending",
+      memo: selectedProduct.problemDescription
     }
   ];
 
@@ -65,7 +67,7 @@ export function SupportSiteTab({ rmaData, selectedProduct, onOpenModal, textModa
                           <div className="md:col-span-3 space-y-3 pr-4">
                             <div className="flex items-center gap-2 mb-1">
                               <span className="bg-primary/10 text-primary text-[10px] font-bold px-2 py-0.5 rounded-full">
-                                Item #{record.item}
+                                Record Reference
                               </span>
                             </div>
                             <div>
