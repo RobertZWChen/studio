@@ -1,4 +1,3 @@
-
 "use client";
 
 import { GroupBox } from "../group-box";
@@ -13,8 +12,8 @@ interface TransactionTabProps {
 }
 
 export function TransactionTab({ rmaData, selectedProduct }: TransactionTabProps) {
-    const { quotationTransData, messageTransData, memoTransData, headerStatusData } = rmaData;
-    const itemStatusRows = selectedProduct.itemStatusData;
+    const { headerStatusData } = rmaData;
+    const { quotationTransData, messageTransData, memoTransData, itemStatusData } = selectedProduct;
 
     return (
         <div className="flex-1 min-w-0 overflow-hidden flex flex-col">
@@ -80,7 +79,7 @@ export function TransactionTab({ rmaData, selectedProduct }: TransactionTabProps
                                     </TableRow>
                                 </TableHeader>
                                 <TableBody>
-                                    {itemStatusRows.map((row, index) => (
+                                    {itemStatusData.map((row, index) => (
                                         <TableRow key={index} className="border-b border-muted-foreground/20 hover:bg-muted/30">
                                             <TableCell className="p-1 border-none">
                                                 <Input readOnly value={rmaData.rmaInfo.rmaNo} className="text-left bg-card h-8 border-muted text-black" title={rmaData.rmaInfo.rmaNo} />
@@ -120,8 +119,8 @@ export function TransactionTab({ rmaData, selectedProduct }: TransactionTabProps
                                     </TableRow>
                                 </TableHeader>
                                 <TableBody>
-                                    {quotationTransData.map(row => (
-                                        <TableRow key={row.id} className="border-b border-muted-foreground/20 hover:bg-muted/30">
+                                    {quotationTransData.map((row, idx) => (
+                                        <TableRow key={idx} className="border-b border-muted-foreground/20 hover:bg-muted/30">
                                             <TableCell className="p-2 text-xs text-black truncate">{row.createDate}</TableCell>
                                             <TableCell className="p-2 text-xs text-black truncate">{row.status}</TableCell>
                                             <TableCell className="p-2 text-xs text-black truncate">{row.createUser}</TableCell>
@@ -150,8 +149,8 @@ export function TransactionTab({ rmaData, selectedProduct }: TransactionTabProps
                                     </TableRow>
                                 </TableHeader>
                                 <TableBody>
-                                    {messageTransData.map((row) => (
-                                        <TableRow key={row.id} className="border-b border-muted-foreground/20 hover:bg-muted/30">
+                                    {messageTransData.map((row, idx) => (
+                                        <TableRow key={idx} className="border-b border-muted-foreground/20 hover:bg-muted/30">
                                             <TableCell className="p-2 text-xs text-black truncate">{row.createDate}</TableCell>
                                             <TableCell className="p-2 text-xs text-black truncate">{row.messageType}</TableCell>
                                             <TableCell className="p-2 text-xs text-black truncate">{row.createUser}</TableCell>
@@ -181,8 +180,8 @@ export function TransactionTab({ rmaData, selectedProduct }: TransactionTabProps
                                     </TableRow>
                                 </TableHeader>
                                 <TableBody>
-                                    {memoTransData.map((row) => (
-                                        <TableRow key={row.id} className="border-b border-muted-foreground/20 hover:bg-muted/30">
+                                    {memoTransData.map((row, idx) => (
+                                        <TableRow key={idx} className="border-b border-muted-foreground/20 hover:bg-muted/30">
                                             <TableCell className="p-2 text-xs text-black truncate">{row.memoType}</TableCell>
                                             <TableCell className="p-2 text-xs text-black truncate">{row.sourceSeq}</TableCell>
                                             <TableCell className="p-2 text-xs text-black truncate">{row.modifyDate}</TableCell>
