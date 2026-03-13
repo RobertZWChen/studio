@@ -13,8 +13,7 @@ import { ClaimCodeList } from "../claim-code-list";
 import { RepairQuotation } from "../repair-quotation";
 import { RepairDetailTable } from "../repair-detail-table";
 import { FinalTest } from "../final-test";
-import { EtaBlock } from "../eta-block";
-import { LatestItemStatus } from "../latest-item-status";
+import { UnifiedStatusCard } from "../unified-status-card";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { TimelineNav } from "../timeline-nav";
 import { QuotationInvoiceModal } from "../quotation-invoice-modal";
@@ -72,19 +71,11 @@ export function RmaStatusTab({ data, selectedProduct, onOpenModal, textModalCont
                 </Collapsible>
                 
                 <div className="pt-2 pb-4">
-                    <EtaBlock 
-                        product={selectedProduct} 
-                        rmaNo={data.rmaInfo.rmaNo}
-                        onOpenModal={(title, content) => onOpenModal(title, textModalContent(content), "sm:max-w-[960px]")}
-                    />
-                    
-                    <div className="py-6 px-8">
-                        <Separator className="bg-black/10" />
-                    </div>
-
-                    <LatestItemStatus 
-                        itemStatusData={selectedProduct.itemStatusData}
-                        onOpenModal={(title, content) => onOpenModal(title, textModalContent(content as string))}
+                    <UnifiedStatusCard 
+                        product={selectedProduct}
+                        rmaInfo={data.rmaInfo}
+                        onOpenModal={onOpenModal}
+                        textModalContent={textModalContent}
                     />
                 </div>
 
