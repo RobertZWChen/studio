@@ -20,9 +20,9 @@ function SummaryItem({ label, value, icon, valueClassName }: { label: string; va
     return (
         <div className="flex items-center gap-2">
             {icon}
-            <div className="text-sm">
-                <p className="font-bold text-black">{label}</p>
-                <p className={cn("text-foreground/80", valueClassName)}>{value || 'N/A'}</p>
+            <div>
+                <p className="font-bold text-black text-base">{label}</p>
+                <p className={cn("text-foreground/80 text-sm", valueClassName)}>{value || 'N/A'}</p>
             </div>
         </div>
     );
@@ -34,8 +34,8 @@ export function UnifiedStatusCard({ product, rmaInfo, onOpenModal, textModalCont
     const latestStatus: ItemStatus | undefined = product.itemStatusData[product.itemStatusData.length - 1];
     const memoDisplayValue = "*****";
 
-    // Standardized label style to match SummaryItem labels (text-sm font-bold)
-    const bottomLabelClass = "text-sm font-bold text-black mb-1.5 leading-none";
+    // Standardized label style for bottom section
+    const bottomLabelClass = "text-base font-bold text-black mb-1.5 leading-none";
 
     return (
         <div className="border-heavy rounded-lg bg-card shadow-sm overflow-hidden flex flex-col">
@@ -46,7 +46,7 @@ export function UnifiedStatusCard({ product, rmaInfo, onOpenModal, textModalCont
                         label="Estimate Repair Completion (ECD)" 
                         value={format(product.eta, 'yyyy-MM-dd')} 
                         icon={<CalendarDays className="h-6 w-6 text-primary"/>}
-                        valueClassName="font-bold text-lg text-primary"
+                        valueClassName="font-bold text-primary"
                     />
                 </div>
                 
@@ -56,7 +56,7 @@ export function UnifiedStatusCard({ product, rmaInfo, onOpenModal, textModalCont
 
                 {/* Memo section shifted left and balanced */}
                 <div className="flex items-center gap-2 flex-initial min-w-0">
-                    <Label htmlFor="top-memo" className="flex items-center gap-1.5 shrink-0 font-bold text-black text-sm">
+                    <Label htmlFor="top-memo" className="flex items-center gap-1.5 shrink-0 font-bold text-black text-base">
                         <FileText className="h-5 w-5 text-primary"/> Memo
                     </Label>
                     <div 
@@ -78,9 +78,9 @@ export function UnifiedStatusCard({ product, rmaInfo, onOpenModal, textModalCont
             <div className="py-4 px-6 flex items-stretch gap-0">
                 {/* LEFT: Item Status */}
                 <div className="flex-shrink-0 min-w-[140px] flex flex-col justify-start pr-10 pt-4">
-                    <p className="text-sm font-bold text-black mb-2 leading-none">Item Status</p>
+                    <p className="text-lg font-bold text-black mb-2 leading-none">Item Status</p>
                     <div className="mt-1">
-                        <Badge className="bg-primary text-primary-foreground hover:bg-primary px-4 py-1.5 text-lg font-bold uppercase rounded-md shadow-sm">
+                        <Badge className="bg-primary text-primary-foreground hover:bg-primary px-4 py-1.5 text-sm font-bold uppercase rounded-md shadow-sm">
                             {latestStatus?.status || 'N/A'}
                         </Badge>
                     </div>
