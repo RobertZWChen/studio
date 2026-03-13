@@ -14,6 +14,7 @@ import { RepairQuotation } from "../repair-quotation";
 import { RepairDetailTable } from "../repair-detail-table";
 import { FinalTest } from "../final-test";
 import { EtaBlock } from "../eta-block";
+import { LatestItemStatus } from "../latest-item-status";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { TimelineNav } from "../timeline-nav";
 import { QuotationInvoiceModal } from "../quotation-invoice-modal";
@@ -73,6 +74,11 @@ export function RmaStatusTab({ data, selectedProduct, onOpenModal, textModalCont
                     product={selectedProduct} 
                     rmaNo={data.rmaInfo.rmaNo}
                     onOpenModal={(title, content) => onOpenModal(title, textModalContent(content), "sm:max-w-[960px]")}
+                />
+
+                <LatestItemStatus 
+                    itemStatusData={selectedProduct.itemStatusData}
+                    onOpenModal={(title, content) => onOpenModal(title, textModalContent(content as string))}
                 />
 
                 <div id="section-repair-info" className="scroll-mt-32">

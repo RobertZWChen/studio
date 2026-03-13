@@ -330,12 +330,23 @@ Update: System profile verified. Preferred contact via email only.`,
             sliceEndIndex = 8;
             break;
       }
+
+      const memos = [
+        "Initial diagnosis complete. Liquid damage detected.",
+        "System diagnostics passed basic verification.",
+        "Motherboard replaced and system validated.",
+        "Awaiting quotation approval from customer.",
+        "Repair in progress: replacing internal hinges and cleaning cooling vents for optimal performance.",
+        "Final inspection and quality control testing completed.",
+        "Packaging scheduled for outbound shipment.",
+        "Item closed and shipped back to customer."
+      ];
       
       const itemStatusHistory = allItemStatusSteps.slice(0, sliceEndIndex).map((status, j) => ({
         id: (productId - 1) * allItemStatusSteps.length + j + 1,
         sn: sn,
         status: status,
-        repairResult: j === 2 ? 'Assigned to Lab' : j === 3 ? 'Awaiting Quote Approval' : '',
+        repairResult: memos[j % memos.length],
         entryDate: `2025-08-${28 + j} 10:12:44`,
         entryUser: j % 2 === 0 ? 'Taylor Reed' : 'Casey Lane',
       }));
