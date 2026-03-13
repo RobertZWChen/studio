@@ -8,6 +8,7 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { DatePickerField, InfoLinkButton } from "./dialog-components";
+import { cn } from "@/lib/utils";
 import React from "react";
 
 interface OtherDetailsModalProps {
@@ -18,6 +19,31 @@ interface OtherDetailsModalProps {
 export function OtherDetailsModal({ rmaInfo, chargeFee }: OtherDetailsModalProps) {
   const gridClasses = "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-4 gap-y-3";
   const inputBorderClass = "border-[#E5E5E5]";
+
+  // Refs and state for FedEx URL drag-to-scroll functionality
+  const urlRef = React.useRef<HTMLTextAreaElement>(null);
+  const [isDragging, setIsDragging] = React.useState(false);
+  const [startX, setStartX] = React.useState(0);
+  const [scrollLeft, setScrollLeft] = React.useState(0);
+
+  const handleMouseDown = (e: React.MouseEvent) => {
+    if (!urlRef.current) return;
+    setIsDragging(true);
+    setStartX(e.pageX - urlRef.current.offsetLeft);
+    setScrollLeft(urlRef.current.scrollLeft);
+  };
+
+  const handleMouseMove = (e: React.MouseEvent) => {
+    if (!isDragging || !urlRef.current) return;
+    e.preventDefault();
+    const x = e.pageX - urlRef.current.offsetLeft;
+    const walk = (x - startX) * 2; // scroll speed multiplier
+    urlRef.current.scrollLeft = scrollLeft - walk;
+  };
+
+  const handleMouseUpOrLeave = () => {
+    setIsDragging(false);
+  };
 
   return (
     <div className="flex flex-col space-y-2 p-1">
@@ -84,11 +110,20 @@ export function OtherDetailsModal({ rmaInfo, chargeFee }: OtherDetailsModalProps
             <div className="space-y-1">
               <Label className="font-bold text-black">FedEx URL</Label>
               <Textarea 
+                ref={urlRef}
                 value={rmaInfo.fedexUrl} 
                 rows={1} 
-                disabled 
+                readOnly
+                onMouseDown={handleMouseDown}
+                onMouseMove={handleMouseMove}
+                onMouseUp={handleMouseUpOrLeave}
+                onMouseLeave={handleMouseUpOrLeave}
                 wrap="off"
-                className={`h-10 min-h-[40px] resize-none whitespace-nowrap overflow-x-auto overflow-y-hidden ${inputBorderClass}`} 
+                className={cn(
+                  `h-10 min-h-[40px] resize-none whitespace-nowrap overflow-x-auto overflow-y-hidden ${inputBorderClass}`,
+                  "bg-secondary opacity-70 cursor-grab active:cursor-grabbing select-none",
+                  "[scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
+                )} 
               />
             </div>
             <div className="space-y-1">
