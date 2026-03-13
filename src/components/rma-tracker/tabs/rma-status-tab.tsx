@@ -78,7 +78,7 @@ export function RmaStatusTab({ data, selectedProduct, onOpenModal, textModalCont
                         onOpenModal={(title, content) => onOpenModal(title, textModalContent(content), "sm:max-w-[960px]")}
                     />
                     
-                    <div className="py-6">
+                    <div className="py-6 px-8">
                         <Separator className="bg-black/10" />
                     </div>
 
