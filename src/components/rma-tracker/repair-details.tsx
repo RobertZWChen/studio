@@ -132,6 +132,12 @@ export function RepairInfoSection({ product, onOpenModal }: RepairInfoSectionPro
                         readOnly={!isCidActive}
                     />
                 </div>
+
+                {/* 9) Charge Fee */}
+                <div className="space-y-1">
+                    <Label className="font-bold text-black">Charge Fee</Label>
+                    <Input readOnly disabled value={product.chargeFee.toFixed(2)} className="border-muted text-black" />
+                </div>
             </div>
 
             {/* BOTTOM GROUP: 3-column row */}

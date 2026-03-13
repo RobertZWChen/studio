@@ -63,10 +63,6 @@ export function OtherDetailsModal({ rmaInfo, chargeFee }: OtherDetailsModalProps
             <Label className="font-bold text-black">Transfer RMA number</Label>
             <Input value={rmaInfo.transferRmaNumber} disabled className={inputBorderClass} />
           </div>
-          <div className="space-y-1">
-            <Label className="font-bold text-black">Charge Fee</Label>
-            <Input value={chargeFee?.toFixed(2) || '0.00'} disabled className={inputBorderClass} />
-          </div>
         </div>
       </GroupBox>
 
