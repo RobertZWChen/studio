@@ -78,9 +78,9 @@ export function UnifiedStatusCard({ product, rmaInfo, onOpenModal, textModalCont
             <div className="py-4 px-6 flex items-stretch gap-0">
                 {/* LEFT: Item Status */}
                 <div className="flex-shrink-0 min-w-[140px] flex flex-col justify-start pr-10 pt-4">
-                    <p className="text-base font-bold text-black mb-2 leading-none">Item Status</p>
+                    <p className="text-sm font-bold text-black mb-2 leading-none">Item Status</p>
                     <div className="mt-1">
-                        <Badge className="bg-primary text-primary-foreground hover:bg-primary px-4 py-1.5 text-xs font-bold uppercase rounded-md shadow-sm">
+                        <Badge className="bg-primary text-primary-foreground hover:bg-primary px-4 py-1.5 text-lg font-bold uppercase rounded-md shadow-sm">
                             {latestStatus?.status || 'N/A'}
                         </Badge>
                     </div>
