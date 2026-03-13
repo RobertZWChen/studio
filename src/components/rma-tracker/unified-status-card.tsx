@@ -74,9 +74,9 @@ export function UnifiedStatusCard({ product, rmaInfo, onOpenModal, textModalCont
             </div>
 
             {/* BOTTOM AREA: Latest Item Status */}
-            <div className="p-6 flex items-stretch gap-0">
+            <div className="py-4 px-6 flex items-stretch gap-0">
                 {/* LEFT: Item Status */}
-                <div className="flex-shrink-0 min-w-[140px] flex flex-col justify-start pr-10 pt-1">
+                <div className="flex-shrink-0 min-w-[140px] flex flex-col justify-start pr-10 pt-4">
                     <p className={bottomLabelClass}>Item Status</p>
                     <div className="mt-1">
                         <Badge className="bg-primary text-primary-foreground hover:bg-primary px-4 py-1.5 text-sm font-bold uppercase rounded-md shadow-sm">
@@ -89,7 +89,7 @@ export function UnifiedStatusCard({ product, rmaInfo, onOpenModal, textModalCont
                 <div className="border-l border-black/10" />
 
                 {/* CENTER: SN and Repair Result */}
-                <div className="flex-grow min-w-0 pl-10 flex flex-col justify-center space-y-6 py-1">
+                <div className="flex-grow min-w-0 pl-10 flex flex-col justify-center space-y-4 py-1">
                     <div>
                         <p className={bottomLabelClass}>Product SN</p>
                         <p className="text-sm font-normal text-foreground/80 truncate">{latestStatus?.sn || 'N/A'}</p>
@@ -97,7 +97,7 @@ export function UnifiedStatusCard({ product, rmaInfo, onOpenModal, textModalCont
                     <div>
                         <p className={bottomLabelClass}>Repair Result / Memo</p>
                         <div 
-                            className="text-sm font-normal text-foreground/80 h-[140px] overflow-y-auto pr-2 custom-scrollbar cursor-pointer hover:text-primary transition-colors border border-muted rounded-md p-2 bg-card/50"
+                            className="text-sm font-normal text-foreground/80 h-10 flex items-center px-3 cursor-pointer hover:text-primary transition-colors border border-muted rounded-md bg-card/50 truncate"
                             onClick={() => latestStatus && onOpenModal("Repair Result / Memo", textModalContent(latestStatus.repairResult))}
                         >
                             {latestStatus?.repairResult || 'No history recorded.'}
@@ -109,7 +109,7 @@ export function UnifiedStatusCard({ product, rmaInfo, onOpenModal, textModalCont
                 <div className="border-l border-black/10" />
 
                 {/* RIGHT: Last Updated */}
-                <div className="flex-shrink-0 text-right pl-10 min-w-[180px] flex flex-col justify-start py-1">
+                <div className="flex-shrink-0 text-right pl-10 min-w-[180px] flex flex-col justify-start pt-4 pb-1">
                     <p className={bottomLabelClass}>Last Updated</p>
                     <p className="text-sm font-normal text-foreground/80 mt-1">{latestStatus?.entryDate || 'N/A'}</p>
                 </div>
