@@ -83,11 +83,22 @@ export function OtherDetailsModal({ rmaInfo, chargeFee }: OtherDetailsModalProps
             </div>
             <div className="space-y-1">
               <Label className="font-bold text-black">FedEx URL</Label>
-              <Textarea value={rmaInfo.fedexUrl} rows={2} disabled className={`h-10 min-h-[40px] ${inputBorderClass}`} />
+              <Textarea 
+                value={rmaInfo.fedexUrl} 
+                rows={1} 
+                disabled 
+                wrap="off"
+                className={`h-10 min-h-[40px] resize-none whitespace-nowrap overflow-x-auto overflow-y-hidden ${inputBorderClass}`} 
+              />
             </div>
             <div className="space-y-1">
               <Label className="font-bold text-black">FedEx Message</Label>
-              <Textarea value={rmaInfo.fedexMessage} rows={2} disabled className={`h-10 min-h-[40px] ${inputBorderClass}`} />
+              <Textarea 
+                value={rmaInfo.fedexMessage} 
+                rows={2} 
+                disabled 
+                className={`h-10 min-h-[40px] resize-none ${inputBorderClass}`} 
+              />
             </div>
         </div>
       </GroupBox>
