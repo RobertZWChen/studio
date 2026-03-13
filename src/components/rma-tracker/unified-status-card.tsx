@@ -46,7 +46,7 @@ export function UnifiedStatusCard({ product, rmaInfo, onOpenModal, textModalCont
                         label="Estimate Repair Completion (ECD)" 
                         value={format(product.eta, 'yyyy-MM-dd')} 
                         icon={<CalendarDays className="h-6 w-6 text-primary"/>}
-                        valueClassName="font-bold text-primary"
+                        valueClassName="text-sm font-bold text-primary"
                     />
                 </div>
                 
@@ -77,7 +77,7 @@ export function UnifiedStatusCard({ product, rmaInfo, onOpenModal, textModalCont
             {/* BOTTOM AREA: Latest Item Status */}
             <div className="py-4 px-6 flex items-stretch gap-0">
                 {/* LEFT: Item Status */}
-                <div className="flex-shrink-0 min-w-[140px] flex flex-col justify-start pr-10 pt-4">
+                <div className="flex-shrink-0 min-w-[140px] flex flex-col items-center justify-start pr-10 pt-4">
                     <p className="text-lg font-bold text-black mb-2 leading-none">Item Status</p>
                     <div className="mt-1">
                         <Badge className="bg-primary text-primary-foreground hover:bg-primary px-4 py-1.5 text-sm font-bold uppercase rounded-md shadow-sm">
