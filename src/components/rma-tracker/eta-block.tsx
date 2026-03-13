@@ -31,7 +31,7 @@ export function EtaBlock({ product, rmaNo, onOpenModal }: EtaBlockProps) {
     const memoDisplayValue = "*****";
 
     return (
-        <div className="border-heavy rounded-lg bg-card p-3 flex items-center justify-between flex-wrap gap-x-6 gap-y-3 mb-4">
+        <div className="border-heavy rounded-lg bg-card p-3 flex items-center justify-between flex-wrap gap-x-6 gap-y-3 mb-0">
             <div className="bg-primary/10 px-4 py-2 rounded-lg border border-primary/20 shadow-sm transition-all hover:bg-primary/15">
                 <SummaryItem 
                     label="Estimate Repair Completion (ECD)" 
